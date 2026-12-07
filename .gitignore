@@ -1,0 +1,16 @@
+# Arduino / arduino-cli build output
+build/
+*.bin
+*.elf
+
+# OpenSCAD and slicer scratch
+*.scad.bak
+
+# Python
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

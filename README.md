@@ -38,6 +38,22 @@ functions to get XYZ, the same way the standard defines an object's color. From 
 sRGB and CIELAB, then searches 32,004 named colors for the closest match by ΔE (CIE76). It all runs
 on the XIAO, about three readings a second.
 
+## How close is it?
+
+A simulation, not a measurement: the 24 ColorChecker patches, from their published spectra. Each
+of the 11 bands is modeled as a bell curve as wide as its filter (22–100 nm), and the readings go
+through the same math as the firmware. Mean ΔE is **6.2** (CIE76, median 5.8). Greys come out
+within 2. Saturated colors are worst (blue 15.1, red and magenta 13.9) because broad bands blur
+the steep edges in their spectra. Sampled at single wavelengths instead, the mean drops to 2.3, so
+most of the error comes from band width, not interpolation. Sensor noise, the LED and the white
+card aren't modeled.
+
+![Simulated readings of the 24 ColorChecker patches, true color beside the iDropper's](docs/accuracy-sim.png)
+
+*Left: each patch's true color (left half) beside the simulated reading (right half), with its
+ΔE. Right: the red patch's real spectrum and what the 11 bands see of it.* Source:
+[`tools/simulate_accuracy.py`](tools/simulate_accuracy.py).
+
 ## Specs
 
 - Live readings while you hold the button; let go and the color is saved, even through power-off
@@ -130,7 +146,8 @@ Every screen and what leads to it: **[screen sheet](docs/screens.png)** (details
 
 ## Known limits
 
-- Close, not lab grade: 11 broad bands, and every color is computed for daylight (D65).
+- Close, not lab grade: 11 broad bands (about ΔE 6 on average, [simulated](#how-close-is-it)), and
+  every color is computed for daylight (D65).
 - The charging screen only appears on a computer's USB port; a wall charger charges without it.
 - It can't take readings while plugged into a computer.
 - Asleep isn't off. Use the power switch.
@@ -141,8 +158,9 @@ Every screen and what leads to it: **[screen sheet](docs/screens.png)** (details
 firmware/idropper/   the firmware
 firmware/test/       self-test: screen, backlight, Jewel, sensor, button, battery
 hardware/            OpenSCAD source (idropper.scad, params.scad) and the STLs
-docs/                BOM, wiring sheet, screen sheet, cutaway render
-tools/               rebuild the color-name table and both sheets (SVG; the PNGs are renders of them)
+docs/                BOM, wiring sheet, screen sheet, cutaway render, accuracy simulation
+tools/               rebuild the color-name table and both sheets (SVG; the PNGs are renders of them),
+                     and run the accuracy simulation (draws its PNG directly)
 images/              photos
 ```
 

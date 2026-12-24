@@ -80,11 +80,11 @@ Test before closing the case, while every joint is still within reach.
 - three libraries from the Library Manager: **Adafruit ST7735 and ST7789 Library**, **Adafruit AS7343** and
   **Adafruit NeoPixel**
 
-**Upload [`firmware/test`](../firmware/test):**
+**Upload [`firmware/selftest`](../firmware/selftest):**
 
 ```shell
-arduino-cli compile --fqbn esp32:esp32:XIAO_ESP32S3 firmware/test
-arduino-cli upload --fqbn esp32:esp32:XIAO_ESP32S3 -p <port> firmware/test
+arduino-cli compile --fqbn esp32:esp32:XIAO_ESP32S3 firmware/selftest
+arduino-cli upload --fqbn esp32:esp32:XIAO_ESP32S3 -p <port> firmware/selftest
 ```
 
 **What a pass looks like:**
@@ -114,23 +114,26 @@ how to correct this unit's readings. Do it with the case closed. The README expl
 Use the **full-size** card, made in November 2014 or later. The tip is 20.2 mm across and has to sit entirely
 inside one patch, which rules out the Mini and Nano. Keep the card clean and out of direct sun.
 
-1. Upload [`firmware/calibrate`](../firmware/calibrate) the same way as the self-test, and leave USB connected.
-2. Lay the card with **Dark skin** at the top left and **White** at the bottom left.
-3. The screen shows which patch comes next. Set the tip flat inside it, press the button, and hold still for
-   about two seconds. White comes first, because it sets the sensor's gain.
-4. After each patch, compare the two swatches on the screen. The reading isn't fully corrected yet, so expect a
-   similar color, not an exact match. If they clearly differ, or the screen asks **Wrong patch?**, hold the button
-   for a second to go back and measure it again. If the warning comes back, go back one more patch.
-5. After the last patch, the screen shows the average error and the worst patch. If one stands out, hold the
-   button to measure it again.
-6. Open the Serial Monitor at 115200 baud and press the button. Save everything between the two dashed lines of the
-   last printout as `firmware/idropper/calibration.h`.
+1. Upload [`firmware/calibrate`](../firmware/calibrate) the same way as the self-test. **Keep the computer connected
+   until you finish:** it powers the session and receives the result.
+2. Lay the card on a table with **Dark skin** at the top left and **White** at the bottom left.
+3. The screen frames the next patch. Rest the tip flat inside it, pointing straight down, then press and release the
+   button. Hold still for about two seconds. White comes first, because it sets the sensor's gain.
+4. Compare the two swatches on the screen. The reading isn't fully corrected yet, so expect a similar color, not an
+   exact match. If they clearly differ, or the screen asks **Wrong patch?**, hold the button for a second to go back and
+   measure it again. If the warning comes back, or it asks **Was White right?**, keep going back until you reach the
+   patch that was wrong.
+5. After the last patch, the screen shows the average error and frames the worst patch. If it says **CHECK IT**, hold
+   the button to measure that patch again.
+6. Open the Serial Monitor at 115200 baud, then press and release the button. Save everything between the two dashed
+   lines of the last printout as `firmware/idropper/calibration.h`.
 
-Progress is saved after every patch, so a reset or a loose cable doesn't lose it. To start over, hold the button
-while the device starts.
+Progress is saved after every patch, so a reset or a loose cable doesn't lose it. To start over, hold the button during
+the startup screen until it closes. The [calibration screen sheet](calibrate-screens.png) shows every screen, and the
+[calibration states](calibrate-states.md) explain how it behaves.
 
-**When to repeat it:** after replacing the sensor or opening the case, or when the white patch no longer reads
-close to L\* 95. Hold the button while the sketch starts, or it shows the previous session's result.
+**When to repeat it:** after replacing the sensor or opening the case, or when the white patch no longer reads close to
+L\* 95. Hold the button during the startup screen, or it shows the previous session's result.
 
 ## 6. Install the main firmware
 

@@ -18,12 +18,12 @@ The project covers the whole device: electronics, a 3D-printed case, firmware an
 <table>
   <tr>
     <td><img src="images/demo.gif" height="300" alt="Demo: with the tip on a blue panel, the screen and dome turn blue"></td>
-    <td><img src="images/scan.jpg" height="300" alt="A saved color on the screen, with its name, hex code and spectrum"></td>
+    <td><img src="images/scan.jpg" height="300" alt="A captured color on the screen, with its name, hex code and spectrum"></td>
     <td><img src="images/in-hand.jpg" height="300" alt="iDropper held in one hand like a remote"></td>
   </tr>
   <tr>
     <td>Hold the button to read live</td>
-    <td>Release it to save the color</td>
+    <td>Release it to capture the color</td>
     <td>Sized like a TV remote</td>
   </tr>
 </table>
@@ -97,19 +97,20 @@ As a rule of thumb, a ΔE of about 2 is just noticeable when two colors are side
 | To | Do this |
 |---|---|
 | Measure a color | Set the tip flat on the surface and hold the button |
-| Save it | Release the button. The last color is kept, even with the power off |
+| Capture it | Release the button. The last color is kept, even with the power off |
 | Wake the screen | Press once. It dims after 2 minutes and sleeps after 10 |
 | Charge | Connect USB-C with the power switch **on** |
 
-The [screen sheet](docs/screens.png) shows every screen and what leads to it. The
-[firmware state notes](firmware/idropper/states.md) cover the behavior in full.
+The [screen sheet](docs/screens.png) shows every screen and what leads to it, and the [state notes](docs/states.md)
+cover the behavior in full. The calibration sketch has its own [screen sheet](docs/calibrate-screens.png) and
+[state notes](docs/calibrate-states.md).
 
 ## Build your own
 
 The [build guide](docs/build.md) covers printing, wiring, testing and calibration, and the
 [bill of materials](docs/bom.md) lists every part and tool.
 
-![Cutaway of the case with the electronics inside](docs/render-cutaway.png)
+![Cutaway of the case with the electronics inside](docs/cutaway.png)
 
 *From the dome (left) to the tip (right): screen (navy) over the battery (grey), XIAO (blue), button over the
 stripboard (tan), power switch (red) and sensor (green).*
@@ -136,10 +137,10 @@ stripboard (tan), power switch (red) and sensor (green).*
 firmware/
   idropper/     main firmware
   calibrate/    ColorChecker calibration, which writes calibration.h
-  test/         self-test for the screen, lights, sensor, button and battery
+  selftest/     self-test for the screen, lights, sensor, button and battery
 hardware/       OpenSCAD source and printable STLs
-docs/           build guide, bill of materials, wiring sheet and screen sheet
-tools/          Python scripts that generate the color-name table and both sheets
+docs/           build guide, bill of materials, wiring sheet, screen sheets and state notes
+tools/          Python scripts that generate the color-name table and the sheets
 images/         photos
 ```
 

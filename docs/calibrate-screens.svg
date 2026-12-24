@@ -1,0 +1,1073 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="4780" viewBox="0 0 1480 4780">
+<rect width="1480" height="4780" fill="#f4f4f0"/>
+<text x="24" y="44" font-size="28" font-weight="bold" font-family="Segoe UI, Arial" fill="#222">iDropper calibration: every screen</text>
+<text x="1456" y="44" font-size="15" text-anchor="end" font-family="Segoe UI, Arial" fill="#777">Designed by Theo Lee</text>
+<text x="24" y="72" font-size="15" font-family="Segoe UI, Arial" fill="#555">Grouped by step; the numbers in the notes point to the screen that comes next. Keep the computer connected throughout. The dome stays off.</text>
+<text x="24" y="126" font-size="20" font-weight="bold" font-family="Segoe UI, Arial" fill="#333">Startup</text>
+<rect x="24" y="134" width="1432" height="1" fill="#cfcfc6"/>
+<rect x="20" y="142" width="344" height="624" rx="10" fill="#fff" stroke="#d4d4cc"/>
+<text x="34" y="170" font-size="16" font-weight="bold" font-family="Segoe UI, Arial" fill="#222">1. Startup</text>
+<rect x="36.0" y="178" width="312.0" height="412.0" rx="6" fill="#1b1b1b"/>
+<g transform="translate(42.0,184) scale(1.25)"><rect width="240" height="320" fill="#000000"/>
+<text x="26" y="153" font-size="43.64" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="188" lengthAdjust="spacingAndGlyphs">iDropper</text>
+<rect x="44" y="171" width="12" height="4" rx="0" fill="#7300c5"/>
+<rect x="58" y="171" width="12" height="4" rx="0" fill="#3f00ff"/>
+<rect x="72" y="171" width="12" height="4" rx="0" fill="#0033ff"/>
+<rect x="86" y="171" width="12" height="4" rx="0" fill="#00b2ff"/>
+<rect x="100" y="171" width="12" height="4" rx="0" fill="#12ff00"/>
+<rect x="114" y="171" width="12" height="4" rx="0" fill="#91ff00"/>
+<rect x="128" y="171" width="12" height="4" rx="0" fill="#a3ff00"/>
+<rect x="142" y="171" width="12" height="4" rx="0" fill="#ffb000"/>
+<rect x="156" y="171" width="12" height="4" rx="0" fill="#ff1300"/>
+<rect x="170" y="171" width="12" height="4" rx="0" fill="#ff0000"/>
+<rect x="184" y="171" width="12" height="4" rx="0" fill="#a80000"/>
+<text x="48" y="194" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="143" lengthAdjust="spacingAndGlyphs">ColorChecker calibration</text>
+<rect x="0" y="292" width="240" height="28" rx="0" fill="#101410"/>
+<circle cx="20.5" cy="305.5" r="6" fill="none" stroke="#848284"/>
+<circle cx="20.5" cy="305.5" r="2" fill="#848284" stroke="none"/>
+<text x="34" y="309" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="131" lengthAdjust="spacingAndGlyphs">Hold now to start over</text></g>
+<text x="34" y="610.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">Shown for 2 s. The footer appears only when there</text>
+<text x="34" y="627.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">is saved progress.</text>
+<text x="34" y="652.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Hold the button until it closes → starts</text>
+<text x="46" y="669.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">over → 2.</text>
+<text x="34" y="686.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Patches left → 2, or 12 with no sensor.</text>
+<text x="34" y="703.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ All 24 already measured → 14.</text>
+<text x="24" y="812" font-size="20" font-weight="bold" font-family="Segoe UI, Arial" fill="#333">Measuring</text>
+<rect x="24" y="820" width="1432" height="1" fill="#cfcfc6"/>
+<rect x="20" y="828" width="344" height="624" rx="10" fill="#fff" stroke="#d4d4cc"/>
+<text x="34" y="856" font-size="16" font-weight="bold" font-family="Segoe UI, Arial" fill="#222">2. Ready</text>
+<rect x="36.0" y="864" width="312.0" height="412.0" rx="6" fill="#1b1b1b"/>
+<g transform="translate(42.0,870) scale(1.25)"><rect width="240" height="320" fill="#000000"/>
+<text x="12" y="21" font-size="21.82" fill="#ffff00" font-family="Consolas, Menlo, monospace" textLength="106" lengthAdjust="spacingAndGlyphs">CALIBRATE</text>
+<text x="205" y="17" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="23" lengthAdjust="spacingAndGlyphs">0/24</text>
+<rect x="12" y="28" width="216" height="1" rx="0" fill="#393c39"/>
+<rect x="16.5" y="38.5" width="27" height="14" rx="0" fill="none" stroke="#744f41"/>
+<rect x="52.5" y="38.5" width="27" height="14" rx="0" fill="none" stroke="#c5907f"/>
+<rect x="88.5" y="38.5" width="27" height="14" rx="0" fill="none" stroke="#5b789b"/>
+<rect x="124.5" y="38.5" width="27" height="14" rx="0" fill="none" stroke="#5b6c40"/>
+<rect x="160.5" y="38.5" width="27" height="14" rx="0" fill="none" stroke="#837faf"/>
+<rect x="196.5" y="38.5" width="27" height="14" rx="0" fill="none" stroke="#5fbdac"/>
+<rect x="16.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#e07c30"/>
+<rect x="52.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#455aa7"/>
+<rect x="88.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#c5505f"/>
+<rect x="124.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#5d3a68"/>
+<rect x="160.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#9cbb3a"/>
+<rect x="196.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#e3a127"/>
+<rect x="16.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#283e91"/>
+<rect x="52.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#3d9346"/>
+<rect x="88.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#b23639"/>
+<rect x="124.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#ecc70f"/>
+<rect x="160.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#bf4f92"/>
+<rect x="196.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#0085a5"/>
+<rect x="16.5" y="107.5" width="27" height="14" rx="0" fill="none" stroke="#f1f2eb"/>
+<rect x="12.5" y="103.5" width="35" height="22" rx="0" fill="none" stroke="#ffffff"/>
+<rect x="13.5" y="104.5" width="33" height="20" rx="0" fill="none" stroke="#ffffff"/>
+<rect x="52.5" y="107.5" width="27" height="14" rx="0" fill="none" stroke="#c9cac9"/>
+<rect x="88.5" y="107.5" width="27" height="14" rx="0" fill="none" stroke="#a1a3a3"/>
+<rect x="124.5" y="107.5" width="27" height="14" rx="0" fill="none" stroke="#797979"/>
+<rect x="160.5" y="107.5" width="27" height="14" rx="0" fill="none" stroke="#535455"/>
+<rect x="196.5" y="107.5" width="27" height="14" rx="0" fill="none" stroke="#323232"/>
+<text x="12" y="146" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="58" lengthAdjust="spacingAndGlyphs">White</text>
+<text x="12" y="158" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="167" lengthAdjust="spacingAndGlyphs">Row 4, patch 1 from the left</text>
+<text x="12" y="251" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="203" lengthAdjust="spacingAndGlyphs">Lay the card with Dark skin at the</text>
+<text x="12" y="262" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="197" lengthAdjust="spacingAndGlyphs">top left. Set the tip flat inside</text>
+<text x="12" y="273" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="101" lengthAdjust="spacingAndGlyphs">the framed patch.</text>
+<rect x="12.5" y="166.5" width="215" height="65" rx="8" fill="none" stroke="#c6c3c6"/>
+<text x="24" y="192" font-size="21.82" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="58" lengthAdjust="spacingAndGlyphs">Ready</text>
+<text x="24" y="207" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="137" lengthAdjust="spacingAndGlyphs">Waiting for the button.</text>
+<rect x="0" y="292" width="240" height="28" rx="0" fill="#101410"/>
+<circle cx="20.5" cy="305.5" r="6" fill="none" stroke="#c6c3c6"/>
+<circle cx="20.5" cy="305.5" r="2" fill="#c6c3c6" stroke="none"/>
+<text x="34" y="309" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="167" lengthAdjust="spacingAndGlyphs">Press and release to measure</text></g>
+<text x="34" y="1296.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">The framed patch is next. White comes first,</text>
+<text x="34" y="1313.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">because it sets the sensor's gain.</text>
+<text x="34" y="1338.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Press → 3.</text>
+<text x="34" y="1355.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ No input for 2 min → 22.</text>
+<rect x="380" y="828" width="344" height="624" rx="10" fill="#fff" stroke="#d4d4cc"/>
+<text x="394" y="856" font-size="16" font-weight="bold" font-family="Segoe UI, Arial" fill="#222">3. Button held</text>
+<rect x="396.0" y="864" width="312.0" height="412.0" rx="6" fill="#1b1b1b"/>
+<g transform="translate(402.0,870) scale(1.25)"><rect width="240" height="320" fill="#000000"/>
+<text x="12" y="21" font-size="21.82" fill="#ffff00" font-family="Consolas, Menlo, monospace" textLength="106" lengthAdjust="spacingAndGlyphs">CALIBRATE</text>
+<text x="199" y="17" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="29" lengthAdjust="spacingAndGlyphs">14/24</text>
+<rect x="12" y="28" width="216" height="1" rx="0" fill="#393c39"/>
+<rect x="16" y="38" width="28" height="15" rx="0" fill="#744f41"/>
+<rect x="52" y="38" width="28" height="15" rx="0" fill="#c5907f"/>
+<rect x="88" y="38" width="28" height="15" rx="0" fill="#5b789b"/>
+<rect x="124" y="38" width="28" height="15" rx="0" fill="#5b6c40"/>
+<rect x="160" y="38" width="28" height="15" rx="0" fill="#837faf"/>
+<rect x="196" y="38" width="28" height="15" rx="0" fill="#5fbdac"/>
+<rect x="16" y="61" width="28" height="15" rx="0" fill="#e07c30"/>
+<rect x="52" y="61" width="28" height="15" rx="0" fill="#455aa7"/>
+<rect x="88.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#c5505f"/>
+<rect x="84.5" y="57.5" width="35" height="22" rx="0" fill="none" stroke="#ffffff"/>
+<rect x="85.5" y="58.5" width="33" height="20" rx="0" fill="none" stroke="#ffffff"/>
+<rect x="124.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#5d3a68"/>
+<rect x="160.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#9cbb3a"/>
+<rect x="196.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#e3a127"/>
+<rect x="16.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#283e91"/>
+<rect x="52.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#3d9346"/>
+<rect x="88.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#b23639"/>
+<rect x="124.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#ecc70f"/>
+<rect x="160.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#bf4f92"/>
+<rect x="196.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#0085a5"/>
+<rect x="16" y="107" width="28" height="15" rx="0" fill="#f1f2eb"/>
+<rect x="52" y="107" width="28" height="15" rx="0" fill="#c9cac9"/>
+<rect x="88" y="107" width="28" height="15" rx="0" fill="#a1a3a3"/>
+<rect x="124" y="107" width="28" height="15" rx="0" fill="#797979"/>
+<rect x="160" y="107" width="28" height="15" rx="0" fill="#535455"/>
+<rect x="196" y="107" width="28" height="15" rx="0" fill="#323232"/>
+<text x="12" y="146" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="142" lengthAdjust="spacingAndGlyphs">Moderate red</text>
+<text x="12" y="158" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="167" lengthAdjust="spacingAndGlyphs">Row 2, patch 3 from the left</text>
+<text x="12" y="251" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="203" lengthAdjust="spacingAndGlyphs">Lay the card with Dark skin at the</text>
+<text x="12" y="262" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="197" lengthAdjust="spacingAndGlyphs">top left. Set the tip flat inside</text>
+<text x="12" y="273" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="101" lengthAdjust="spacingAndGlyphs">the framed patch.</text>
+<rect x="12.5" y="166.5" width="215" height="65" rx="8" fill="none" stroke="#ffff00"/>
+<text x="24" y="192" font-size="21.82" fill="#ffff00" font-family="Consolas, Menlo, monospace" textLength="82" lengthAdjust="spacingAndGlyphs">Release</text>
+<text x="24" y="207" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="167" lengthAdjust="spacingAndGlyphs">Measuring starts on release.</text>
+<rect x="0" y="292" width="240" height="28" rx="0" fill="#101410"/>
+<circle cx="20.5" cy="305.5" r="6" fill="none" stroke="#c6c3c6"/>
+<circle cx="20.5" cy="305.5" r="2" fill="#c6c3c6" stroke="none"/>
+<text x="34" y="309" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="185" lengthAdjust="spacingAndGlyphs">Release: measure. Hold: go back</text></g>
+<text x="394" y="1296.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">Measuring starts when you let go, so the press</text>
+<text x="394" y="1313.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">can't tilt the tip.</text>
+<text x="394" y="1338.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Release → 4.</text>
+<text x="394" y="1355.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Hold for 1 s → goes back one patch → 7.</text>
+<text x="394" y="1372.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Redoing a patch: hold → cancels → 14 or 15.</text>
+<rect x="740" y="828" width="344" height="624" rx="10" fill="#fff" stroke="#d4d4cc"/>
+<text x="754" y="856" font-size="16" font-weight="bold" font-family="Segoe UI, Arial" fill="#222">4. Measuring</text>
+<rect x="756.0" y="864" width="312.0" height="412.0" rx="6" fill="#1b1b1b"/>
+<g transform="translate(762.0,870) scale(1.25)"><rect width="240" height="320" fill="#000000"/>
+<text x="12" y="21" font-size="21.82" fill="#ffff00" font-family="Consolas, Menlo, monospace" textLength="106" lengthAdjust="spacingAndGlyphs">CALIBRATE</text>
+<text x="199" y="17" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="29" lengthAdjust="spacingAndGlyphs">14/24</text>
+<rect x="12" y="28" width="216" height="1" rx="0" fill="#393c39"/>
+<rect x="16" y="38" width="28" height="15" rx="0" fill="#744f41"/>
+<rect x="52" y="38" width="28" height="15" rx="0" fill="#c5907f"/>
+<rect x="88" y="38" width="28" height="15" rx="0" fill="#5b789b"/>
+<rect x="124" y="38" width="28" height="15" rx="0" fill="#5b6c40"/>
+<rect x="160" y="38" width="28" height="15" rx="0" fill="#837faf"/>
+<rect x="196" y="38" width="28" height="15" rx="0" fill="#5fbdac"/>
+<rect x="16" y="61" width="28" height="15" rx="0" fill="#e07c30"/>
+<rect x="52" y="61" width="28" height="15" rx="0" fill="#455aa7"/>
+<rect x="88.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#c5505f"/>
+<rect x="84.5" y="57.5" width="35" height="22" rx="0" fill="none" stroke="#ffffff"/>
+<rect x="85.5" y="58.5" width="33" height="20" rx="0" fill="none" stroke="#ffffff"/>
+<rect x="124.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#5d3a68"/>
+<rect x="160.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#9cbb3a"/>
+<rect x="196.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#e3a127"/>
+<rect x="16.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#283e91"/>
+<rect x="52.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#3d9346"/>
+<rect x="88.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#b23639"/>
+<rect x="124.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#ecc70f"/>
+<rect x="160.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#bf4f92"/>
+<rect x="196.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#0085a5"/>
+<rect x="16" y="107" width="28" height="15" rx="0" fill="#f1f2eb"/>
+<rect x="52" y="107" width="28" height="15" rx="0" fill="#c9cac9"/>
+<rect x="88" y="107" width="28" height="15" rx="0" fill="#a1a3a3"/>
+<rect x="124" y="107" width="28" height="15" rx="0" fill="#797979"/>
+<rect x="160" y="107" width="28" height="15" rx="0" fill="#535455"/>
+<rect x="196" y="107" width="28" height="15" rx="0" fill="#323232"/>
+<text x="12" y="146" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="142" lengthAdjust="spacingAndGlyphs">Moderate red</text>
+<text x="12" y="158" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="167" lengthAdjust="spacingAndGlyphs">Row 2, patch 3 from the left</text>
+<text x="12" y="251" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="203" lengthAdjust="spacingAndGlyphs">Lay the card with Dark skin at the</text>
+<text x="12" y="262" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="197" lengthAdjust="spacingAndGlyphs">top left. Set the tip flat inside</text>
+<text x="12" y="273" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="101" lengthAdjust="spacingAndGlyphs">the framed patch.</text>
+<rect x="12.5" y="166.5" width="215" height="65" rx="8" fill="none" stroke="#ffff00"/>
+<text x="24" y="192" font-size="21.82" fill="#ffff00" font-family="Consolas, Menlo, monospace" textLength="106" lengthAdjust="spacingAndGlyphs">Measuring</text>
+<text x="24" y="207" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="143" lengthAdjust="spacingAndGlyphs">Hold still for a moment.</text>
+<rect x="0" y="292" width="240" height="28" rx="0" fill="#101410"/>
+<circle cx="20.5" cy="305.5" r="6" fill="none" stroke="#c6c3c6"/>
+<circle cx="20.5" cy="305.5" r="2" fill="#c6c3c6" stroke="none"/>
+<text x="34" y="309" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="59" lengthAdjust="spacingAndGlyphs">Hold still</text></g>
+<text x="754" y="1296.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">About 2 s, or up to 6 s on White.</text>
+<text x="754" y="1321.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Reading accepted → 5 or 6.</text>
+<text x="754" y="1338.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Rejected → 8 to 11. No sensor → 12.</text>
+<text x="754" y="1355.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Last patch → 14, 15 or 16.</text>
+<rect x="1100" y="828" width="344" height="624" rx="10" fill="#fff" stroke="#d4d4cc"/>
+<text x="1114" y="856" font-size="16" font-weight="bold" font-family="Segoe UI, Arial" fill="#222">5. Measured</text>
+<rect x="1116.0" y="864" width="312.0" height="412.0" rx="6" fill="#1b1b1b"/>
+<g transform="translate(1122.0,870) scale(1.25)"><rect width="240" height="320" fill="#000000"/>
+<text x="12" y="21" font-size="21.82" fill="#ffff00" font-family="Consolas, Menlo, monospace" textLength="106" lengthAdjust="spacingAndGlyphs">CALIBRATE</text>
+<text x="199" y="17" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="29" lengthAdjust="spacingAndGlyphs">15/24</text>
+<rect x="12" y="28" width="216" height="1" rx="0" fill="#393c39"/>
+<rect x="16" y="38" width="28" height="15" rx="0" fill="#744f41"/>
+<rect x="52" y="38" width="28" height="15" rx="0" fill="#c5907f"/>
+<rect x="88" y="38" width="28" height="15" rx="0" fill="#5b789b"/>
+<rect x="124" y="38" width="28" height="15" rx="0" fill="#5b6c40"/>
+<rect x="160" y="38" width="28" height="15" rx="0" fill="#837faf"/>
+<rect x="196" y="38" width="28" height="15" rx="0" fill="#5fbdac"/>
+<rect x="16" y="61" width="28" height="15" rx="0" fill="#e07c30"/>
+<rect x="52" y="61" width="28" height="15" rx="0" fill="#455aa7"/>
+<rect x="88" y="61" width="28" height="15" rx="0" fill="#c5505f"/>
+<rect x="124.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#5d3a68"/>
+<rect x="120.5" y="57.5" width="35" height="22" rx="0" fill="none" stroke="#ffffff"/>
+<rect x="121.5" y="58.5" width="33" height="20" rx="0" fill="none" stroke="#ffffff"/>
+<rect x="160.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#9cbb3a"/>
+<rect x="196.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#e3a127"/>
+<rect x="16.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#283e91"/>
+<rect x="52.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#3d9346"/>
+<rect x="88.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#b23639"/>
+<rect x="124.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#ecc70f"/>
+<rect x="160.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#bf4f92"/>
+<rect x="196.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#0085a5"/>
+<rect x="16" y="107" width="28" height="15" rx="0" fill="#f1f2eb"/>
+<rect x="52" y="107" width="28" height="15" rx="0" fill="#c9cac9"/>
+<rect x="88" y="107" width="28" height="15" rx="0" fill="#a1a3a3"/>
+<rect x="124" y="107" width="28" height="15" rx="0" fill="#797979"/>
+<rect x="160" y="107" width="28" height="15" rx="0" fill="#535455"/>
+<rect x="196" y="107" width="28" height="15" rx="0" fill="#323232"/>
+<text x="12" y="146" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="70" lengthAdjust="spacingAndGlyphs">Purple</text>
+<text x="12" y="158" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="167" lengthAdjust="spacingAndGlyphs">Row 2, patch 4 from the left</text>
+<rect x="12" y="240" width="106" height="32" rx="0" fill="#c5505f"/>
+<rect x="122" y="240" width="106" height="32" rx="0" fill="#ba5763"/>
+<text x="12" y="284" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="23" lengthAdjust="spacingAndGlyphs">Card</text>
+<text x="122" y="284" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="89" lengthAdjust="spacingAndGlyphs">Reading, so far</text>
+<rect x="12.5" y="166.5" width="215" height="65" rx="8" fill="none" stroke="#00ff00"/>
+<text x="24" y="192" font-size="21.82" fill="#00ff00" font-family="Consolas, Menlo, monospace" textLength="94" lengthAdjust="spacingAndGlyphs">Measured</text>
+<text x="24" y="207" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="155" lengthAdjust="spacingAndGlyphs">Moderate red saved. Now do</text>
+<text x="24" y="218" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="41" lengthAdjust="spacingAndGlyphs">Purple.</text>
+<rect x="0" y="292" width="240" height="28" rx="0" fill="#101410"/>
+<circle cx="20.5" cy="305.5" r="6" fill="none" stroke="#c6c3c6"/>
+<circle cx="20.5" cy="305.5" r="2" fill="#c6c3c6" stroke="none"/>
+<text x="34" y="309" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="173" lengthAdjust="spacingAndGlyphs">Press: measure. Hold: go back</text></g>
+<text x="1114" y="1296.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">The card's color beside the reading, which isn't</text>
+<text x="1114" y="1313.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">fully corrected yet.</text>
+<text x="1114" y="1338.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Press → 3.</text>
+<text x="1114" y="1355.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ No input for 2 min → 22.</text>
+<rect x="20" y="1468" width="344" height="624" rx="10" fill="#fff" stroke="#d4d4cc"/>
+<text x="34" y="1496" font-size="16" font-weight="bold" font-family="Segoe UI, Arial" fill="#222">6. Wrong patch?</text>
+<rect x="36.0" y="1504" width="312.0" height="412.0" rx="6" fill="#1b1b1b"/>
+<g transform="translate(42.0,1510) scale(1.25)"><rect width="240" height="320" fill="#000000"/>
+<text x="12" y="21" font-size="21.82" fill="#ffff00" font-family="Consolas, Menlo, monospace" textLength="106" lengthAdjust="spacingAndGlyphs">CALIBRATE</text>
+<text x="199" y="17" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="29" lengthAdjust="spacingAndGlyphs">15/24</text>
+<rect x="12" y="28" width="216" height="1" rx="0" fill="#393c39"/>
+<rect x="16" y="38" width="28" height="15" rx="0" fill="#744f41"/>
+<rect x="52" y="38" width="28" height="15" rx="0" fill="#c5907f"/>
+<rect x="88" y="38" width="28" height="15" rx="0" fill="#5b789b"/>
+<rect x="124" y="38" width="28" height="15" rx="0" fill="#5b6c40"/>
+<rect x="160" y="38" width="28" height="15" rx="0" fill="#837faf"/>
+<rect x="196" y="38" width="28" height="15" rx="0" fill="#5fbdac"/>
+<rect x="16" y="61" width="28" height="15" rx="0" fill="#e07c30"/>
+<rect x="52" y="61" width="28" height="15" rx="0" fill="#455aa7"/>
+<rect x="88" y="61" width="28" height="15" rx="0" fill="#c5505f"/>
+<rect x="124.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#5d3a68"/>
+<rect x="120.5" y="57.5" width="35" height="22" rx="0" fill="none" stroke="#ffffff"/>
+<rect x="121.5" y="58.5" width="33" height="20" rx="0" fill="none" stroke="#ffffff"/>
+<rect x="160.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#9cbb3a"/>
+<rect x="196.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#e3a127"/>
+<rect x="16.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#283e91"/>
+<rect x="52.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#3d9346"/>
+<rect x="88.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#b23639"/>
+<rect x="124.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#ecc70f"/>
+<rect x="160.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#bf4f92"/>
+<rect x="196.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#0085a5"/>
+<rect x="16" y="107" width="28" height="15" rx="0" fill="#f1f2eb"/>
+<rect x="52" y="107" width="28" height="15" rx="0" fill="#c9cac9"/>
+<rect x="88" y="107" width="28" height="15" rx="0" fill="#a1a3a3"/>
+<rect x="124" y="107" width="28" height="15" rx="0" fill="#797979"/>
+<rect x="160" y="107" width="28" height="15" rx="0" fill="#535455"/>
+<rect x="196" y="107" width="28" height="15" rx="0" fill="#323232"/>
+<text x="12" y="146" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="70" lengthAdjust="spacingAndGlyphs">Purple</text>
+<text x="12" y="158" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="167" lengthAdjust="spacingAndGlyphs">Row 2, patch 4 from the left</text>
+<rect x="12" y="240" width="106" height="32" rx="0" fill="#c5505f"/>
+<rect x="122" y="240" width="106" height="32" rx="0" fill="#5c3e65"/>
+<text x="12" y="284" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="23" lengthAdjust="spacingAndGlyphs">Card</text>
+<text x="122" y="284" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="89" lengthAdjust="spacingAndGlyphs">Reading, so far</text>
+<rect x="12.5" y="166.5" width="215" height="65" rx="8" fill="none" stroke="#ffff00"/>
+<text x="24" y="192" font-size="21.82" fill="#ffff00" font-family="Consolas, Menlo, monospace" textLength="142" lengthAdjust="spacingAndGlyphs">Wrong patch?</text>
+<text x="24" y="207" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="179" lengthAdjust="spacingAndGlyphs">That didn't look like Moderate</text>
+<text x="24" y="218" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="23" lengthAdjust="spacingAndGlyphs">red.</text>
+<rect x="0" y="292" width="240" height="28" rx="0" fill="#101410"/>
+<circle cx="20.5" cy="305.5" r="6" fill="none" stroke="#c6c3c6"/>
+<circle cx="20.5" cy="305.5" r="2" fill="#c6c3c6" stroke="none"/>
+<text x="34" y="309" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="173" lengthAdjust="spacingAndGlyphs">Press: measure. Hold: go back</text></g>
+<text x="34" y="1936.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">The reading fits another patch much better.</text>
+<text x="34" y="1961.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Hold → goes back to it → 7.</text>
+<text x="34" y="1978.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ It was the right patch: press → 3.</text>
+<rect x="380" y="1468" width="344" height="624" rx="10" fill="#fff" stroke="#d4d4cc"/>
+<text x="394" y="1496" font-size="16" font-weight="bold" font-family="Segoe UI, Arial" fill="#222">7. Once more</text>
+<rect x="396.0" y="1504" width="312.0" height="412.0" rx="6" fill="#1b1b1b"/>
+<g transform="translate(402.0,1510) scale(1.25)"><rect width="240" height="320" fill="#000000"/>
+<text x="12" y="21" font-size="21.82" fill="#ffff00" font-family="Consolas, Menlo, monospace" textLength="106" lengthAdjust="spacingAndGlyphs">CALIBRATE</text>
+<text x="199" y="17" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="29" lengthAdjust="spacingAndGlyphs">14/24</text>
+<rect x="12" y="28" width="216" height="1" rx="0" fill="#393c39"/>
+<rect x="16" y="38" width="28" height="15" rx="0" fill="#744f41"/>
+<rect x="52" y="38" width="28" height="15" rx="0" fill="#c5907f"/>
+<rect x="88" y="38" width="28" height="15" rx="0" fill="#5b789b"/>
+<rect x="124" y="38" width="28" height="15" rx="0" fill="#5b6c40"/>
+<rect x="160" y="38" width="28" height="15" rx="0" fill="#837faf"/>
+<rect x="196" y="38" width="28" height="15" rx="0" fill="#5fbdac"/>
+<rect x="16" y="61" width="28" height="15" rx="0" fill="#e07c30"/>
+<rect x="52" y="61" width="28" height="15" rx="0" fill="#455aa7"/>
+<rect x="88.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#c5505f"/>
+<rect x="84.5" y="57.5" width="35" height="22" rx="0" fill="none" stroke="#ffffff"/>
+<rect x="85.5" y="58.5" width="33" height="20" rx="0" fill="none" stroke="#ffffff"/>
+<rect x="124.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#5d3a68"/>
+<rect x="160.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#9cbb3a"/>
+<rect x="196.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#e3a127"/>
+<rect x="16.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#283e91"/>
+<rect x="52.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#3d9346"/>
+<rect x="88.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#b23639"/>
+<rect x="124.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#ecc70f"/>
+<rect x="160.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#bf4f92"/>
+<rect x="196.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#0085a5"/>
+<rect x="16" y="107" width="28" height="15" rx="0" fill="#f1f2eb"/>
+<rect x="52" y="107" width="28" height="15" rx="0" fill="#c9cac9"/>
+<rect x="88" y="107" width="28" height="15" rx="0" fill="#a1a3a3"/>
+<rect x="124" y="107" width="28" height="15" rx="0" fill="#797979"/>
+<rect x="160" y="107" width="28" height="15" rx="0" fill="#535455"/>
+<rect x="196" y="107" width="28" height="15" rx="0" fill="#323232"/>
+<text x="12" y="146" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="142" lengthAdjust="spacingAndGlyphs">Moderate red</text>
+<text x="12" y="158" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="167" lengthAdjust="spacingAndGlyphs">Row 2, patch 3 from the left</text>
+<text x="12" y="251" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="203" lengthAdjust="spacingAndGlyphs">Lay the card with Dark skin at the</text>
+<text x="12" y="262" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="197" lengthAdjust="spacingAndGlyphs">top left. Set the tip flat inside</text>
+<text x="12" y="273" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="101" lengthAdjust="spacingAndGlyphs">the framed patch.</text>
+<rect x="12.5" y="166.5" width="215" height="65" rx="8" fill="none" stroke="#c6c3c6"/>
+<text x="24" y="192" font-size="21.82" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="106" lengthAdjust="spacingAndGlyphs">Once more</text>
+<text x="24" y="207" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="149" lengthAdjust="spacingAndGlyphs">Measure this patch again.</text>
+<rect x="0" y="292" width="240" height="28" rx="0" fill="#101410"/>
+<circle cx="20.5" cy="305.5" r="6" fill="none" stroke="#c6c3c6"/>
+<circle cx="20.5" cy="305.5" r="2" fill="#c6c3c6" stroke="none"/>
+<text x="34" y="309" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="173" lengthAdjust="spacingAndGlyphs">Press: measure. Hold: go back</text></g>
+<text x="394" y="1936.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">After going back, or when redoing the worst patch.</text>
+<text x="394" y="1961.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Press and release → 4.</text>
+<text x="394" y="1978.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ No input for 2 min → 22.</text>
+<rect x="740" y="1468" width="344" height="624" rx="10" fill="#fff" stroke="#d4d4cc"/>
+<text x="754" y="1496" font-size="16" font-weight="bold" font-family="Segoe UI, Arial" fill="#222">8. It moved</text>
+<rect x="756.0" y="1504" width="312.0" height="412.0" rx="6" fill="#1b1b1b"/>
+<g transform="translate(762.0,1510) scale(1.25)"><rect width="240" height="320" fill="#000000"/>
+<text x="12" y="21" font-size="21.82" fill="#ffff00" font-family="Consolas, Menlo, monospace" textLength="106" lengthAdjust="spacingAndGlyphs">CALIBRATE</text>
+<text x="199" y="17" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="29" lengthAdjust="spacingAndGlyphs">14/24</text>
+<rect x="12" y="28" width="216" height="1" rx="0" fill="#393c39"/>
+<rect x="16" y="38" width="28" height="15" rx="0" fill="#744f41"/>
+<rect x="52" y="38" width="28" height="15" rx="0" fill="#c5907f"/>
+<rect x="88" y="38" width="28" height="15" rx="0" fill="#5b789b"/>
+<rect x="124" y="38" width="28" height="15" rx="0" fill="#5b6c40"/>
+<rect x="160" y="38" width="28" height="15" rx="0" fill="#837faf"/>
+<rect x="196" y="38" width="28" height="15" rx="0" fill="#5fbdac"/>
+<rect x="16" y="61" width="28" height="15" rx="0" fill="#e07c30"/>
+<rect x="52" y="61" width="28" height="15" rx="0" fill="#455aa7"/>
+<rect x="88.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#c5505f"/>
+<rect x="84.5" y="57.5" width="35" height="22" rx="0" fill="none" stroke="#ffffff"/>
+<rect x="85.5" y="58.5" width="33" height="20" rx="0" fill="none" stroke="#ffffff"/>
+<rect x="124.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#5d3a68"/>
+<rect x="160.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#9cbb3a"/>
+<rect x="196.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#e3a127"/>
+<rect x="16.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#283e91"/>
+<rect x="52.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#3d9346"/>
+<rect x="88.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#b23639"/>
+<rect x="124.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#ecc70f"/>
+<rect x="160.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#bf4f92"/>
+<rect x="196.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#0085a5"/>
+<rect x="16" y="107" width="28" height="15" rx="0" fill="#f1f2eb"/>
+<rect x="52" y="107" width="28" height="15" rx="0" fill="#c9cac9"/>
+<rect x="88" y="107" width="28" height="15" rx="0" fill="#a1a3a3"/>
+<rect x="124" y="107" width="28" height="15" rx="0" fill="#797979"/>
+<rect x="160" y="107" width="28" height="15" rx="0" fill="#535455"/>
+<rect x="196" y="107" width="28" height="15" rx="0" fill="#323232"/>
+<text x="12" y="146" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="142" lengthAdjust="spacingAndGlyphs">Moderate red</text>
+<text x="12" y="158" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="167" lengthAdjust="spacingAndGlyphs">Row 2, patch 3 from the left</text>
+<text x="12" y="251" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="203" lengthAdjust="spacingAndGlyphs">Lay the card with Dark skin at the</text>
+<text x="12" y="262" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="197" lengthAdjust="spacingAndGlyphs">top left. Set the tip flat inside</text>
+<text x="12" y="273" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="101" lengthAdjust="spacingAndGlyphs">the framed patch.</text>
+<rect x="12.5" y="166.5" width="215" height="65" rx="8" fill="none" stroke="#ff0000"/>
+<text x="24" y="192" font-size="21.82" fill="#ff0000" font-family="Consolas, Menlo, monospace" textLength="94" lengthAdjust="spacingAndGlyphs">It moved</text>
+<text x="24" y="207" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="167" lengthAdjust="spacingAndGlyphs">Hold the tip still and press</text>
+<text x="24" y="218" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="35" lengthAdjust="spacingAndGlyphs">again.</text>
+<rect x="0" y="292" width="240" height="28" rx="0" fill="#101410"/>
+<circle cx="20.5" cy="305.5" r="6" fill="none" stroke="#c6c3c6"/>
+<circle cx="20.5" cy="305.5" r="2" fill="#c6c3c6" stroke="none"/>
+<text x="34" y="309" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="173" lengthAdjust="spacingAndGlyphs">Press: measure. Hold: go back</text></g>
+<text x="754" y="1936.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">The readings of this patch didn't agree with each</text>
+<text x="754" y="1953.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">other.</text>
+<text x="754" y="1978.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Press and release → 4.</text>
+<text x="754" y="1995.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ No input for 2 min → 22.</text>
+<rect x="1100" y="1468" width="344" height="624" rx="10" fill="#fff" stroke="#d4d4cc"/>
+<text x="1114" y="1496" font-size="16" font-weight="bold" font-family="Segoe UI, Arial" fill="#222">9. No white found</text>
+<rect x="1116.0" y="1504" width="312.0" height="412.0" rx="6" fill="#1b1b1b"/>
+<g transform="translate(1122.0,1510) scale(1.25)"><rect width="240" height="320" fill="#000000"/>
+<text x="12" y="21" font-size="21.82" fill="#ffff00" font-family="Consolas, Menlo, monospace" textLength="106" lengthAdjust="spacingAndGlyphs">CALIBRATE</text>
+<text x="205" y="17" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="23" lengthAdjust="spacingAndGlyphs">0/24</text>
+<rect x="12" y="28" width="216" height="1" rx="0" fill="#393c39"/>
+<rect x="16.5" y="38.5" width="27" height="14" rx="0" fill="none" stroke="#744f41"/>
+<rect x="52.5" y="38.5" width="27" height="14" rx="0" fill="none" stroke="#c5907f"/>
+<rect x="88.5" y="38.5" width="27" height="14" rx="0" fill="none" stroke="#5b789b"/>
+<rect x="124.5" y="38.5" width="27" height="14" rx="0" fill="none" stroke="#5b6c40"/>
+<rect x="160.5" y="38.5" width="27" height="14" rx="0" fill="none" stroke="#837faf"/>
+<rect x="196.5" y="38.5" width="27" height="14" rx="0" fill="none" stroke="#5fbdac"/>
+<rect x="16.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#e07c30"/>
+<rect x="52.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#455aa7"/>
+<rect x="88.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#c5505f"/>
+<rect x="124.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#5d3a68"/>
+<rect x="160.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#9cbb3a"/>
+<rect x="196.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#e3a127"/>
+<rect x="16.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#283e91"/>
+<rect x="52.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#3d9346"/>
+<rect x="88.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#b23639"/>
+<rect x="124.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#ecc70f"/>
+<rect x="160.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#bf4f92"/>
+<rect x="196.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#0085a5"/>
+<rect x="16.5" y="107.5" width="27" height="14" rx="0" fill="none" stroke="#f1f2eb"/>
+<rect x="12.5" y="103.5" width="35" height="22" rx="0" fill="none" stroke="#ffffff"/>
+<rect x="13.5" y="104.5" width="33" height="20" rx="0" fill="none" stroke="#ffffff"/>
+<rect x="52.5" y="107.5" width="27" height="14" rx="0" fill="none" stroke="#c9cac9"/>
+<rect x="88.5" y="107.5" width="27" height="14" rx="0" fill="none" stroke="#a1a3a3"/>
+<rect x="124.5" y="107.5" width="27" height="14" rx="0" fill="none" stroke="#797979"/>
+<rect x="160.5" y="107.5" width="27" height="14" rx="0" fill="none" stroke="#535455"/>
+<rect x="196.5" y="107.5" width="27" height="14" rx="0" fill="none" stroke="#323232"/>
+<text x="12" y="146" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="58" lengthAdjust="spacingAndGlyphs">White</text>
+<text x="12" y="158" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="167" lengthAdjust="spacingAndGlyphs">Row 4, patch 1 from the left</text>
+<text x="12" y="251" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="203" lengthAdjust="spacingAndGlyphs">Lay the card with Dark skin at the</text>
+<text x="12" y="262" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="197" lengthAdjust="spacingAndGlyphs">top left. Set the tip flat inside</text>
+<text x="12" y="273" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="101" lengthAdjust="spacingAndGlyphs">the framed patch.</text>
+<rect x="12.5" y="166.5" width="215" height="65" rx="8" fill="none" stroke="#ff0000"/>
+<text x="24" y="192" font-size="21.82" fill="#ff0000" font-family="Consolas, Menlo, monospace" textLength="166" lengthAdjust="spacingAndGlyphs">No white found</text>
+<text x="24" y="207" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="185" lengthAdjust="spacingAndGlyphs">Place the tip flat on the white</text>
+<text x="24" y="218" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="131" lengthAdjust="spacingAndGlyphs">patch and press again.</text>
+<rect x="0" y="292" width="240" height="28" rx="0" fill="#101410"/>
+<circle cx="20.5" cy="305.5" r="6" fill="none" stroke="#c6c3c6"/>
+<circle cx="20.5" cy="305.5" r="2" fill="#c6c3c6" stroke="none"/>
+<text x="34" y="309" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="167" lengthAdjust="spacingAndGlyphs">Press and release to measure</text></g>
+<text x="1114" y="1936.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">First patch only: the tip wasn't flat on White.</text>
+<text x="1114" y="1961.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Press and release → 4.</text>
+<text x="1114" y="1978.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ No input for 2 min → 22.</text>
+<rect x="20" y="2108" width="344" height="624" rx="10" fill="#fff" stroke="#d4d4cc"/>
+<text x="34" y="2136" font-size="16" font-weight="bold" font-family="Segoe UI, Arial" fill="#222">10. Too much light</text>
+<rect x="36.0" y="2144" width="312.0" height="412.0" rx="6" fill="#1b1b1b"/>
+<g transform="translate(42.0,2150) scale(1.25)"><rect width="240" height="320" fill="#000000"/>
+<text x="12" y="21" font-size="21.82" fill="#ffff00" font-family="Consolas, Menlo, monospace" textLength="106" lengthAdjust="spacingAndGlyphs">CALIBRATE</text>
+<text x="199" y="17" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="29" lengthAdjust="spacingAndGlyphs">14/24</text>
+<rect x="12" y="28" width="216" height="1" rx="0" fill="#393c39"/>
+<rect x="16" y="38" width="28" height="15" rx="0" fill="#744f41"/>
+<rect x="52" y="38" width="28" height="15" rx="0" fill="#c5907f"/>
+<rect x="88" y="38" width="28" height="15" rx="0" fill="#5b789b"/>
+<rect x="124" y="38" width="28" height="15" rx="0" fill="#5b6c40"/>
+<rect x="160" y="38" width="28" height="15" rx="0" fill="#837faf"/>
+<rect x="196" y="38" width="28" height="15" rx="0" fill="#5fbdac"/>
+<rect x="16" y="61" width="28" height="15" rx="0" fill="#e07c30"/>
+<rect x="52" y="61" width="28" height="15" rx="0" fill="#455aa7"/>
+<rect x="88.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#c5505f"/>
+<rect x="84.5" y="57.5" width="35" height="22" rx="0" fill="none" stroke="#ffffff"/>
+<rect x="85.5" y="58.5" width="33" height="20" rx="0" fill="none" stroke="#ffffff"/>
+<rect x="124.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#5d3a68"/>
+<rect x="160.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#9cbb3a"/>
+<rect x="196.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#e3a127"/>
+<rect x="16.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#283e91"/>
+<rect x="52.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#3d9346"/>
+<rect x="88.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#b23639"/>
+<rect x="124.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#ecc70f"/>
+<rect x="160.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#bf4f92"/>
+<rect x="196.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#0085a5"/>
+<rect x="16" y="107" width="28" height="15" rx="0" fill="#f1f2eb"/>
+<rect x="52" y="107" width="28" height="15" rx="0" fill="#c9cac9"/>
+<rect x="88" y="107" width="28" height="15" rx="0" fill="#a1a3a3"/>
+<rect x="124" y="107" width="28" height="15" rx="0" fill="#797979"/>
+<rect x="160" y="107" width="28" height="15" rx="0" fill="#535455"/>
+<rect x="196" y="107" width="28" height="15" rx="0" fill="#323232"/>
+<text x="12" y="146" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="142" lengthAdjust="spacingAndGlyphs">Moderate red</text>
+<text x="12" y="158" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="167" lengthAdjust="spacingAndGlyphs">Row 2, patch 3 from the left</text>
+<text x="12" y="251" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="203" lengthAdjust="spacingAndGlyphs">Lay the card with Dark skin at the</text>
+<text x="12" y="262" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="197" lengthAdjust="spacingAndGlyphs">top left. Set the tip flat inside</text>
+<text x="12" y="273" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="101" lengthAdjust="spacingAndGlyphs">the framed patch.</text>
+<rect x="12.5" y="166.5" width="215" height="65" rx="8" fill="none" stroke="#ff0000"/>
+<text x="24" y="192" font-size="21.82" fill="#ff0000" font-family="Consolas, Menlo, monospace" textLength="166" lengthAdjust="spacingAndGlyphs">Too much light</text>
+<text x="24" y="207" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="185" lengthAdjust="spacingAndGlyphs">Shade the tip from bright light</text>
+<text x="24" y="218" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="95" lengthAdjust="spacingAndGlyphs">and press again.</text>
+<rect x="0" y="292" width="240" height="28" rx="0" fill="#101410"/>
+<circle cx="20.5" cy="305.5" r="6" fill="none" stroke="#c6c3c6"/>
+<circle cx="20.5" cy="305.5" r="2" fill="#c6c3c6" stroke="none"/>
+<text x="34" y="309" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="173" lengthAdjust="spacingAndGlyphs">Press: measure. Hold: go back</text></g>
+<text x="34" y="2576.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">Sunlight or a lamp is too bright for the sensor.</text>
+<text x="34" y="2601.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Press and release → 4.</text>
+<text x="34" y="2618.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ No input for 2 min → 22.</text>
+<rect x="380" y="2108" width="344" height="624" rx="10" fill="#fff" stroke="#d4d4cc"/>
+<text x="394" y="2136" font-size="16" font-weight="bold" font-family="Segoe UI, Arial" fill="#222">11. Was White right?</text>
+<rect x="396.0" y="2144" width="312.0" height="412.0" rx="6" fill="#1b1b1b"/>
+<g transform="translate(402.0,2150) scale(1.25)"><rect width="240" height="320" fill="#000000"/>
+<text x="12" y="21" font-size="21.82" fill="#ffff00" font-family="Consolas, Menlo, monospace" textLength="106" lengthAdjust="spacingAndGlyphs">CALIBRATE</text>
+<text x="205" y="17" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="23" lengthAdjust="spacingAndGlyphs">1/24</text>
+<rect x="12" y="28" width="216" height="1" rx="0" fill="#393c39"/>
+<rect x="16.5" y="38.5" width="27" height="14" rx="0" fill="none" stroke="#744f41"/>
+<rect x="52.5" y="38.5" width="27" height="14" rx="0" fill="none" stroke="#c5907f"/>
+<rect x="88.5" y="38.5" width="27" height="14" rx="0" fill="none" stroke="#5b789b"/>
+<rect x="124.5" y="38.5" width="27" height="14" rx="0" fill="none" stroke="#5b6c40"/>
+<rect x="160.5" y="38.5" width="27" height="14" rx="0" fill="none" stroke="#837faf"/>
+<rect x="196.5" y="38.5" width="27" height="14" rx="0" fill="none" stroke="#5fbdac"/>
+<rect x="16.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#e07c30"/>
+<rect x="52.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#455aa7"/>
+<rect x="88.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#c5505f"/>
+<rect x="124.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#5d3a68"/>
+<rect x="160.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#9cbb3a"/>
+<rect x="196.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#e3a127"/>
+<rect x="16.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#283e91"/>
+<rect x="52.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#3d9346"/>
+<rect x="88.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#b23639"/>
+<rect x="124.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#ecc70f"/>
+<rect x="160.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#bf4f92"/>
+<rect x="196.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#0085a5"/>
+<rect x="16" y="107" width="28" height="15" rx="0" fill="#f1f2eb"/>
+<rect x="52.5" y="107.5" width="27" height="14" rx="0" fill="none" stroke="#c9cac9"/>
+<rect x="48.5" y="103.5" width="35" height="22" rx="0" fill="none" stroke="#ffffff"/>
+<rect x="49.5" y="104.5" width="33" height="20" rx="0" fill="none" stroke="#ffffff"/>
+<rect x="88.5" y="107.5" width="27" height="14" rx="0" fill="none" stroke="#a1a3a3"/>
+<rect x="124.5" y="107.5" width="27" height="14" rx="0" fill="none" stroke="#797979"/>
+<rect x="160.5" y="107.5" width="27" height="14" rx="0" fill="none" stroke="#535455"/>
+<rect x="196.5" y="107.5" width="27" height="14" rx="0" fill="none" stroke="#323232"/>
+<text x="12" y="146" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="106" lengthAdjust="spacingAndGlyphs">Neutral 8</text>
+<text x="12" y="158" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="167" lengthAdjust="spacingAndGlyphs">Row 4, patch 2 from the left</text>
+<rect x="12" y="240" width="106" height="32" rx="0" fill="#f1f2eb"/>
+<rect x="122" y="240" width="106" height="32" rx="0" fill="#f1f2ec"/>
+<text x="12" y="284" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="23" lengthAdjust="spacingAndGlyphs">Card</text>
+<text x="122" y="284" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="89" lengthAdjust="spacingAndGlyphs">Reading, so far</text>
+<rect x="12.5" y="166.5" width="215" height="65" rx="8" fill="none" stroke="#ff0000"/>
+<text x="24" y="192" font-size="21.82" fill="#ff0000" font-family="Consolas, Menlo, monospace" textLength="190" lengthAdjust="spacingAndGlyphs">Was White right?</text>
+<text x="24" y="207" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="191" lengthAdjust="spacingAndGlyphs">This is brighter than White was.</text>
+<text x="24" y="218" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="149" lengthAdjust="spacingAndGlyphs">Hold to go back to White.</text>
+<rect x="0" y="292" width="240" height="28" rx="0" fill="#101410"/>
+<circle cx="20.5" cy="305.5" r="6" fill="none" stroke="#c6c3c6"/>
+<circle cx="20.5" cy="305.5" r="2" fill="#c6c3c6" stroke="none"/>
+<text x="34" y="309" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="173" lengthAdjust="spacingAndGlyphs">Press: measure. Hold: go back</text></g>
+<text x="394" y="2576.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">This patch reflects more than White did, so White</text>
+<text x="394" y="2593.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">was measured on the wrong patch.</text>
+<text x="394" y="2618.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Hold → goes back one patch → 7.</text>
+<text x="394" y="2635.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Press and release → 4.</text>
+<rect x="740" y="2108" width="344" height="624" rx="10" fill="#fff" stroke="#d4d4cc"/>
+<text x="754" y="2136" font-size="16" font-weight="bold" font-family="Segoe UI, Arial" fill="#222">12. Sensor not found</text>
+<rect x="756.0" y="2144" width="312.0" height="412.0" rx="6" fill="#1b1b1b"/>
+<g transform="translate(762.0,2150) scale(1.25)"><rect width="240" height="320" fill="#000000"/>
+<text x="12" y="21" font-size="21.82" fill="#ffff00" font-family="Consolas, Menlo, monospace" textLength="106" lengthAdjust="spacingAndGlyphs">CALIBRATE</text>
+<text x="199" y="17" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="29" lengthAdjust="spacingAndGlyphs">14/24</text>
+<rect x="12" y="28" width="216" height="1" rx="0" fill="#393c39"/>
+<rect x="16" y="38" width="28" height="15" rx="0" fill="#744f41"/>
+<rect x="52" y="38" width="28" height="15" rx="0" fill="#c5907f"/>
+<rect x="88" y="38" width="28" height="15" rx="0" fill="#5b789b"/>
+<rect x="124" y="38" width="28" height="15" rx="0" fill="#5b6c40"/>
+<rect x="160" y="38" width="28" height="15" rx="0" fill="#837faf"/>
+<rect x="196" y="38" width="28" height="15" rx="0" fill="#5fbdac"/>
+<rect x="16" y="61" width="28" height="15" rx="0" fill="#e07c30"/>
+<rect x="52" y="61" width="28" height="15" rx="0" fill="#455aa7"/>
+<rect x="88.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#c5505f"/>
+<rect x="84.5" y="57.5" width="35" height="22" rx="0" fill="none" stroke="#ffffff"/>
+<rect x="85.5" y="58.5" width="33" height="20" rx="0" fill="none" stroke="#ffffff"/>
+<rect x="124.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#5d3a68"/>
+<rect x="160.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#9cbb3a"/>
+<rect x="196.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#e3a127"/>
+<rect x="16.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#283e91"/>
+<rect x="52.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#3d9346"/>
+<rect x="88.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#b23639"/>
+<rect x="124.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#ecc70f"/>
+<rect x="160.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#bf4f92"/>
+<rect x="196.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#0085a5"/>
+<rect x="16" y="107" width="28" height="15" rx="0" fill="#f1f2eb"/>
+<rect x="52" y="107" width="28" height="15" rx="0" fill="#c9cac9"/>
+<rect x="88" y="107" width="28" height="15" rx="0" fill="#a1a3a3"/>
+<rect x="124" y="107" width="28" height="15" rx="0" fill="#797979"/>
+<rect x="160" y="107" width="28" height="15" rx="0" fill="#535455"/>
+<rect x="196" y="107" width="28" height="15" rx="0" fill="#323232"/>
+<text x="12" y="146" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="142" lengthAdjust="spacingAndGlyphs">Moderate red</text>
+<text x="12" y="158" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="167" lengthAdjust="spacingAndGlyphs">Row 2, patch 3 from the left</text>
+<text x="12" y="251" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="203" lengthAdjust="spacingAndGlyphs">Lay the card with Dark skin at the</text>
+<text x="12" y="262" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="197" lengthAdjust="spacingAndGlyphs">top left. Set the tip flat inside</text>
+<text x="12" y="273" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="101" lengthAdjust="spacingAndGlyphs">the framed patch.</text>
+<rect x="12.5" y="166.5" width="215" height="65" rx="8" fill="none" stroke="#ff0000"/>
+<text x="24" y="192" font-size="21.82" fill="#ff0000" font-family="Consolas, Menlo, monospace" textLength="190" lengthAdjust="spacingAndGlyphs">Sensor not found</text>
+<text x="24" y="207" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="143" lengthAdjust="spacingAndGlyphs">Check the sensor wiring.</text>
+<text x="24" y="218" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="137" lengthAdjust="spacingAndGlyphs">Retrying automatically.</text>
+<rect x="0" y="292" width="240" height="28" rx="0" fill="#101410"/>
+<circle cx="20.5" cy="305.5" r="6" fill="none" stroke="#c6c3c6"/>
+<circle cx="20.5" cy="305.5" r="2" fill="#c6c3c6" stroke="none"/>
+<text x="34" y="309" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="131" lengthAdjust="spacingAndGlyphs">Waiting for the sensor</text></g>
+<text x="754" y="2576.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">The sensor isn't responding. It retries every 2 s.</text>
+<text x="754" y="2601.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Check the sensor wiring.</text>
+<text x="754" y="2618.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Sensor responds → 13.</text>
+<text x="754" y="2635.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ No input for 2 min → 22.</text>
+<rect x="1100" y="2108" width="344" height="624" rx="10" fill="#fff" stroke="#d4d4cc"/>
+<text x="1114" y="2136" font-size="16" font-weight="bold" font-family="Segoe UI, Arial" fill="#222">13. Sensor found</text>
+<rect x="1116.0" y="2144" width="312.0" height="412.0" rx="6" fill="#1b1b1b"/>
+<g transform="translate(1122.0,2150) scale(1.25)"><rect width="240" height="320" fill="#000000"/>
+<text x="12" y="21" font-size="21.82" fill="#ffff00" font-family="Consolas, Menlo, monospace" textLength="106" lengthAdjust="spacingAndGlyphs">CALIBRATE</text>
+<text x="199" y="17" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="29" lengthAdjust="spacingAndGlyphs">14/24</text>
+<rect x="12" y="28" width="216" height="1" rx="0" fill="#393c39"/>
+<rect x="16" y="38" width="28" height="15" rx="0" fill="#744f41"/>
+<rect x="52" y="38" width="28" height="15" rx="0" fill="#c5907f"/>
+<rect x="88" y="38" width="28" height="15" rx="0" fill="#5b789b"/>
+<rect x="124" y="38" width="28" height="15" rx="0" fill="#5b6c40"/>
+<rect x="160" y="38" width="28" height="15" rx="0" fill="#837faf"/>
+<rect x="196" y="38" width="28" height="15" rx="0" fill="#5fbdac"/>
+<rect x="16" y="61" width="28" height="15" rx="0" fill="#e07c30"/>
+<rect x="52" y="61" width="28" height="15" rx="0" fill="#455aa7"/>
+<rect x="88.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#c5505f"/>
+<rect x="84.5" y="57.5" width="35" height="22" rx="0" fill="none" stroke="#ffffff"/>
+<rect x="85.5" y="58.5" width="33" height="20" rx="0" fill="none" stroke="#ffffff"/>
+<rect x="124.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#5d3a68"/>
+<rect x="160.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#9cbb3a"/>
+<rect x="196.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#e3a127"/>
+<rect x="16.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#283e91"/>
+<rect x="52.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#3d9346"/>
+<rect x="88.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#b23639"/>
+<rect x="124.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#ecc70f"/>
+<rect x="160.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#bf4f92"/>
+<rect x="196.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#0085a5"/>
+<rect x="16" y="107" width="28" height="15" rx="0" fill="#f1f2eb"/>
+<rect x="52" y="107" width="28" height="15" rx="0" fill="#c9cac9"/>
+<rect x="88" y="107" width="28" height="15" rx="0" fill="#a1a3a3"/>
+<rect x="124" y="107" width="28" height="15" rx="0" fill="#797979"/>
+<rect x="160" y="107" width="28" height="15" rx="0" fill="#535455"/>
+<rect x="196" y="107" width="28" height="15" rx="0" fill="#323232"/>
+<text x="12" y="146" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="142" lengthAdjust="spacingAndGlyphs">Moderate red</text>
+<text x="12" y="158" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="167" lengthAdjust="spacingAndGlyphs">Row 2, patch 3 from the left</text>
+<text x="12" y="251" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="203" lengthAdjust="spacingAndGlyphs">Lay the card with Dark skin at the</text>
+<text x="12" y="262" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="197" lengthAdjust="spacingAndGlyphs">top left. Set the tip flat inside</text>
+<text x="12" y="273" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="101" lengthAdjust="spacingAndGlyphs">the framed patch.</text>
+<rect x="12.5" y="166.5" width="215" height="65" rx="8" fill="none" stroke="#00ff00"/>
+<text x="24" y="192" font-size="21.82" fill="#00ff00" font-family="Consolas, Menlo, monospace" textLength="142" lengthAdjust="spacingAndGlyphs">Sensor found</text>
+<text x="24" y="207" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="113" lengthAdjust="spacingAndGlyphs">Ready to calibrate.</text>
+<rect x="0" y="292" width="240" height="28" rx="0" fill="#101410"/>
+<circle cx="20.5" cy="305.5" r="6" fill="none" stroke="#c6c3c6"/>
+<circle cx="20.5" cy="305.5" r="2" fill="#c6c3c6" stroke="none"/>
+<text x="34" y="309" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="173" lengthAdjust="spacingAndGlyphs">Press: measure. Hold: go back</text></g>
+<text x="1114" y="2576.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">It continues on the same patch.</text>
+<text x="1114" y="2601.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Press and release → 4.</text>
+<text x="1114" y="2618.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ No input for 2 min → 22.</text>
+<text x="24" y="2778" font-size="20" font-weight="bold" font-family="Segoe UI, Arial" fill="#333">Result</text>
+<rect x="24" y="2786" width="1432" height="1" fill="#cfcfc6"/>
+<rect x="20" y="2794" width="344" height="624" rx="10" fill="#fff" stroke="#d4d4cc"/>
+<text x="34" y="2822" font-size="16" font-weight="bold" font-family="Segoe UI, Arial" fill="#222">14. Calibrated</text>
+<rect x="36.0" y="2830" width="312.0" height="412.0" rx="6" fill="#1b1b1b"/>
+<g transform="translate(42.0,2836) scale(1.25)"><rect width="240" height="320" fill="#000000"/>
+<text x="12" y="21" font-size="21.82" fill="#00ff00" font-family="Consolas, Menlo, monospace" textLength="118" lengthAdjust="spacingAndGlyphs">CALIBRATED</text>
+<text x="199" y="17" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="29" lengthAdjust="spacingAndGlyphs">24/24</text>
+<rect x="12" y="28" width="216" height="1" rx="0" fill="#393c39"/>
+<rect x="16" y="38" width="28" height="15" rx="0" fill="#744f41"/>
+<rect x="52" y="38" width="28" height="15" rx="0" fill="#c5907f"/>
+<rect x="88" y="38" width="28" height="15" rx="0" fill="#5b789b"/>
+<rect x="124" y="38" width="28" height="15" rx="0" fill="#5b6c40"/>
+<rect x="160" y="38" width="28" height="15" rx="0" fill="#837faf"/>
+<rect x="196" y="38" width="28" height="15" rx="0" fill="#5fbdac"/>
+<rect x="16" y="61" width="28" height="15" rx="0" fill="#e07c30"/>
+<rect x="52" y="61" width="28" height="15" rx="0" fill="#455aa7"/>
+<rect x="88" y="61" width="28" height="15" rx="0" fill="#c5505f"/>
+<rect x="124" y="61" width="28" height="15" rx="0" fill="#5d3a68"/>
+<rect x="160" y="61" width="28" height="15" rx="0" fill="#9cbb3a"/>
+<rect x="196" y="61" width="28" height="15" rx="0" fill="#e3a127"/>
+<rect x="16" y="84" width="28" height="15" rx="0" fill="#283e91"/>
+<rect x="12.5" y="80.5" width="35" height="22" rx="0" fill="none" stroke="#ffffff"/>
+<rect x="13.5" y="81.5" width="33" height="20" rx="0" fill="none" stroke="#ffffff"/>
+<rect x="52" y="84" width="28" height="15" rx="0" fill="#3d9346"/>
+<rect x="88" y="84" width="28" height="15" rx="0" fill="#b23639"/>
+<rect x="124" y="84" width="28" height="15" rx="0" fill="#ecc70f"/>
+<rect x="160" y="84" width="28" height="15" rx="0" fill="#bf4f92"/>
+<rect x="196" y="84" width="28" height="15" rx="0" fill="#0085a5"/>
+<rect x="16" y="107" width="28" height="15" rx="0" fill="#f1f2eb"/>
+<rect x="52" y="107" width="28" height="15" rx="0" fill="#c9cac9"/>
+<rect x="88" y="107" width="28" height="15" rx="0" fill="#a1a3a3"/>
+<rect x="124" y="107" width="28" height="15" rx="0" fill="#797979"/>
+<rect x="160" y="107" width="28" height="15" rx="0" fill="#535455"/>
+<rect x="196" y="107" width="28" height="15" rx="0" fill="#323232"/>
+<text x="12" y="146" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="154" lengthAdjust="spacingAndGlyphs">Error: dE 1.9</text>
+<text x="12" y="158" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="161" lengthAdjust="spacingAndGlyphs">Average over the 24 patches</text>
+<text x="12" y="251" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="203" lengthAdjust="spacingAndGlyphs">Open the Serial Monitor, press the</text>
+<text x="12" y="262" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="185" lengthAdjust="spacingAndGlyphs">button to print, and save it as</text>
+<text x="12" y="273" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="191" lengthAdjust="spacingAndGlyphs">firmware/idropper/calibration.h.</text>
+<rect x="12.5" y="166.5" width="215" height="65" rx="8" fill="none" stroke="#00ff00"/>
+<text x="24" y="192" font-size="21.82" fill="#00ff00" font-family="Consolas, Menlo, monospace" textLength="154" lengthAdjust="spacingAndGlyphs">Ready to copy</text>
+<text x="24" y="207" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="155" lengthAdjust="spacingAndGlyphs">Worst patch: Blue, dE 4.2.</text>
+<rect x="0" y="292" width="240" height="28" rx="0" fill="#101410"/>
+<circle cx="20.5" cy="305.5" r="6" fill="none" stroke="#c6c3c6"/>
+<circle cx="20.5" cy="305.5" r="2" fill="#c6c3c6" stroke="none"/>
+<text x="34" y="309" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="179" lengthAdjust="spacingAndGlyphs">Press: print. Hold: redo worst</text></g>
+<text x="34" y="3262.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">The average error, with each patch predicted from</text>
+<text x="34" y="3279.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">the other 23. The worst patch is framed.</text>
+<text x="34" y="3304.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Press and release → prints → 19.</text>
+<text x="34" y="3321.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Hold → redo the worst patch → 7.</text>
+<text x="34" y="3338.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ No input for 2 min → 22.</text>
+<rect x="380" y="2794" width="344" height="624" rx="10" fill="#fff" stroke="#d4d4cc"/>
+<text x="394" y="2822" font-size="16" font-weight="bold" font-family="Segoe UI, Arial" fill="#222">15. Check it</text>
+<rect x="396.0" y="2830" width="312.0" height="412.0" rx="6" fill="#1b1b1b"/>
+<g transform="translate(402.0,2836) scale(1.25)"><rect width="240" height="320" fill="#000000"/>
+<text x="12" y="21" font-size="21.82" fill="#ffff00" font-family="Consolas, Menlo, monospace" textLength="94" lengthAdjust="spacingAndGlyphs">CHECK IT</text>
+<text x="199" y="17" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="29" lengthAdjust="spacingAndGlyphs">24/24</text>
+<rect x="12" y="28" width="216" height="1" rx="0" fill="#393c39"/>
+<rect x="16" y="38" width="28" height="15" rx="0" fill="#744f41"/>
+<rect x="52" y="38" width="28" height="15" rx="0" fill="#c5907f"/>
+<rect x="88" y="38" width="28" height="15" rx="0" fill="#5b789b"/>
+<rect x="124" y="38" width="28" height="15" rx="0" fill="#5b6c40"/>
+<rect x="160" y="38" width="28" height="15" rx="0" fill="#837faf"/>
+<rect x="196" y="38" width="28" height="15" rx="0" fill="#5fbdac"/>
+<rect x="16" y="61" width="28" height="15" rx="0" fill="#e07c30"/>
+<rect x="52" y="61" width="28" height="15" rx="0" fill="#455aa7"/>
+<rect x="88" y="61" width="28" height="15" rx="0" fill="#c5505f"/>
+<rect x="124" y="61" width="28" height="15" rx="0" fill="#5d3a68"/>
+<rect x="160" y="61" width="28" height="15" rx="0" fill="#9cbb3a"/>
+<rect x="196" y="61" width="28" height="15" rx="0" fill="#e3a127"/>
+<rect x="16" y="84" width="28" height="15" rx="0" fill="#283e91"/>
+<rect x="52" y="84" width="28" height="15" rx="0" fill="#3d9346"/>
+<rect x="48.5" y="80.5" width="35" height="22" rx="0" fill="none" stroke="#ffffff"/>
+<rect x="49.5" y="81.5" width="33" height="20" rx="0" fill="none" stroke="#ffffff"/>
+<rect x="88" y="84" width="28" height="15" rx="0" fill="#b23639"/>
+<rect x="124" y="84" width="28" height="15" rx="0" fill="#ecc70f"/>
+<rect x="160" y="84" width="28" height="15" rx="0" fill="#bf4f92"/>
+<rect x="196" y="84" width="28" height="15" rx="0" fill="#0085a5"/>
+<rect x="16" y="107" width="28" height="15" rx="0" fill="#f1f2eb"/>
+<rect x="52" y="107" width="28" height="15" rx="0" fill="#c9cac9"/>
+<rect x="88" y="107" width="28" height="15" rx="0" fill="#a1a3a3"/>
+<rect x="124" y="107" width="28" height="15" rx="0" fill="#797979"/>
+<rect x="160" y="107" width="28" height="15" rx="0" fill="#535455"/>
+<rect x="196" y="107" width="28" height="15" rx="0" fill="#323232"/>
+<text x="12" y="146" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="154" lengthAdjust="spacingAndGlyphs">Error: dE 9.4</text>
+<text x="12" y="158" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="161" lengthAdjust="spacingAndGlyphs">Average over the 24 patches</text>
+<text x="12" y="251" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="179" lengthAdjust="spacingAndGlyphs">Hold the button to measure the</text>
+<text x="12" y="262" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="209" lengthAdjust="spacingAndGlyphs">framed patch again. If that doesn't</text>
+<text x="12" y="273" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="197" lengthAdjust="spacingAndGlyphs">help, start over: hold the button</text>
+<text x="12" y="284" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="89" lengthAdjust="spacingAndGlyphs">during startup.</text>
+<rect x="12.5" y="166.5" width="215" height="65" rx="8" fill="none" stroke="#ff0000"/>
+<text x="24" y="192" font-size="21.82" fill="#ff0000" font-family="Consolas, Menlo, monospace" textLength="142" lengthAdjust="spacingAndGlyphs">Redo a patch</text>
+<text x="24" y="207" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="155" lengthAdjust="spacingAndGlyphs">Green is far off: dE 38.6.</text>
+<rect x="0" y="292" width="240" height="28" rx="0" fill="#101410"/>
+<circle cx="20.5" cy="305.5" r="6" fill="none" stroke="#c6c3c6"/>
+<circle cx="20.5" cy="305.5" r="2" fill="#c6c3c6" stroke="none"/>
+<text x="34" y="309" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="179" lengthAdjust="spacingAndGlyphs">Press: print. Hold: redo worst</text></g>
+<text x="394" y="3262.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">The worst patch is over dE 15, so it was probably</text>
+<text x="394" y="3279.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">mismeasured.</text>
+<text x="394" y="3304.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Hold → redo the worst patch → 7.</text>
+<text x="394" y="3321.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Press and release → prints anyway → 19.</text>
+<rect x="740" y="2794" width="344" height="624" rx="10" fill="#fff" stroke="#d4d4cc"/>
+<text x="754" y="2822" font-size="16" font-weight="bold" font-family="Segoe UI, Arial" fill="#222">16. No result</text>
+<rect x="756.0" y="2830" width="312.0" height="412.0" rx="6" fill="#1b1b1b"/>
+<g transform="translate(762.0,2836) scale(1.25)"><rect width="240" height="320" fill="#000000"/>
+<text x="12" y="21" font-size="21.82" fill="#ff0000" font-family="Consolas, Menlo, monospace" textLength="106" lengthAdjust="spacingAndGlyphs">NO RESULT</text>
+<text x="199" y="17" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="29" lengthAdjust="spacingAndGlyphs">24/24</text>
+<rect x="12" y="28" width="216" height="1" rx="0" fill="#393c39"/>
+<rect x="16" y="38" width="28" height="15" rx="0" fill="#744f41"/>
+<rect x="52" y="38" width="28" height="15" rx="0" fill="#c5907f"/>
+<rect x="88" y="38" width="28" height="15" rx="0" fill="#5b789b"/>
+<rect x="124" y="38" width="28" height="15" rx="0" fill="#5b6c40"/>
+<rect x="160" y="38" width="28" height="15" rx="0" fill="#837faf"/>
+<rect x="196" y="38" width="28" height="15" rx="0" fill="#5fbdac"/>
+<rect x="16" y="61" width="28" height="15" rx="0" fill="#e07c30"/>
+<rect x="52" y="61" width="28" height="15" rx="0" fill="#455aa7"/>
+<rect x="88" y="61" width="28" height="15" rx="0" fill="#c5505f"/>
+<rect x="124" y="61" width="28" height="15" rx="0" fill="#5d3a68"/>
+<rect x="160" y="61" width="28" height="15" rx="0" fill="#9cbb3a"/>
+<rect x="196" y="61" width="28" height="15" rx="0" fill="#e3a127"/>
+<rect x="16" y="84" width="28" height="15" rx="0" fill="#283e91"/>
+<rect x="52" y="84" width="28" height="15" rx="0" fill="#3d9346"/>
+<rect x="88" y="84" width="28" height="15" rx="0" fill="#b23639"/>
+<rect x="124" y="84" width="28" height="15" rx="0" fill="#ecc70f"/>
+<rect x="160" y="84" width="28" height="15" rx="0" fill="#bf4f92"/>
+<rect x="196" y="84" width="28" height="15" rx="0" fill="#0085a5"/>
+<rect x="16" y="107" width="28" height="15" rx="0" fill="#f1f2eb"/>
+<rect x="52" y="107" width="28" height="15" rx="0" fill="#c9cac9"/>
+<rect x="88" y="107" width="28" height="15" rx="0" fill="#a1a3a3"/>
+<rect x="124" y="107" width="28" height="15" rx="0" fill="#797979"/>
+<rect x="160" y="107" width="28" height="15" rx="0" fill="#535455"/>
+<rect x="196" y="107" width="28" height="15" rx="0" fill="#323232"/>
+<text x="12" y="146" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="178" lengthAdjust="spacingAndGlyphs">Can't calibrate</text>
+<text x="12" y="158" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="197" lengthAdjust="spacingAndGlyphs">These readings don't fit the card</text>
+<text x="12" y="251" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="203" lengthAdjust="spacingAndGlyphs">Lay the card with Dark skin at the</text>
+<text x="12" y="262" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="191" lengthAdjust="spacingAndGlyphs">top left and White at the bottom</text>
+<text x="12" y="273" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="29" lengthAdjust="spacingAndGlyphs">left.</text>
+<rect x="12.5" y="166.5" width="215" height="65" rx="8" fill="none" stroke="#ff0000"/>
+<text x="24" y="192" font-size="21.82" fill="#ff0000" font-family="Consolas, Menlo, monospace" textLength="118" lengthAdjust="spacingAndGlyphs">Start over</text>
+<text x="24" y="207" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="173" lengthAdjust="spacingAndGlyphs">The bottom row must step from</text>
+<text x="24" y="218" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="89" lengthAdjust="spacingAndGlyphs">white to black.</text>
+<rect x="0" y="292" width="240" height="28" rx="0" fill="#101410"/>
+<circle cx="20.5" cy="305.5" r="6" fill="none" stroke="#c6c3c6"/>
+<circle cx="20.5" cy="305.5" r="2" fill="#c6c3c6" stroke="none"/>
+<text x="34" y="309" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="107" lengthAdjust="spacingAndGlyphs">Hold to start over</text></g>
+<text x="754" y="3262.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">The greys don't get darker from left to right, so</text>
+<text x="754" y="3279.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">nothing can be fitted.</text>
+<text x="754" y="3304.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Hold → 18, then starts over.</text>
+<text x="754" y="3321.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ No input for 2 min → 22.</text>
+<rect x="1100" y="2794" width="344" height="624" rx="10" fill="#fff" stroke="#d4d4cc"/>
+<text x="1114" y="2822" font-size="16" font-weight="bold" font-family="Segoe UI, Arial" fill="#222">17. Button held</text>
+<rect x="1116.0" y="2830" width="312.0" height="412.0" rx="6" fill="#1b1b1b"/>
+<g transform="translate(1122.0,2836) scale(1.25)"><rect width="240" height="320" fill="#000000"/>
+<text x="12" y="21" font-size="21.82" fill="#00ff00" font-family="Consolas, Menlo, monospace" textLength="118" lengthAdjust="spacingAndGlyphs">CALIBRATED</text>
+<text x="199" y="17" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="29" lengthAdjust="spacingAndGlyphs">24/24</text>
+<rect x="12" y="28" width="216" height="1" rx="0" fill="#393c39"/>
+<rect x="16" y="38" width="28" height="15" rx="0" fill="#744f41"/>
+<rect x="52" y="38" width="28" height="15" rx="0" fill="#c5907f"/>
+<rect x="88" y="38" width="28" height="15" rx="0" fill="#5b789b"/>
+<rect x="124" y="38" width="28" height="15" rx="0" fill="#5b6c40"/>
+<rect x="160" y="38" width="28" height="15" rx="0" fill="#837faf"/>
+<rect x="196" y="38" width="28" height="15" rx="0" fill="#5fbdac"/>
+<rect x="16" y="61" width="28" height="15" rx="0" fill="#e07c30"/>
+<rect x="52" y="61" width="28" height="15" rx="0" fill="#455aa7"/>
+<rect x="88" y="61" width="28" height="15" rx="0" fill="#c5505f"/>
+<rect x="124" y="61" width="28" height="15" rx="0" fill="#5d3a68"/>
+<rect x="160" y="61" width="28" height="15" rx="0" fill="#9cbb3a"/>
+<rect x="196" y="61" width="28" height="15" rx="0" fill="#e3a127"/>
+<rect x="16" y="84" width="28" height="15" rx="0" fill="#283e91"/>
+<rect x="12.5" y="80.5" width="35" height="22" rx="0" fill="none" stroke="#ffffff"/>
+<rect x="13.5" y="81.5" width="33" height="20" rx="0" fill="none" stroke="#ffffff"/>
+<rect x="52" y="84" width="28" height="15" rx="0" fill="#3d9346"/>
+<rect x="88" y="84" width="28" height="15" rx="0" fill="#b23639"/>
+<rect x="124" y="84" width="28" height="15" rx="0" fill="#ecc70f"/>
+<rect x="160" y="84" width="28" height="15" rx="0" fill="#bf4f92"/>
+<rect x="196" y="84" width="28" height="15" rx="0" fill="#0085a5"/>
+<rect x="16" y="107" width="28" height="15" rx="0" fill="#f1f2eb"/>
+<rect x="52" y="107" width="28" height="15" rx="0" fill="#c9cac9"/>
+<rect x="88" y="107" width="28" height="15" rx="0" fill="#a1a3a3"/>
+<rect x="124" y="107" width="28" height="15" rx="0" fill="#797979"/>
+<rect x="160" y="107" width="28" height="15" rx="0" fill="#535455"/>
+<rect x="196" y="107" width="28" height="15" rx="0" fill="#323232"/>
+<text x="12" y="146" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="154" lengthAdjust="spacingAndGlyphs">Error: dE 1.9</text>
+<text x="12" y="158" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="161" lengthAdjust="spacingAndGlyphs">Average over the 24 patches</text>
+<text x="12" y="251" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="203" lengthAdjust="spacingAndGlyphs">Open the Serial Monitor, press the</text>
+<text x="12" y="262" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="185" lengthAdjust="spacingAndGlyphs">button to print, and save it as</text>
+<text x="12" y="273" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="191" lengthAdjust="spacingAndGlyphs">firmware/idropper/calibration.h.</text>
+<rect x="12.5" y="166.5" width="215" height="65" rx="8" fill="none" stroke="#ffff00"/>
+<text x="24" y="192" font-size="21.82" fill="#ffff00" font-family="Consolas, Menlo, monospace" textLength="82" lengthAdjust="spacingAndGlyphs">Release</text>
+<text x="24" y="207" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="125" lengthAdjust="spacingAndGlyphs">It prints on release.</text>
+<rect x="0" y="292" width="240" height="28" rx="0" fill="#101410"/>
+<circle cx="20.5" cy="305.5" r="6" fill="none" stroke="#c6c3c6"/>
+<circle cx="20.5" cy="305.5" r="2" fill="#c6c3c6" stroke="none"/>
+<text x="34" y="309" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="191" lengthAdjust="spacingAndGlyphs">Release: print. Hold: redo worst</text></g>
+<text x="1114" y="3262.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">On a result.</text>
+<text x="1114" y="3287.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Release → prints → 19.</text>
+<text x="1114" y="3304.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Hold for 1 s → redo the worst patch → 7.</text>
+<rect x="20" y="3434" width="344" height="624" rx="10" fill="#fff" stroke="#d4d4cc"/>
+<text x="34" y="3462" font-size="16" font-weight="bold" font-family="Segoe UI, Arial" fill="#222">18. Button held, no result</text>
+<rect x="36.0" y="3470" width="312.0" height="412.0" rx="6" fill="#1b1b1b"/>
+<g transform="translate(42.0,3476) scale(1.25)"><rect width="240" height="320" fill="#000000"/>
+<text x="12" y="21" font-size="21.82" fill="#ff0000" font-family="Consolas, Menlo, monospace" textLength="106" lengthAdjust="spacingAndGlyphs">NO RESULT</text>
+<text x="199" y="17" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="29" lengthAdjust="spacingAndGlyphs">24/24</text>
+<rect x="12" y="28" width="216" height="1" rx="0" fill="#393c39"/>
+<rect x="16" y="38" width="28" height="15" rx="0" fill="#744f41"/>
+<rect x="52" y="38" width="28" height="15" rx="0" fill="#c5907f"/>
+<rect x="88" y="38" width="28" height="15" rx="0" fill="#5b789b"/>
+<rect x="124" y="38" width="28" height="15" rx="0" fill="#5b6c40"/>
+<rect x="160" y="38" width="28" height="15" rx="0" fill="#837faf"/>
+<rect x="196" y="38" width="28" height="15" rx="0" fill="#5fbdac"/>
+<rect x="16" y="61" width="28" height="15" rx="0" fill="#e07c30"/>
+<rect x="52" y="61" width="28" height="15" rx="0" fill="#455aa7"/>
+<rect x="88" y="61" width="28" height="15" rx="0" fill="#c5505f"/>
+<rect x="124" y="61" width="28" height="15" rx="0" fill="#5d3a68"/>
+<rect x="160" y="61" width="28" height="15" rx="0" fill="#9cbb3a"/>
+<rect x="196" y="61" width="28" height="15" rx="0" fill="#e3a127"/>
+<rect x="16" y="84" width="28" height="15" rx="0" fill="#283e91"/>
+<rect x="52" y="84" width="28" height="15" rx="0" fill="#3d9346"/>
+<rect x="88" y="84" width="28" height="15" rx="0" fill="#b23639"/>
+<rect x="124" y="84" width="28" height="15" rx="0" fill="#ecc70f"/>
+<rect x="160" y="84" width="28" height="15" rx="0" fill="#bf4f92"/>
+<rect x="196" y="84" width="28" height="15" rx="0" fill="#0085a5"/>
+<rect x="16" y="107" width="28" height="15" rx="0" fill="#f1f2eb"/>
+<rect x="52" y="107" width="28" height="15" rx="0" fill="#c9cac9"/>
+<rect x="88" y="107" width="28" height="15" rx="0" fill="#a1a3a3"/>
+<rect x="124" y="107" width="28" height="15" rx="0" fill="#797979"/>
+<rect x="160" y="107" width="28" height="15" rx="0" fill="#535455"/>
+<rect x="196" y="107" width="28" height="15" rx="0" fill="#323232"/>
+<text x="12" y="146" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="178" lengthAdjust="spacingAndGlyphs">Can't calibrate</text>
+<text x="12" y="158" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="197" lengthAdjust="spacingAndGlyphs">These readings don't fit the card</text>
+<text x="12" y="251" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="203" lengthAdjust="spacingAndGlyphs">Lay the card with Dark skin at the</text>
+<text x="12" y="262" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="191" lengthAdjust="spacingAndGlyphs">top left and White at the bottom</text>
+<text x="12" y="273" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="29" lengthAdjust="spacingAndGlyphs">left.</text>
+<rect x="12.5" y="166.5" width="215" height="65" rx="8" fill="none" stroke="#ffff00"/>
+<text x="24" y="192" font-size="21.82" fill="#ffff00" font-family="Consolas, Menlo, monospace" textLength="142" lengthAdjust="spacingAndGlyphs">Keep holding</text>
+<text x="24" y="207" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="179" lengthAdjust="spacingAndGlyphs">This discards all 24 readings.</text>
+<rect x="0" y="292" width="240" height="28" rx="0" fill="#101410"/>
+<circle cx="20.5" cy="305.5" r="6" fill="none" stroke="#c6c3c6"/>
+<circle cx="20.5" cy="305.5" r="2" fill="#c6c3c6" stroke="none"/>
+<text x="34" y="309" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="107" lengthAdjust="spacingAndGlyphs">Hold to start over</text></g>
+<text x="34" y="3902.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">On a failed result.</text>
+<text x="34" y="3927.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Release → 16.</text>
+<text x="34" y="3944.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Hold for 1 s → starts over → 2, or 12 with no</text>
+<text x="46" y="3961.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">sensor.</text>
+<rect x="380" y="3434" width="344" height="624" rx="10" fill="#fff" stroke="#d4d4cc"/>
+<text x="394" y="3462" font-size="16" font-weight="bold" font-family="Segoe UI, Arial" fill="#222">19. Printed</text>
+<rect x="396.0" y="3470" width="312.0" height="412.0" rx="6" fill="#1b1b1b"/>
+<g transform="translate(402.0,3476) scale(1.25)"><rect width="240" height="320" fill="#000000"/>
+<text x="12" y="21" font-size="21.82" fill="#00ff00" font-family="Consolas, Menlo, monospace" textLength="118" lengthAdjust="spacingAndGlyphs">CALIBRATED</text>
+<text x="199" y="17" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="29" lengthAdjust="spacingAndGlyphs">24/24</text>
+<rect x="12" y="28" width="216" height="1" rx="0" fill="#393c39"/>
+<rect x="16" y="38" width="28" height="15" rx="0" fill="#744f41"/>
+<rect x="52" y="38" width="28" height="15" rx="0" fill="#c5907f"/>
+<rect x="88" y="38" width="28" height="15" rx="0" fill="#5b789b"/>
+<rect x="124" y="38" width="28" height="15" rx="0" fill="#5b6c40"/>
+<rect x="160" y="38" width="28" height="15" rx="0" fill="#837faf"/>
+<rect x="196" y="38" width="28" height="15" rx="0" fill="#5fbdac"/>
+<rect x="16" y="61" width="28" height="15" rx="0" fill="#e07c30"/>
+<rect x="52" y="61" width="28" height="15" rx="0" fill="#455aa7"/>
+<rect x="88" y="61" width="28" height="15" rx="0" fill="#c5505f"/>
+<rect x="124" y="61" width="28" height="15" rx="0" fill="#5d3a68"/>
+<rect x="160" y="61" width="28" height="15" rx="0" fill="#9cbb3a"/>
+<rect x="196" y="61" width="28" height="15" rx="0" fill="#e3a127"/>
+<rect x="16" y="84" width="28" height="15" rx="0" fill="#283e91"/>
+<rect x="12.5" y="80.5" width="35" height="22" rx="0" fill="none" stroke="#ffffff"/>
+<rect x="13.5" y="81.5" width="33" height="20" rx="0" fill="none" stroke="#ffffff"/>
+<rect x="52" y="84" width="28" height="15" rx="0" fill="#3d9346"/>
+<rect x="88" y="84" width="28" height="15" rx="0" fill="#b23639"/>
+<rect x="124" y="84" width="28" height="15" rx="0" fill="#ecc70f"/>
+<rect x="160" y="84" width="28" height="15" rx="0" fill="#bf4f92"/>
+<rect x="196" y="84" width="28" height="15" rx="0" fill="#0085a5"/>
+<rect x="16" y="107" width="28" height="15" rx="0" fill="#f1f2eb"/>
+<rect x="52" y="107" width="28" height="15" rx="0" fill="#c9cac9"/>
+<rect x="88" y="107" width="28" height="15" rx="0" fill="#a1a3a3"/>
+<rect x="124" y="107" width="28" height="15" rx="0" fill="#797979"/>
+<rect x="160" y="107" width="28" height="15" rx="0" fill="#535455"/>
+<rect x="196" y="107" width="28" height="15" rx="0" fill="#323232"/>
+<text x="12" y="146" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="154" lengthAdjust="spacingAndGlyphs">Error: dE 1.9</text>
+<text x="12" y="158" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="161" lengthAdjust="spacingAndGlyphs">Average over the 24 patches</text>
+<text x="12" y="251" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="203" lengthAdjust="spacingAndGlyphs">Open the Serial Monitor, press the</text>
+<text x="12" y="262" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="185" lengthAdjust="spacingAndGlyphs">button to print, and save it as</text>
+<text x="12" y="273" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="191" lengthAdjust="spacingAndGlyphs">firmware/idropper/calibration.h.</text>
+<rect x="12.5" y="166.5" width="215" height="65" rx="8" fill="none" stroke="#00ff00"/>
+<text x="24" y="192" font-size="21.82" fill="#00ff00" font-family="Consolas, Menlo, monospace" textLength="82" lengthAdjust="spacingAndGlyphs">Printed</text>
+<text x="24" y="207" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="191" lengthAdjust="spacingAndGlyphs">Copy it from the Serial Monitor.</text>
+<rect x="0" y="292" width="240" height="28" rx="0" fill="#101410"/>
+<circle cx="20.5" cy="305.5" r="6" fill="none" stroke="#c6c3c6"/>
+<circle cx="20.5" cy="305.5" r="2" fill="#c6c3c6" stroke="none"/>
+<text x="34" y="309" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="179" lengthAdjust="spacingAndGlyphs">Press: print. Hold: redo worst</text></g>
+<text x="394" y="3902.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">calibration.h is in the Serial Monitor.</text>
+<text x="394" y="3927.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Press and release → prints again.</text>
+<text x="394" y="3944.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Hold → redo the worst patch → 7.</text>
+<rect x="740" y="3434" width="344" height="624" rx="10" fill="#fff" stroke="#d4d4cc"/>
+<text x="754" y="3462" font-size="16" font-weight="bold" font-family="Segoe UI, Arial" fill="#222">20. Not printed</text>
+<rect x="756.0" y="3470" width="312.0" height="412.0" rx="6" fill="#1b1b1b"/>
+<g transform="translate(762.0,3476) scale(1.25)"><rect width="240" height="320" fill="#000000"/>
+<text x="12" y="21" font-size="21.82" fill="#00ff00" font-family="Consolas, Menlo, monospace" textLength="118" lengthAdjust="spacingAndGlyphs">CALIBRATED</text>
+<text x="199" y="17" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="29" lengthAdjust="spacingAndGlyphs">24/24</text>
+<rect x="12" y="28" width="216" height="1" rx="0" fill="#393c39"/>
+<rect x="16" y="38" width="28" height="15" rx="0" fill="#744f41"/>
+<rect x="52" y="38" width="28" height="15" rx="0" fill="#c5907f"/>
+<rect x="88" y="38" width="28" height="15" rx="0" fill="#5b789b"/>
+<rect x="124" y="38" width="28" height="15" rx="0" fill="#5b6c40"/>
+<rect x="160" y="38" width="28" height="15" rx="0" fill="#837faf"/>
+<rect x="196" y="38" width="28" height="15" rx="0" fill="#5fbdac"/>
+<rect x="16" y="61" width="28" height="15" rx="0" fill="#e07c30"/>
+<rect x="52" y="61" width="28" height="15" rx="0" fill="#455aa7"/>
+<rect x="88" y="61" width="28" height="15" rx="0" fill="#c5505f"/>
+<rect x="124" y="61" width="28" height="15" rx="0" fill="#5d3a68"/>
+<rect x="160" y="61" width="28" height="15" rx="0" fill="#9cbb3a"/>
+<rect x="196" y="61" width="28" height="15" rx="0" fill="#e3a127"/>
+<rect x="16" y="84" width="28" height="15" rx="0" fill="#283e91"/>
+<rect x="12.5" y="80.5" width="35" height="22" rx="0" fill="none" stroke="#ffffff"/>
+<rect x="13.5" y="81.5" width="33" height="20" rx="0" fill="none" stroke="#ffffff"/>
+<rect x="52" y="84" width="28" height="15" rx="0" fill="#3d9346"/>
+<rect x="88" y="84" width="28" height="15" rx="0" fill="#b23639"/>
+<rect x="124" y="84" width="28" height="15" rx="0" fill="#ecc70f"/>
+<rect x="160" y="84" width="28" height="15" rx="0" fill="#bf4f92"/>
+<rect x="196" y="84" width="28" height="15" rx="0" fill="#0085a5"/>
+<rect x="16" y="107" width="28" height="15" rx="0" fill="#f1f2eb"/>
+<rect x="52" y="107" width="28" height="15" rx="0" fill="#c9cac9"/>
+<rect x="88" y="107" width="28" height="15" rx="0" fill="#a1a3a3"/>
+<rect x="124" y="107" width="28" height="15" rx="0" fill="#797979"/>
+<rect x="160" y="107" width="28" height="15" rx="0" fill="#535455"/>
+<rect x="196" y="107" width="28" height="15" rx="0" fill="#323232"/>
+<text x="12" y="146" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="154" lengthAdjust="spacingAndGlyphs">Error: dE 1.9</text>
+<text x="12" y="158" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="161" lengthAdjust="spacingAndGlyphs">Average over the 24 patches</text>
+<text x="12" y="251" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="203" lengthAdjust="spacingAndGlyphs">Open the Serial Monitor, press the</text>
+<text x="12" y="262" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="185" lengthAdjust="spacingAndGlyphs">button to print, and save it as</text>
+<text x="12" y="273" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="191" lengthAdjust="spacingAndGlyphs">firmware/idropper/calibration.h.</text>
+<rect x="12.5" y="166.5" width="215" height="65" rx="8" fill="none" stroke="#ffff00"/>
+<text x="24" y="192" font-size="21.82" fill="#ffff00" font-family="Consolas, Menlo, monospace" textLength="130" lengthAdjust="spacingAndGlyphs">Not printed</text>
+<text x="24" y="207" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="173" lengthAdjust="spacingAndGlyphs">Open the Serial Monitor, then</text>
+<text x="24" y="218" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="71" lengthAdjust="spacingAndGlyphs">press again.</text>
+<rect x="0" y="292" width="240" height="28" rx="0" fill="#101410"/>
+<circle cx="20.5" cy="305.5" r="6" fill="none" stroke="#c6c3c6"/>
+<circle cx="20.5" cy="305.5" r="2" fill="#c6c3c6" stroke="none"/>
+<text x="34" y="309" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="179" lengthAdjust="spacingAndGlyphs">Press: print. Hold: redo worst</text></g>
+<text x="754" y="3902.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">Earlier printouts are still waiting to be read, so</text>
+<text x="754" y="3919.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">another one would be cut short.</text>
+<text x="754" y="3944.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Open the Serial Monitor, then press → 19.</text>
+<text x="754" y="3961.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Hold → redo the worst patch → 7.</text>
+<rect x="1100" y="3434" width="344" height="624" rx="10" fill="#fff" stroke="#d4d4cc"/>
+<text x="1114" y="3462" font-size="16" font-weight="bold" font-family="Segoe UI, Arial" fill="#222">21. No sensor to redo with</text>
+<rect x="1116.0" y="3470" width="312.0" height="412.0" rx="6" fill="#1b1b1b"/>
+<g transform="translate(1122.0,3476) scale(1.25)"><rect width="240" height="320" fill="#000000"/>
+<text x="12" y="21" font-size="21.82" fill="#00ff00" font-family="Consolas, Menlo, monospace" textLength="118" lengthAdjust="spacingAndGlyphs">CALIBRATED</text>
+<text x="199" y="17" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="29" lengthAdjust="spacingAndGlyphs">24/24</text>
+<rect x="12" y="28" width="216" height="1" rx="0" fill="#393c39"/>
+<rect x="16" y="38" width="28" height="15" rx="0" fill="#744f41"/>
+<rect x="52" y="38" width="28" height="15" rx="0" fill="#c5907f"/>
+<rect x="88" y="38" width="28" height="15" rx="0" fill="#5b789b"/>
+<rect x="124" y="38" width="28" height="15" rx="0" fill="#5b6c40"/>
+<rect x="160" y="38" width="28" height="15" rx="0" fill="#837faf"/>
+<rect x="196" y="38" width="28" height="15" rx="0" fill="#5fbdac"/>
+<rect x="16" y="61" width="28" height="15" rx="0" fill="#e07c30"/>
+<rect x="52" y="61" width="28" height="15" rx="0" fill="#455aa7"/>
+<rect x="88" y="61" width="28" height="15" rx="0" fill="#c5505f"/>
+<rect x="124" y="61" width="28" height="15" rx="0" fill="#5d3a68"/>
+<rect x="160" y="61" width="28" height="15" rx="0" fill="#9cbb3a"/>
+<rect x="196" y="61" width="28" height="15" rx="0" fill="#e3a127"/>
+<rect x="16" y="84" width="28" height="15" rx="0" fill="#283e91"/>
+<rect x="12.5" y="80.5" width="35" height="22" rx="0" fill="none" stroke="#ffffff"/>
+<rect x="13.5" y="81.5" width="33" height="20" rx="0" fill="none" stroke="#ffffff"/>
+<rect x="52" y="84" width="28" height="15" rx="0" fill="#3d9346"/>
+<rect x="88" y="84" width="28" height="15" rx="0" fill="#b23639"/>
+<rect x="124" y="84" width="28" height="15" rx="0" fill="#ecc70f"/>
+<rect x="160" y="84" width="28" height="15" rx="0" fill="#bf4f92"/>
+<rect x="196" y="84" width="28" height="15" rx="0" fill="#0085a5"/>
+<rect x="16" y="107" width="28" height="15" rx="0" fill="#f1f2eb"/>
+<rect x="52" y="107" width="28" height="15" rx="0" fill="#c9cac9"/>
+<rect x="88" y="107" width="28" height="15" rx="0" fill="#a1a3a3"/>
+<rect x="124" y="107" width="28" height="15" rx="0" fill="#797979"/>
+<rect x="160" y="107" width="28" height="15" rx="0" fill="#535455"/>
+<rect x="196" y="107" width="28" height="15" rx="0" fill="#323232"/>
+<text x="12" y="146" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="154" lengthAdjust="spacingAndGlyphs">Error: dE 1.9</text>
+<text x="12" y="158" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="161" lengthAdjust="spacingAndGlyphs">Average over the 24 patches</text>
+<text x="12" y="251" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="203" lengthAdjust="spacingAndGlyphs">Open the Serial Monitor, press the</text>
+<text x="12" y="262" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="185" lengthAdjust="spacingAndGlyphs">button to print, and save it as</text>
+<text x="12" y="273" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="191" lengthAdjust="spacingAndGlyphs">firmware/idropper/calibration.h.</text>
+<rect x="12.5" y="166.5" width="215" height="65" rx="8" fill="none" stroke="#ff0000"/>
+<text x="24" y="192" font-size="21.82" fill="#ff0000" font-family="Consolas, Menlo, monospace" textLength="190" lengthAdjust="spacingAndGlyphs">Sensor not found</text>
+<text x="24" y="207" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="191" lengthAdjust="spacingAndGlyphs">Can't redo it. Check the wiring,</text>
+<text x="24" y="218" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="95" lengthAdjust="spacingAndGlyphs">then hold again.</text>
+<rect x="0" y="292" width="240" height="28" rx="0" fill="#101410"/>
+<circle cx="20.5" cy="305.5" r="6" fill="none" stroke="#c6c3c6"/>
+<circle cx="20.5" cy="305.5" r="2" fill="#c6c3c6" stroke="none"/>
+<text x="34" y="309" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="179" lengthAdjust="spacingAndGlyphs">Press: print. Hold: redo worst</text></g>
+<text x="1114" y="3902.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">Holding to redo a patch needs the sensor. The</text>
+<text x="1114" y="3919.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">finished set is kept.</text>
+<text x="1114" y="3944.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Check the sensor wiring, then hold again.</text>
+<text x="1114" y="3961.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Press and release → prints → 19.</text>
+<text x="24" y="4104" font-size="20" font-weight="bold" font-family="Segoe UI, Arial" fill="#333">Idle</text>
+<rect x="24" y="4112" width="1432" height="1" fill="#cfcfc6"/>
+<rect x="20" y="4120" width="344" height="624" rx="10" fill="#fff" stroke="#d4d4cc"/>
+<text x="34" y="4148" font-size="16" font-weight="bold" font-family="Segoe UI, Arial" fill="#222">22. Idle</text>
+<rect x="36.0" y="4156" width="312.0" height="412.0" rx="6" fill="#1b1b1b"/>
+<g transform="translate(42.0,4162) scale(1.25)"><rect width="240" height="320" fill="#000000"/>
+<text x="12" y="21" font-size="21.82" fill="#ffff00" font-family="Consolas, Menlo, monospace" textLength="106" lengthAdjust="spacingAndGlyphs">CALIBRATE</text>
+<text x="199" y="17" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="29" lengthAdjust="spacingAndGlyphs">14/24</text>
+<rect x="12" y="28" width="216" height="1" rx="0" fill="#393c39"/>
+<rect x="16" y="38" width="28" height="15" rx="0" fill="#744f41"/>
+<rect x="52" y="38" width="28" height="15" rx="0" fill="#c5907f"/>
+<rect x="88" y="38" width="28" height="15" rx="0" fill="#5b789b"/>
+<rect x="124" y="38" width="28" height="15" rx="0" fill="#5b6c40"/>
+<rect x="160" y="38" width="28" height="15" rx="0" fill="#837faf"/>
+<rect x="196" y="38" width="28" height="15" rx="0" fill="#5fbdac"/>
+<rect x="16" y="61" width="28" height="15" rx="0" fill="#e07c30"/>
+<rect x="52" y="61" width="28" height="15" rx="0" fill="#455aa7"/>
+<rect x="88.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#c5505f"/>
+<rect x="84.5" y="57.5" width="35" height="22" rx="0" fill="none" stroke="#ffffff"/>
+<rect x="85.5" y="58.5" width="33" height="20" rx="0" fill="none" stroke="#ffffff"/>
+<rect x="124.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#5d3a68"/>
+<rect x="160.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#9cbb3a"/>
+<rect x="196.5" y="61.5" width="27" height="14" rx="0" fill="none" stroke="#e3a127"/>
+<rect x="16.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#283e91"/>
+<rect x="52.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#3d9346"/>
+<rect x="88.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#b23639"/>
+<rect x="124.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#ecc70f"/>
+<rect x="160.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#bf4f92"/>
+<rect x="196.5" y="84.5" width="27" height="14" rx="0" fill="none" stroke="#0085a5"/>
+<rect x="16" y="107" width="28" height="15" rx="0" fill="#f1f2eb"/>
+<rect x="52" y="107" width="28" height="15" rx="0" fill="#c9cac9"/>
+<rect x="88" y="107" width="28" height="15" rx="0" fill="#a1a3a3"/>
+<rect x="124" y="107" width="28" height="15" rx="0" fill="#797979"/>
+<rect x="160" y="107" width="28" height="15" rx="0" fill="#535455"/>
+<rect x="196" y="107" width="28" height="15" rx="0" fill="#323232"/>
+<text x="12" y="146" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="142" lengthAdjust="spacingAndGlyphs">Moderate red</text>
+<text x="12" y="158" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="167" lengthAdjust="spacingAndGlyphs">Row 2, patch 3 from the left</text>
+<text x="12" y="251" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="203" lengthAdjust="spacingAndGlyphs">Lay the card with Dark skin at the</text>
+<text x="12" y="262" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="197" lengthAdjust="spacingAndGlyphs">top left. Set the tip flat inside</text>
+<text x="12" y="273" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="101" lengthAdjust="spacingAndGlyphs">the framed patch.</text>
+<rect x="12.5" y="166.5" width="215" height="65" rx="8" fill="none" stroke="#c6c3c6"/>
+<text x="24" y="192" font-size="21.82" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="58" lengthAdjust="spacingAndGlyphs">Ready</text>
+<text x="24" y="207" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="137" lengthAdjust="spacingAndGlyphs">Waiting for the button.</text>
+<rect x="0" y="292" width="240" height="28" rx="0" fill="#101410"/>
+<circle cx="20.5" cy="305.5" r="6" fill="none" stroke="#c6c3c6"/>
+<circle cx="20.5" cy="305.5" r="2" fill="#c6c3c6" stroke="none"/>
+<text x="34" y="309" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="77" lengthAdjust="spacingAndGlyphs">Press to wake</text><rect width="240" height="320" fill="#000" fill-opacity="0.55"/></g>
+<text x="34" y="4588.0" font-size="13" font-family="Segoe UI, Arial" fill="#b26a00" font-weight="bold">Dims after 2 min without input.</text>
+<text x="34" y="4613.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ The first press only wakes it → the same screen.</text>
+</svg>

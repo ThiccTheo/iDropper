@@ -1,6 +1,6 @@
 // iDropper: main firmware.
 //
-// States, transitions and the compromises behind them: states.md. Wiring: docs/wiring.png.
+// States, transitions and the compromises behind them: docs/states.md. Wiring: docs/wiring.png.
 // Board: XIAO_ESP32S3, Tools > USB CDC On Boot: Enabled.
 // Libraries: Adafruit ST7789 (pulls in Adafruit GFX), Adafruit AS7343, Adafruit NeoPixel.
 // Color names: meodai/color-names (MIT), built into colornames.h by tools/make_colornames.py (repo root).
@@ -41,11 +41,11 @@ const int PIN_SCL   = D10;  // sensor
 const bool     USB_MEANS_CHARGING = true;     // false: ignore USB, to work on the screens while plugged into a computer
 const uint32_t IDLE_MS            = 2UL * 60 * 1000;    // no input -> dim
 const uint32_t NAP_MS             = 10UL * 60 * 1000;   // no input -> display and Jewel off, light sleep
-const uint8_t  BL_FULL = 255, BL_DIM = 45, BL_IDLE = 30;      // backlight PWM, of 255
+const uint8_t  BL_FULL = 255, BL_DIM = 45;                    // backlight PWM, of 255
 const uint8_t  JEWEL_ON = 60, JEWEL_DIMMED = 12;              // NeoPixel brightness, of 255
 const float    V_EMPTY = 3.50f;     // 0%. Below this the Jewel is out of spec: "charge me"
-const float    V_WARN  = 3.65f;     // red battery icon
-const float    V_FULL  = 4.15f;     // charging screen: "charged" (or the power switch is OFF; see states.md)
+const float    V_FULL  = 4.15f;     // charging screen: "charged" (or the power switch is OFF; see docs/states.md)
+const float    V_NOT_FULL = 4.10f;  // ... until it drops below this: the brighter CHARGED screen pulls the voltage down a little
 const float    V_RECOVER = 3.70f;   // LOW_SLEEP restarts above this (or on a clear rise after it settles)
 const uint32_t LOW_CONFIRM_MS = 5000, LOW_MESSAGE_MS = 10000, CHARGE_MESSAGE_MS = 10000;
 const uint16_t SENSOR_LED_MA = 12;
@@ -84,9 +84,11 @@ enum State { S_SHOW, S_LIVE, S_CHARGING, S_PEEK, S_LOW, S_LOWSLEEP, S_NAP, S_LOW
 State state = S_SHOW;
 const char *STATE_NAMES[] = {"SHOW", "LIVE", "CHARGING", "PEEK", "LOW_BATTERY", "LOW_SLEEP", "NAP", "LOW_VIEW"};
 bool liveGot = false;     // LIVE has taken at least one reading since the press
+bool liveGood = false;    // ... and at least one of them was usable, so there is something to save
+const char *liveWarn = nullptr;   // why the latest reading isn't usable
 
 struct Color { float refl[NB]; uint8_t r, g, b; float L, A, B; uint32_t name; float dE; };
-Color shown;
+Color shown;              // the last usable reading: what the screen and the Jewel show
 
 bool sensorOK = false;
 bool idle = false, ignoreUntilRelease = false, screenAwake = true;
@@ -95,7 +97,7 @@ uint32_t lastActivity = 0, lastBattery = 0, lastSensorRetry = 0, lastBarRedraw =
 uint32_t lowSince = 0, lowUntil = 0, chargeScreenUntil = 0, sleepTicks = 0;
 float vbat = 0, sleepStartV = 0;
 int shownPct = -1;
-bool shownWarn = false;
+bool batteryFull = false;   // the charging screen says CHARGED
 
 // ---------------- button: sampled every 5 ms ----------------
 // A press counts once the pin has been LOW for 30 ms straight; it must be HIGH for
@@ -125,18 +127,23 @@ void updateBattery() {
   float v = readVbatRaw();
   vbat = (vbat == 0) ? v : vbat * 0.8f + v * 0.2f;   // smooth out the Jewel's load steps
 }
-// LiPo resting-voltage curve, rescaled so 3.50 V (the cutoff) reads 0%.
+// LiPo resting-voltage curve in 19 equal steps, scaled so that V_EMPTY reads 0% and V_FULL 100%.
 int batteryPercent(float v) {
-  static const float V[] = {3.50f, 3.61f, 3.69f, 3.71f, 3.73f, 3.75f, 3.77f, 3.79f, 3.80f, 3.82f, 3.84f,
-                            3.85f, 3.87f, 3.91f, 3.95f, 3.98f, 4.02f, 4.08f, 4.11f, 4.15f, 4.20f};
+  static const float V[] = {V_EMPTY, 3.61f, 3.69f, 3.71f, 3.73f, 3.75f, 3.77f, 3.79f, 3.80f, 3.82f,
+                            3.84f,   3.85f, 3.87f, 3.91f, 3.95f, 3.98f, 4.02f, 4.08f, 4.11f, V_FULL};
   if (v <= V[0]) return 0;
-  if (v >= V[20]) return 100;
-  for (int i = 1; i <= 20; i++)
-    if (v < V[i]) return (int)lroundf(5.0f * (i - 1) + 5.0f * (v - V[i - 1]) / (V[i] - V[i - 1]));
+  if (v >= V[19]) return 100;
+  for (int i = 1; i <= 19; i++)
+    if (v < V[i]) return min(99, (int)lroundf(100.0f / 19 * (i - 1 + (v - V[i - 1]) / (V[i] - V[i - 1]))));   // 100 is CHARGED
   return 100;
 }
+bool batteryDead() { return state == S_LOW || state == S_LOWVIEW || state == S_LOWSLEEP; }
+// What the screens show: always 100% while it says CHARGED and 0% while it says DRAINED.
+int batteryPercent() {
+  return batteryFull ? 100 : batteryDead() ? 0 : batteryPercent(vbat);
+}
 
-// ---------------- USB (computer only; see states.md) ----------------
+// ---------------- USB (computer only; see docs/states.md) ----------------
 bool usbPresent = false;
 uint32_t usbSeenAt = 0;
 void updateUsb() {
@@ -250,9 +257,6 @@ void jewelShowColor(const Color &c, uint8_t cap) {
   jewelShow((uint8_t)lroundf(r * k), (uint8_t)lroundf(g * k), (uint8_t)lroundf(b * k), (uint8_t)lroundf(cap * level));
 }
 
-// Battery level: red at empty to green at full.
-void jewelShowLevel(int pct) { jewelShow(255 * (100 - pct) / 100, 255 * pct / 100, 0, JEWEL_DIMMED); }
-
 uint16_t lerpRedGreen(int pct) {
   pct = constrain(pct, 0, 100);
   return tft.color565(255 * (100 - pct) / 100, 255 * pct / 100, 0);
@@ -264,17 +268,26 @@ uint16_t lerpRedGreen(int pct) {
 //   body   (y 30-290):  one main element (swatch or big battery), then a headline, then grey detail
 //   footer (y 292-320): a shaded bar that always says what the button does right now
 // Margins are 12 px. Size-3 text for the main number, size 2 for headlines, size 1 grey for detail.
+//
+// Nothing that changes in place is erased first, or it would flicker. Text is drawn with its
+// background, straight over the old text, in a slot of fixed width.
 
-const char *headerLabel = "";
-uint16_t headerColor = WHITE;
+
+bool footerDrawn = false;
+void clearScreen() {
+  tft.fillScreen(BLACK);
+  footerDrawn = false;
+}
 
 // Word-wraps text into width w at text size 'size', at most maxLines lines. Returns the next free y.
-int drawWrapped(int x, int y, int w, const char *text, uint8_t size, uint16_t color, int maxLines) {
+// over = true draws it over what was there: every line is filled out to width w, unused ones too.
+int drawWrapped(int x, int y, int w, const char *text, uint8_t size, uint16_t color, int maxLines, bool over = false) {
   int perLine = w / (6 * size), lineH = 8 * size + 3, lines = 0;
   tft.setTextSize(size);
-  tft.setTextColor(color);
+  if (over) tft.setTextColor(color, BLACK);
+  else tft.setTextColor(color);
   String rest = text;
-  while (rest.length() && lines < maxLines) {
+  while ((rest.length() || over) && lines < maxLines) {
     String line;
     if ((int)rest.length() <= perLine) { line = rest; rest = ""; }
     else {
@@ -288,6 +301,7 @@ int drawWrapped(int x, int y, int w, const char *text, uint8_t size, uint16_t co
       if ((int)line.length() > perLine - 3) line = line.substring(0, perLine - 3);
       line += "...";
     }
+    while (over && (int)line.length() < perLine) line += " ";
     tft.setCursor(x, y + lines * lineH);
     tft.print(line);
     lines++;
@@ -309,35 +323,56 @@ void textAt(int x, int y, const char *s, uint8_t size, uint16_t color) {
   tft.print(s);
 }
 void centered(int y, const char *s, uint8_t size, uint16_t color) { textAt((tft.width() - textWidth(s, size)) / 2, y, s, size, color); }
-void rightAt(int xr, int y, const char *s, uint8_t size, uint16_t color) { textAt(xr - textWidth(s, size), y, s, size, color); }
 
-void drawBattery(int x, int y, int w, int h, int pct, uint16_t fill) {
-  tft.drawRect(x, y, w, h, LIGHT);
-  tft.fillRect(x + w, y + h / 4, 2, h / 2, LIGHT);
-  tft.fillRect(x + 2, y + 2, w - 4, h - 4, BLACK);
-  tft.fillRect(x + 2, y + 2, (w - 4) * constrain(pct, 0, 100) / 100, h - 4, fill);
+// Text over what was there, in a slot w wide: from x, or ending at xr. The rest of the slot is cleared.
+void textOver(int x, int y, int w, const char *s, uint8_t size, uint16_t color, uint16_t bg = BLACK) {
+  int used = strlen(s) * 6 * size;
+  tft.setTextSize(size);
+  tft.setTextColor(color, bg);
+  tft.setCursor(x, y);
+  tft.print(s);
+  if (used < w) tft.fillRect(x + used, y, w - used, 8 * size, bg);
+}
+void rightOver(int xr, int y, int w, const char *s, uint8_t size, uint16_t color) {
+  int used = strlen(s) * 6 * size;
+  if (used < w) tft.fillRect(xr - w, y, w - used, 8 * size, BLACK);
+  textOver(xr - used, y, used, s, size, color);
 }
 
-void drawHeader(const char *label, uint16_t color) {
-  headerLabel = label;
-  headerColor = color;
-  tft.fillRect(0, 0, tft.width(), 29, BLACK);
-  textAt(12, 7, label, 2, color);
-  int pct = batteryPercent(vbat);
-  bool warn = vbat < V_WARN;
+// Red at 0%, green at 100%, gray in between.
+uint16_t batteryOutline(int pct) { return pct == 0 ? RED : pct == 100 ? GREEN : LIGHT; }
+
+void drawBattery(int x, int y, int w, int h, int pct, uint16_t fill, uint16_t outline) {
+  tft.drawRect(x, y, w, h, outline);
+  tft.fillRect(x + w, y + h / 4, 2, h / 2, outline);
+  int level = (w - 4) * constrain(pct, 0, 100) / 100;
+  tft.fillRect(x + 2, y + 2, level, h - 4, fill);
+  tft.fillRect(x + 2 + level, y + 2, w - 4 - level, h - 4, BLACK);
+}
+
+void drawHeaderBattery() {
+  int pct = batteryPercent();
   char buf[8];
   snprintf(buf, sizeof(buf), "%d%%", pct);
-  rightAt(196, 10, buf, 1, warn ? RED : LIGHT);
-  drawBattery(202, 8, 24, 12, pct, warn ? RED : lerpRedGreen(pct));
-  tft.drawFastHLine(12, 28, 216, LINE);
+  rightOver(196, 10, 24, buf, 1, LIGHT);
+  drawBattery(202, 8, 24, 12, pct, lerpRedGreen(pct), batteryOutline(pct));
   shownPct = pct;
-  shownWarn = warn;
 }
-void refreshHeader() { drawHeader(headerLabel, headerColor); }
+void drawHeader(const char *label, uint16_t color) {
+  textOver(12, 7, 156, label, 2, color);
+  drawHeaderBattery();
+  tft.drawFastHLine(12, 28, 216, LINE);
+}
 
-void drawFooter(const char *text, uint16_t color = LIGHT);
+void drawFooter(const char *text) {
+  if (!footerDrawn) tft.fillRect(0, 292, tft.width(), 28, FOOT_BG);
+  footerDrawn = true;
+  tft.drawCircle(20, 305, 6, LIGHT);   // the button
+  tft.fillCircle(20, 305, 2, LIGHT);
+  textOver(34, 302, 204, text, 1, LIGHT, FOOT_BG);
+}
 
-// Countdown footers ("Off in N s. ...") are redrawn each time the whole second changes.
+// Countdown footers ("Display off in N s") are redrawn each time the whole second changes.
 int countdownShown = -1;
 void drawCountdownFooter(const char *fmt, uint32_t until, bool force = false) {
   int32_t left = (int32_t)(until - millis());
@@ -349,33 +384,17 @@ void drawCountdownFooter(const char *fmt, uint32_t until, bool force = false) {
   drawFooter(buf);
 }
 
-void drawFooter(const char *text, uint16_t color) {
-  tft.fillRect(0, 292, tft.width(), 28, FOOT_BG);
-  tft.drawCircle(20, 305, 6, color);   // the button
-  tft.fillCircle(20, 305, 2, color);
-  textAt(34, 302, text, 1, color);
-}
-
-// full = false redraws only what changes (label row and bar heights), so live updates don't flicker.
-// warn replaces the "Reflectance" label with a yellow warning (the footer keeps saying what the button does).
-void drawSpectrum(const float *refl, const char *warn = nullptr, bool full = true) {
-  const int top = 238, bottom = 276, slot = 18, x0 = 12;
+// One bar per band, scaled to the tallest, labeled with the band's center wavelength in nm on two
+// alternating rows. full = false redraws only the bars.
+void drawSpectrum(const float *refl, bool full = true) {
+  const int top = 226, bottom = 268, slot = 18, x0 = 12;
   if (full) {
-    tft.fillRect(0, 224, tft.width(), 66, BLACK);
+    tft.fillRect(0, 222, tft.width(), 70, BLACK);
     tft.drawFastHLine(12, bottom + 1, 216, LINE);
-    const int ticks[] = {0, 6, 9, 11};   // 405, 555, 690 nm and near-infrared
-    for (int t : ticks) {
-      int w = textWidth(BANDS[t].label, 1);
-      textAt(x0 + t * slot + 9 - w / 2, 281, BANDS[t].label, 1, GREY);
-    }
+    for (int i = 0; i < NB; i++) textAt(x0 + i * slot, i % 2 ? 282 : 272, BANDS[i].label, 1, GREY);
   }
   float mx = 0.01f;
   for (int i = 0; i < NB; i++) mx = fmaxf(mx, refl[i]);
-  char buf[20];
-  snprintf(buf, sizeof(buf), T_PEAK_FMT, (int)lroundf(mx * 100));
-  tft.fillRect(0, 224, tft.width(), 10, BLACK);
-  textAt(12, 226, warn ? warn : T_SPECTRUM, 1, warn ? YELLOW : GREY);
-  rightAt(228, 226, buf, 1, GREY);
   for (int i = 0; i < NB; i++) {
     int h = (int)((bottom - top) * fmaxf(0, refl[i]) / mx);
     uint8_t r = 110, g = 110, b = 110;
@@ -387,35 +406,40 @@ void drawSpectrum(const float *refl, const char *warn = nullptr, bool full = tru
 }
 
 uint32_t bodyKey = 0xFFFFFFFF;   // color + name last drawn, so unchanged text isn't redrawn
-void drawColorBody(const Color &c, const char *warn = nullptr, bool full = true) {
+void drawColorBody(const Color &c, bool full = true) {
   uint32_t key = ((uint32_t)c.r << 16 | (uint32_t)c.g << 8 | c.b) ^ (c.name * 2654435761u);
-  if (!full && key == bodyKey) { drawSpectrum(c.refl, warn, false); return; }
+  drawSpectrum(c.refl, full);
+  if (!full && key == bodyKey) return;
   bodyKey = key;
-  tft.fillRoundRect(12, 38, 216, 104, 8, tft.color565(c.r, c.g, c.b));
+  tft.fillRoundRect(13, 39, 214, 102, 7, tft.color565(c.r, c.g, c.b));   // inside the border
   tft.drawRoundRect(12, 38, 216, 104, 8, LINE);
-  tft.fillRect(0, 146, tft.width(), 78, BLACK);
-  drawWrapped(12, 152, 216, COLOR_NAMES + COLOR_NAME_OFS[c.name], 2, WHITE, 2);
+  drawWrapped(12, 152, 216, COLOR_NAMES + COLOR_NAME_OFS[c.name], 2, WHITE, 2, true);
   char buf[40];
   snprintf(buf, sizeof(buf), "#%02X%02X%02X", c.r, c.g, c.b);
-  textAt(12, 192, buf, 2, WHITE);
+  textOver(12, 192, 84, buf, 2, WHITE);
   snprintf(buf, sizeof(buf), T_MATCH_FMT, c.dE);
-  rightAt(228, 197, buf, 1, GREY);
+  rightOver(228, 197, 90, buf, 1, GREY);
   snprintf(buf, sizeof(buf), "RGB %u %u %u", c.r, c.g, c.b);
-  textAt(12, 212, buf, 1, LIGHT);
-  snprintf(buf, sizeof(buf), "Lab %d %d %d", (int)lroundf(c.L), (int)lroundf(c.A), (int)lroundf(c.B));   // no "-0"
-  rightAt(228, 212, buf, 1, LIGHT);
-  drawSpectrum(c.refl, warn, full);
+  textOver(12, 212, 90, buf, 1, LIGHT);
+  snprintf(buf, sizeof(buf), "L*a*b* %d %d %d", (int)lroundf(c.L), (int)lroundf(c.A), (int)lroundf(c.B));   // no "-0"
+  rightOver(228, 212, 126, buf, 1, LIGHT);
 }
 
-void drawColorScreen(bool live) {
-  tft.fillScreen(BLACK);
-  drawHeader(live ? T_LIVE : T_SAVED, live ? RED : GREEN);
+// Header and footer while showing the captured color. Without a sensor nothing can be measured: FAILED.
+void drawCapturedStatus() {
+  drawHeader(sensorOK ? T_CAPTURED : T_FAILED, sensorOK ? GREEN : RED);
+  if (idle) drawFooter(T_FOOT_WAKE);       // while dimmed, a press only wakes it
+  else drawFooter(sensorOK ? T_FOOT_CAPTURED : T_FOOT_NO_SENSOR);
+}
+
+void drawColorScreen() {
+  clearScreen();
   drawColorBody(shown);
-  drawFooter(live ? T_FOOT_LIVE : T_FOOT_SAVED);
+  drawCapturedStatus();
 }
 
 void drawSplash() {
-  tft.fillScreen(BLACK);
+  clearScreen();
   centered(125, T_SPLASH_1, 4, WHITE);                 // iDropper
   for (int i = 0; i < NVIS; i++) {                     // a strip of the 11 visible bands
     uint8_t r, g, b;
@@ -429,36 +453,46 @@ void drawBigBattery(int pct, uint16_t fill, uint16_t outline) {
   tft.drawRoundRect(56, 52, 120, 56, 6, outline);
   tft.drawRoundRect(57, 53, 118, 54, 5, outline);
   tft.fillRoundRect(176, 68, 8, 24, 2, outline);
-  tft.fillRect(62, 58, 108, 44, BLACK);
-  int w = 108 * constrain(pct, 0, 100) / 100;
+  int w = 108 * constrain(pct, 0, 100) / 100, end = max(w - 3, 0);
+  tft.fillRect(62 + end, 58, 108 - end, 44, BLACK);    // from the fill's rounded end onward
   if (w > 0) tft.fillRoundRect(62, 58, w, 44, 3, fill);
 }
 
+// The three lines on every battery screen: what is happening, the power switch, what to do next.
+void drawNotes(const char *what, const char *powerSwitch, const char *next) {
+  int y = drawWrapped(12, 166, 216, what, 1, LIGHT, 2) + 6;
+  y = drawWrapped(12, y, 216, powerSwitch, 1, LIGHT, 2) + 6;
+  drawWrapped(12, y, 216, next, 1, GREY, 2);
+}
+
 int chargeDrawnPct = -1;
-// Everything above the footer on the charging screens: title, big battery, %, note.
-// Redrawn whenever the % or the charged state changes (both while counting down and
-// in the view), without touching the footer, so the countdown keeps running cleanly.
-bool chargeDrawnFull = false;
-bool drawChargingBody(bool force = false) {
-  int pct = batteryPercent(vbat);
-  bool full = vbat >= V_FULL;
-  if (!force && pct == chargeDrawnPct && full == chargeDrawnFull) return false;
+// Everything above the footer on the charging screens: title, big battery, %, note. Redrawn whenever
+// the % or the title changes, both while counting down and in the view. Charging keeps the
+// screen dim and the Jewel off, so the power goes to the battery. Charged is bright, with a green Jewel.
+void drawChargingBody(bool force = false) {
+  bool full = vbat >= (batteryFull ? V_NOT_FULL : V_FULL);
+  bool retitle = force || full != batteryFull;
+  batteryFull = full;
+  int pct = batteryPercent();
+  if (!retitle && pct == chargeDrawnPct) return;
   chargeDrawnPct = pct;
-  chargeDrawnFull = full;
-  drawHeader(full ? T_CHG_FULL_TITLE : T_CHG_TITLE, full ? GREEN : WHITE);
-  drawBigBattery(pct, lerpRedGreen(pct), LIGHT);
+  drawBigBattery(pct, lerpRedGreen(pct), batteryOutline(pct));
   char buf[8];
   snprintf(buf, sizeof(buf), "%d%%", pct);
-  tft.fillRect(0, 118, tft.width(), 30, BLACK);
-  centered(124, buf, 3, WHITE);
+  int x = (tft.width() - textWidth(buf, 3)) / 2;
+  tft.fillRect(84, 124, x - 84, 24, BLACK);             // the slot is as wide as "100%"
+  textOver(x, 124, 156 - x, buf, 3, WHITE);
+  drawHeader(full ? T_CHG_FULL_TITLE : T_CHG_TITLE, lerpRedGreen(pct));   // the color of the battery
+  if (!retitle) return;
   tft.fillRect(0, 160, tft.width(), 130, BLACK);
-  int y = drawWrapped(12, 166, 216, full ? T_CHG_FULL_NOTE : T_CHG_NOTE, 1, LIGHT, 4) + 8;
-  drawWrapped(12, y, 216, T_CHG_UNPLUG, 1, GREY, 2);
-  return true;
+  drawNotes(full ? T_CHG_FULL_NOTE : T_CHG_NOTE, full ? T_CHG_FULL_SWITCH : T_KEEP_ON, T_CHG_NEXT);
+  backlight(full ? BL_FULL : BL_DIM);
+  if (full) jewelShow(0, 255, 0, JEWEL_ON);
+  else jewelOff();
 }
 
 void drawCharging(bool peek) {
-  tft.fillScreen(BLACK);
+  clearScreen();
   drawChargingBody(true);
   if (peek) drawFooter(T_FOOT_PEEK);
   else drawCountdownFooter(T_FOOT_OFF_FMT, chargeScreenUntil, true);
@@ -467,12 +501,11 @@ void drawCharging(bool peek) {
 // Same pattern as charging: a countdown, then the display goes off; holding the button
 // shows it ("Release to turn off the display").
 void drawLow(bool view = false) {
-  tft.fillScreen(BLACK);
+  clearScreen();
   drawHeader(T_LOW_TITLE, RED);
-  drawBigBattery(4, RED, RED);
-  centered(124, T_LOW_SUB, 2, WHITE);
-  int y = drawWrapped(12, 166, 216, T_LOW_NOTE1, 1, LIGHT, 3) + 8;
-  drawWrapped(12, y, 216, T_LOW_NOTE2, 1, GREY, 3);
+  drawBigBattery(0, RED, batteryOutline(0));
+  centered(124, "0%", 3, WHITE);
+  drawNotes(T_LOW_NOTE, T_KEEP_ON, T_LOW_NEXT);
   if (view) drawFooter(T_FOOT_PEEK);
   else drawCountdownFooter(T_FOOT_OFF_FMT, lowUntil, true);
 }
@@ -485,7 +518,7 @@ void setState(State s) {
 }
 
 void applyShowBrightness() {
-  backlight(idle ? BL_IDLE : BL_FULL);
+  backlight(idle ? BL_DIM : BL_FULL);
   jewelShowColor(shown, idle ? JEWEL_DIMMED : JEWEL_ON);
 }
 
@@ -495,8 +528,7 @@ void enterShow() {
   ignoreUntilRelease = buttonDown;   // a button still held from a previous state doesn't start a reading
   lastActivity = millis();
   screenOn();
-  drawColorScreen(false);
-  if (!sensorOK) drawFooter(T_FOOT_NO_SENSOR, RED);
+  drawColorScreen();
   applyShowBrightness();
 }
 
@@ -506,12 +538,13 @@ void enterCharging() {
   jewelOff();
   if (sensorOK) sensor.enableLED(false);
   screenOn();
+  batteryFull = false;
   chargeScreenUntil = millis() + CHARGE_MESSAGE_MS;   // set first: the footer counts down from it
   drawCharging(false);
-  backlight(BL_DIM);
 }
 
 void leaveCharging() {
+  batteryFull = false;
   screenOn();
   if (sensorOK) sensor.powerOn(true);    // it may have been powered down in low-battery sleep
   enterShow();
@@ -561,12 +594,9 @@ void enterNap() {
 void leaveNap() {
   if (sensorOK) sensor.powerOn(true);
   enterShow();
-  // The wake press is used up: wait for the release, so it can't start a measurement.
-  while (digitalRead(PIN_BTN) == LOW) delay(10);
-  delay(80);
-  ignoreUntilRelease = false;
-  prevDown = buttonDown;
-  lastActivity = millis();
+  // The wake press is used up, so it can't start a measurement.
+  delay(40);                               // let the 5 ms button sampler register it
+  prevDown = ignoreUntilRelease = buttonDown;
 }
 
 // ---------------- setup ----------------
@@ -627,7 +657,7 @@ void loop() {
   bool charging = state == S_CHARGING || state == S_PEEK;
   bool low = state == S_LOW || state == S_LOWSLEEP || state == S_LOWVIEW;
   if (usbPresent && !charging && !asleep) {   // includes the "charge me" message
-    if (state == S_LIVE) saveColor(shown.refl);
+    if (state == S_LIVE && liveGood) saveColor(shown.refl);
     enterCharging();
     return;
   }
@@ -636,7 +666,7 @@ void loop() {
     if (vbat < V_EMPTY) {
       if (!lowSince) lowSince = now;
       if (now - lowSince > LOW_CONFIRM_MS) {
-        if (state == S_LIVE) saveColor(shown.refl);
+        if (state == S_LIVE && liveGood) saveColor(shown.refl);
         enterLow();
         return;
       }
@@ -649,17 +679,17 @@ void loop() {
     sensorOK = startSensor();
     if (sensorOK) {
       Serial.println("sensor back");
-      drawFooter(idle ? T_FOOT_WAKE : T_FOOT_SAVED);   // while dimmed, a press only wakes it
+      drawCapturedStatus();
     }
   }
 
   // Battery in the header: re-checked every 3 s on every screen that shows it (idle included),
-  // redrawn only when the % or the warning color changes, so nothing flickers.
+  // redrawn only when the % changes, so nothing flickers.
   bool hasHeader = screenAwake && (state == S_SHOW || state == S_LIVE || state == S_CHARGING ||
                                    state == S_PEEK || state == S_LOW || state == S_LOWVIEW);
   if (hasHeader && now - lastBarRedraw > 3000) {
     lastBarRedraw = now;
-    if (batteryPercent(vbat) != shownPct || (vbat < V_WARN) != shownWarn) refreshHeader();
+    if (batteryPercent() != shownPct) drawHeaderBattery();
   }
 
   switch (state) {
@@ -670,18 +700,19 @@ void loop() {
           idle = false;
           ignoreUntilRelease = true;
           applyShowBrightness();
-          drawFooter(sensorOK ? T_FOOT_SAVED : T_FOOT_NO_SENSOR, sensorOK ? LIGHT : RED);
+          drawCapturedStatus();
         } else if (now - lastActivity > NAP_MS) {
           enterNap();
         }
         break;
       }
       if (pressed && !ignoreUntilRelease) {
-        if (!sensorOK) { drawFooter(T_FOOT_NO_SENSOR, RED); break; }
+        if (!sensorOK) { drawCapturedStatus(); break; }
         setState(S_LIVE);
-        liveGot = false;
-        drawHeader(T_LIVE, RED);
-        drawFooter(T_FOOT_LIVE);
+        liveGot = liveGood = false;
+        liveWarn = nullptr;
+        drawHeader(T_MEASURING, YELLOW);
+        drawFooter(T_FOOT_MEASURING);
         break;
       }
       if (now - lastActivity > IDLE_MS) {
@@ -693,36 +724,38 @@ void loop() {
 
     case S_LIVE: {
       if (!down && liveGot) {   // a tap shorter than one reading still gets its reading first
-        saveColor(shown.refl);
+        if (liveGood) saveColor(shown.refl);
         setState(S_SHOW);
         lastActivity = now;
-        drawHeader(T_SAVED, GREEN);
-        drawSpectrum(shown.refl, nullptr, false);   // clear any live warning
-        drawFooter(T_FOOT_SAVED);
+        drawCapturedStatus();
         break;
       }
       float counts[NB], refl[NB];
       uint16_t mx;
       if (!readBands(counts, mx)) {
         sensorOK = false;
-        if (liveGot) saveColor(shown.refl);   // keep the stored color in step with the screen
+        if (liveGood) saveColor(shown.refl);  // keep the stored color in step with the screen
         setState(S_SHOW);
-        drawHeader(T_SAVED, GREEN);
-        drawSpectrum(shown.refl, nullptr, false);
-        drawFooter(T_FOOT_SENSOR_LOST, RED);
+        lastActivity = millis();              // so the message below gets its full 2 min
+        drawCapturedStatus();
         break;
       }
       cm::toReflectance(CAL, counts, refl);
-      computeColor(refl, shown);
       liveGot = true;
-      {
-        float peak = 0;
-        for (int i = 0; i < NVIS; i++) peak = fmaxf(peak, refl[i]);
-        const char *warn = mx >= FULL_SCALE ? T_WARN_BRIGHT          // something brighter than the LED
-                         : peak < 0.015f   ? T_WARN_NO_SURFACE      // nothing reflecting the LED
-                         : nullptr;
-        drawColorBody(shown, warn, false);
+      float peak = 0;
+      for (int i = 0; i < NVIS; i++) peak = fmaxf(peak, refl[i]);
+      const char *warn = mx >= FULL_SCALE ? T_WARN_BRIGHT          // something brighter than the LED
+                       : peak < 0.015f   ? T_WARN_NO_SURFACE      // nothing reflecting the LED
+                       : nullptr;
+      if (warn != liveWarn) {
+        liveWarn = warn;
+        drawHeader(warn ? T_FAILED : T_MEASURING, warn ? RED : YELLOW);
+        drawFooter(warn ? warn : T_FOOT_MEASURING);
       }
+      if (warn) break;                       // the last usable color stays, on the screen and to be saved
+      computeColor(refl, shown);
+      liveGood = true;
+      drawColorBody(shown, false);
       jewelShowColor(shown, JEWEL_ON);
       Serial.printf("%02X%02X%02X  %s  dE %.1f\n", shown.r, shown.g, shown.b, COLOR_NAMES + COLOR_NAME_OFS[shown.name],
                     shown.dE);
@@ -736,14 +769,13 @@ void loop() {
       }
       if (chargeScreenUntil && (int32_t)(now - chargeScreenUntil) > 0) {
         chargeScreenUntil = 0;
+        jewelOff();
         screenOff();
       }
       if (down) {
         setState(S_PEEK);
         screenOn();
         drawCharging(true);
-        backlight(BL_DIM);
-        jewelShowLevel(batteryPercent(vbat));
       }
       break;
 
@@ -752,9 +784,7 @@ void loop() {
         setState(S_CHARGING);
         jewelOff();
         screenOff();
-      } else if (drawChargingBody()) {                 // % or charged state changed
-        jewelShowLevel(chargeDrawnPct);
-      }
+      } else drawChargingBody();                       // % and title stay live
       break;
 
     case S_LOW:

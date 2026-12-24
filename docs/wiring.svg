@@ -382,7 +382,7 @@
 <text x="780.0" y="658.0" font-size="12" text-anchor="start" font-weight="normal" fill="#333">2. Stripboard: solder R2, R3, C2 and the wires, trim the copper side flush, check for bridges.</text>
 <text x="780.0" y="682.0" font-size="12" text-anchor="start" font-weight="normal" fill="#333">3. Parts into the case. Sensor wires along the floor, Jewel wires over the battery, screen wires straight down.</text>
 <text x="780.0" y="706.0" font-size="12" text-anchor="start" font-weight="normal" fill="#333">4. Land each red/black wire on its stripboard partner, then the XIAO, one color at a time.</text>
-<text x="780.0" y="730.0" font-size="12" text-anchor="start" font-weight="normal" fill="#333">5. Battery last, one lead at a time. Power switch ON, then run the self-test (firmware/test) before closing the case.</text>
+<text x="780.0" y="730.0" font-size="12" text-anchor="start" font-weight="normal" fill="#333">5. Battery last, one lead at a time. Power switch ON, then run the self-test (firmware/selftest) before closing the case.</text>
 <g transform="translate(0,230)">
 <rect x="30.0" y="605.0" width="710.0" height="410.0" rx="8" fill="#ffffff" fill-opacity="1.0" stroke="#c9c9c2" stroke-width="1.2"/>
 <text x="44.0" y="631.0" font-size="15" text-anchor="start" font-weight="bold" fill="#222">SCREEN (GMT020-02-8P)</text>
@@ -562,7 +562,7 @@
 <rect x="1352.0" y="846.4" width="4.0" height="19.2" rx="0" fill="#111" fill-opacity="1.0" stroke="none" stroke-width="0"/>
 <rect x="1363.2" y="846.4" width="4.0" height="19.2" rx="0" fill="#795548" fill-opacity="1.0" stroke="none" stroke-width="0"/>
 </g>
-<text x="1373.6" y="849.2" font-size="9" text-anchor="start" font-weight="bold" fill="#333">R1 330 Ω</text>
+<text x="1385.6" y="849.2" font-size="9" text-anchor="start" font-weight="bold" fill="#333">R1 330 Ω</text>
 <text x="1319.3" y="742.0" font-size="7" text-anchor="middle" font-weight="bold" fill="#f2f2f2">DATA OUT</text>
 <text x="1272.0" y="758.8" font-size="7" text-anchor="end" font-weight="bold" fill="#f2f2f2">GND</text>
 <text x="1265.6" y="778.0" font-size="7" text-anchor="middle" font-weight="bold" fill="#f2f2f2">GND</text>

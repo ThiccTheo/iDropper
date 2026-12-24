@@ -204,7 +204,7 @@ for j, t in enumerate([
     "2. Stripboard: solder R2, R3, C2 and the wires, trim the copper side flush, check for bridges.",
     "3. Parts into the case. Sensor wires along the floor, Jewel wires over the battery, screen wires straight down.",
     "4. Land each red/black wire on its stripboard partner, then the XIAO, one color at a time.",
-    "5. Battery last, one lead at a time. Power switch ON, then run the self-test (firmware/test) before closing the case.",
+    "5. Battery last, one lead at a time. Power switch ON, then run the self-test (firmware/selftest) before closing the case.",
 ]):
     text(780, 634 + j*24, t, 12, color="#333")
 
@@ -318,7 +318,7 @@ rect(rcx - 3.15*K, rcy - 1.2*K, rcx + 3.15*K, rcy + 1.2*K, "#8fc1e3", "#4f7f9f",
 for bx_r, bc in ((-1.9, "#f08c00"), (-1.1, "#f08c00"), (-0.3, "#111"), (0.5, "#111"), (1.9, "#795548")):
     rect(rcx + bx_r*K - 0.25*K, rcy - 1.2*K, rcx + bx_r*K + 0.25*K, rcy + 1.2*K, bc, "none", 0)
 add('</g>')
-text(JX(9.2), JY(7.4), "R1 330 Ω", 9, color="#333", weight="bold")
+text(JX(9.2) + 12, JY(7.4), "R1 330 Ω", 9, color="#333", weight="bold")
 for (u, v, s_, anc) in ((2.41, -6.0, "DATA OUT", "middle"), (-3.5, -3.9, "GND", "end"), (-4.30, -1.5, "GND", "middle"),
                         (3.3, 4.6, "DATA IN", "start"), (-2.10, 2.5, "POWER", "middle")):
     text(JX(u), JY(v), s_, 7, anchor=anc, color=SILK, weight="bold")

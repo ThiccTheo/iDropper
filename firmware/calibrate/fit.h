@@ -104,10 +104,12 @@ inline bool fitGreys(const float counts[][cm::BANDS_ALL], int skip, cm::Calibrat
       double x = counts[FIRST_GREY + g][b], y = GREY[g][b], w = 1 / ((y + 0.03) * (y + 0.03));
       s += w; sx += w * x; sy += w * y; sxx += w * x * x; sxy += w * x * y;
     }
-    double det = s * sxx - sx * sx;
-    if (det <= 0) return false;
-    double slope = (s * sxy - sx * sy) / det;
-    if (slope <= 0) return false;
+    double det = s * sxx - sx * sx, slope = det > 0 ? (s * sxy - sx * sy) / det : 0;
+    if (slope <= 0) {
+      if (b < cm::BANDS_VISIBLE) return false;
+      c.scale[b] = c.offset[b] = 0;        // near-infrared is only displayed: go without it
+      continue;
+    }
     c.scale[b] = (float)slope;
     c.offset[b] = (float)((sy - slope * sx) / s);
   }

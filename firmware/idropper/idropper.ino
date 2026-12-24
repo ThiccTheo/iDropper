@@ -18,6 +18,11 @@
 #include "colornames.h"
 #include "color_math.h"
 #include "ui_text.h"
+#if __has_include("calibration.h")
+#include "calibration.h"
+#else
+#error "No calibration.h: run firmware/calibrate to make one for this unit (docs/build.md)."
+#endif
 
 // ---------------- pins (docs/wiring.png) ------------
 const int PIN_JEWEL = D0;   // via R1 330R
@@ -55,7 +60,7 @@ const Band BANDS[] = {
   {AS7343_CHANNEL_FY, 555, "555"}, {AS7343_CHANNEL_FXL, 600, "600"}, {AS7343_CHANNEL_F6, 640, "640"},
   {AS7343_CHANNEL_F7, 690, "690"}, {AS7343_CHANNEL_F8, 745, "745"}, {AS7343_CHANNEL_NIR, 855, "NIR"},
 };
-const int NB = 12, NVIS = 11;
+const int NB = cm::BANDS_ALL, NVIS = cm::BANDS_VISIBLE;
 float BAND_NM[NVIS];
 
 // Screen colors
@@ -69,27 +74,22 @@ Adafruit_NeoPixel jewel(7, PIN_JEWEL, NEO_GRB + NEO_KHZ800);
 Preferences prefs;
 
 // ---------------- saved data (flash) ----------------
-const uint32_t MAGIC = 0x57414E31;   // "WAN1"
-struct Cal { uint32_t magic; uint8_t gain; float white[NB]; };
+// Only the last color is kept, as reflectance. The name and numbers are worked out again at startup.
+const uint32_t MAGIC = 0x49445231;   // "IDR1"
 struct Saved { uint32_t magic; float refl[NB]; };
-Cal cal;
 Saved saved;
-bool haveCal = false;
 
 // ---------------- state ----------------
-enum State { S_CAL, S_SHOW, S_LIVE, S_CHARGING, S_PEEK, S_LOW, S_LOWSLEEP, S_NAP, S_LOWVIEW };
+enum State { S_SHOW, S_LIVE, S_CHARGING, S_PEEK, S_LOW, S_LOWSLEEP, S_NAP, S_LOWVIEW };
 State state = S_SHOW;
-const char *STATE_NAMES[] = {"CALIBRATE", "SHOW", "LIVE", "CHARGING", "PEEK", "LOW_BATTERY", "LOW_SLEEP", "NAP", "LOW_VIEW"};
-State napFrom = S_SHOW;   // the screen to return to when a nap ends
+const char *STATE_NAMES[] = {"SHOW", "LIVE", "CHARGING", "PEEK", "LOW_BATTERY", "LOW_SLEEP", "NAP", "LOW_VIEW"};
 bool liveGot = false;     // LIVE has taken at least one reading since the press
-
-enum CalResult { CAL_OK, CAL_DARK, CAL_BRIGHT, CAL_FAIL };
 
 struct Color { float refl[NB]; uint8_t r, g, b; float L, A, B; uint32_t name; float dE; };
 Color shown;
 
 bool sensorOK = false;
-bool idle = false, ignoreUntilRelease = false, calWaitRelease = false, screenAwake = true;
+bool idle = false, ignoreUntilRelease = false, screenAwake = true;
 bool prevDown = false;
 uint32_t lastActivity = 0, lastBattery = 0, lastSensorRetry = 0, lastBarRedraw = 0, lastChargeRedraw = 0;
 uint32_t lowSince = 0, lowUntil = 0, chargeScreenUntil = 0, sleepTicks = 0;
@@ -162,11 +162,11 @@ void i2cBusRecover() {
   digitalWrite(PIN_SDA, HIGH); delayMicroseconds(10);
 }
 
-bool startSensor(uint8_t gain) {
+bool startSensor() {
   Wire.end();
   i2cBusRecover();
   Wire.begin(PIN_SDA, PIN_SCL);
-  return sensor.begin() && sensor.setGain((as7343_gain_t)gain) && sensor.setLEDCurrent(SENSOR_LED_MA) &&
+  return sensor.begin() && sensor.setGain((as7343_gain_t)CAL.gain) && sensor.setLEDCurrent(SENSOR_LED_MA) &&
          sensor.enableLED(false);
 }
 
@@ -207,13 +207,10 @@ void computeColor(const float *refl, Color &c) {
   memcpy(c.refl, refl, sizeof(c.refl));
   float X, Y, Z;
   cm::reflToXYZ(BAND_NM, refl, NVIS, X, Y, Z);
+  cm::correctXYZ(CAL, X, Y, Z);
   cm::xyzToSrgb(X, Y, Z, c.r, c.g, c.b);
   cm::xyzToLab(X, Y, Z, c.L, c.A, c.B);
   c.name = nearestName(c.L, c.A, c.B, c.dE);
-}
-
-void countsToRefl(const float *counts, float *refl) {
-  for (int i = 0; i < NB; i++) refl[i] = constrain(counts[i] / cal.white[i], 0.0f, 2.0f);
 }
 
 void saveColor(const float *refl) {
@@ -274,7 +271,6 @@ uint16_t lerpRedGreen(int pct) {
 
 const char *headerLabel = "";
 uint16_t headerColor = WHITE;
-const char *calFooter = T_FOOT_CAL_PRESS;
 
 // Word-wraps text into width w at text size 'size', at most maxLines lines. Returns the next free y.
 int drawWrapped(int x, int y, int w, const char *text, uint8_t size, uint16_t color, int maxLines) {
@@ -424,39 +420,13 @@ void drawColorScreen(bool live) {
 
 void drawSplash() {
   tft.fillScreen(BLACK);
-  centered(126, T_SPLASH_1, 4, WHITE);                 // iDropper
+  centered(125, T_SPLASH_1, 4, WHITE);                 // iDropper
   for (int i = 0; i < NVIS; i++) {                     // a strip of the 11 visible bands
     uint8_t r, g, b;
     cm::wavelengthRGB(BANDS[i].nm, r, g, b);
-    tft.fillRect(43 + i * 14, 172, 12, 4, tft.color565(r, g, b));
+    tft.fillRect(44 + i * 14, 171, 12, 4, tft.color565(r, g, b));
   }
-  centered(188, T_SPLASH_2, 1, GREY);                  // Spectral color picker
-  rightAt(228, 10, T_SPLASH_CREDIT, 1, GREY);          // credit, top right (the footer is for the button)
-  drawFooter(T_FOOT_SPLASH, GREY);
-}
-
-void drawStep(int y, int n, const char *title, const char *sub) {
-  tft.fillCircle(24, y + 7, 10, YELLOW);
-  tft.setTextSize(2);
-  tft.setTextColor(BLACK);
-  tft.setCursor(19, y);
-  tft.print(n);
-  int ny = drawWrapped(44, y, 184, title, 2, WHITE, 2);
-  drawWrapped(44, ny + 1, 184, sub, 1, GREY, 2);
-}
-
-// title/sub go in the status box; footer is the button action
-void drawCalibrate(const char *title, const char *sub, uint16_t color, const char *footer) {
-  calFooter = footer;
-  tft.fillScreen(BLACK);
-  drawHeader(T_CAL_TITLE, YELLOW);
-  drawStep(42, 1, T_CAL_STEP1, T_CAL_STEP1_SUB);
-  drawStep(104, 2, T_CAL_STEP2, T_CAL_STEP2_SUB);
-  tft.drawRoundRect(12, 166, 216, 66, 8, color);
-  textAt(24, 178, title, 2, color);
-  drawWrapped(24, 200, 192, sub, 1, LIGHT, 2);
-  drawWrapped(12, 244, 216, T_CAL_NOTE, 1, GREY, 4);
-  drawFooter(footer);
+  centered(187, T_SPLASH_2, 1, GREY);                  // Designed by Theo Lee
 }
 
 void drawBigBattery(int pct, uint16_t fill, uint16_t outline) {
@@ -534,20 +504,6 @@ void enterShow() {
   applyShowBrightness();
 }
 
-void enterCal() {
-  setState(S_CAL);
-  calWaitRelease = buttonDown && sensorOK;
-  idle = false;
-  ignoreUntilRelease = sensorOK ? false : buttonDown;
-  lastActivity = millis();
-  jewelOff();
-  screenOn();
-  backlight(BL_FULL);
-  if (!sensorOK) drawCalibrate(T_CHIP_NOSENSOR_T, T_CHIP_NOSENSOR_S, RED, T_FOOT_CAL_NONE);
-  else if (calWaitRelease) drawCalibrate(T_CHIP_HELD_T, T_CHIP_HELD_S, YELLOW, T_FOOT_CAL_RELEASE);
-  else drawCalibrate(T_CHIP_READY_T, T_CHIP_READY_S, LIGHT, T_FOOT_CAL_PRESS);
-}
-
 void enterCharging() {
   setState(S_CHARGING);
   idle = false;
@@ -563,14 +519,7 @@ void enterCharging() {
 void leaveCharging() {
   screenOn();
   if (sensorOK) sensor.powerOn(true);    // it may have been powered down in low-battery sleep
-  if (!haveCal) {
-    enterCal();
-    if (buttonDown) {                    // held over from the charging view: not a calibration press
-      calWaitRelease = false;
-      ignoreUntilRelease = true;
-      if (sensorOK) drawCalibrate(T_CHIP_READY_T, T_CHIP_READY_S, LIGHT, T_FOOT_CAL_PRESS);
-    }
-  } else enterShow();
+  enterShow();
 }
 
 void enterLow() {
@@ -605,8 +554,7 @@ void lightNap() {
 // ---------------- nap: forgotten power switch ----------------
 // After NAP_MS without input the display and Jewel go off and the XIAO light-sleeps,
 // so a power switch left ON lasts days instead of hours. A press wakes it (and does nothing else).
-void enterNap(State from) {
-  napFrom = from;
+void enterNap() {
   setState(S_NAP);
   jewelOff();
   screenOff();
@@ -617,50 +565,13 @@ void enterNap(State from) {
 
 void leaveNap() {
   if (sensorOK) sensor.powerOn(true);
-  if (napFrom == S_CAL) enterCal();
-  else enterShow();
+  enterShow();
   // The wake press is used up: wait for the release, so it can't start a measurement.
   while (digitalRead(PIN_BTN) == LOW) delay(10);
   delay(80);
-  if (napFrom == S_CAL && sensorOK && calWaitRelease)   // enterCal saw the held wake press
-    drawCalibrate(T_CHIP_READY_T, T_CHIP_READY_S, LIGHT, T_FOOT_CAL_PRESS);
-  calWaitRelease = false;
   ignoreUntilRelease = false;
   prevDown = buttonDown;
   lastActivity = millis();
-}
-
-// ---------------- calibration ----------------
-CalResult runCalibration() {
-  uint8_t g = haveCal ? cal.gain : (uint8_t)AS7343_GAIN_16X;
-  float counts[NB];
-  uint16_t mx = 0;
-  // Pick a gain that puts white at 25-85% of full scale.
-  uint8_t measured = g;
-  for (int tries = 0; tries < 8; tries++) {
-    if (!sensor.setGain((as7343_gain_t)g)) return CAL_FAIL;
-    if (!readBands(counts, mx)) return CAL_FAIL;
-    measured = g;
-    if (mx >= FULL_SCALE * 0.85f && g > 0) { g--; continue; }
-    if (mx < FULL_SCALE * 0.25f && g < (uint8_t)AS7343_GAIN_2048X) { g++; continue; }
-    break;
-  }
-  g = measured;   // the sensor is still at this gain, and the counts belong to it
-  if (mx >= FULL_SCALE * 0.85f && g == 0) return CAL_BRIGHT;   // saturated even at the lowest gain
-  float minVis = counts[0];
-  for (int i = 1; i < NVIS; i++) minVis = fminf(minVis, counts[i]);
-  if (minVis < 200) return CAL_DARK;   // not looking at a lit white surface
-  cal.magic = MAGIC;
-  cal.gain = g;
-  for (int i = 0; i < NB; i++) cal.white[i] = fmaxf(counts[i], 1.0f);
-  prefs.putBytes("cal", &cal, sizeof(cal));
-  haveCal = true;
-  float refl[NB];
-  for (int i = 0; i < NB; i++) refl[i] = 1.0f;   // the white card becomes the saved color
-  saveColor(refl);
-  computeColor(refl, shown);
-  Serial.printf("calibrated at gain %u, white max %u counts\n", g, mx);
-  return CAL_OK;
 }
 
 // ---------------- setup ----------------
@@ -685,31 +596,23 @@ void setup() {
   drawSplash();
   backlight(BL_FULL);
 
-  bool heldAtBoot = digitalRead(PIN_BTN) == LOW;
-
-  prefs.begin("wand", false);   // storage name from early builds; changing it would drop saved calibrations
-  haveCal = prefs.getBytes("cal", &cal, sizeof(cal)) == sizeof(cal) && cal.magic == MAGIC &&
-            cal.gain <= (uint8_t)AS7343_GAIN_2048X;   // a corrupt record means "not calibrated"
+  prefs.begin("idropper", false);
   bool haveColor = prefs.getBytes("color", &saved, sizeof(saved)) == sizeof(saved) && saved.magic == MAGIC;
-  if (!haveColor)
+  if (!haveColor)   // first startup: white, until the first reading
     for (int i = 0; i < NB; i++) saved.refl[i] = 1.0f;
 
-  sensorOK = startSensor(haveCal ? cal.gain : (uint8_t)AS7343_GAIN_16X);
+  sensorOK = startSensor();
   vbat = readVbatRaw();
 
-  // Startup screen for 2 s: long enough to read and to press for calibration,
-  // and it gives a computer's USB link time to show up.
+  // Startup screen for 2 s: long enough to read, and for a computer's USB link to show up.
   uint32_t t0 = millis();
   while (millis() - t0 < 2000) { updateUsb(); delay(20); }
-  heldAtBoot |= buttonDown;   // pressing during the startup screen ("Hold now to calibrate") counts too
   computeColor(saved.refl, shown);
   prevDown = buttonDown;
-  Serial.printf("boot: cal %d, color %d, sensor %d, %.2f V, usb %d, held %d\n", haveCal, haveColor, sensorOK, vbat,
-                usbPresent, heldAtBoot);
+  Serial.printf("boot: color %d, sensor %d, %.2f V, usb %d\n", haveColor, sensorOK, vbat, usbPresent);
 
   if (usbPresent) enterCharging();
   else if (vbat < V_EMPTY) enterLow();
-  else if (!haveCal || heldAtBoot) enterCal();
   else enterShow();
 }
 
@@ -746,71 +649,25 @@ void loop() {
   }
 
   // Sensor missing: retry every 2 s while it could be needed.
-  if (!sensorOK && (state == S_CAL || state == S_SHOW) && now - lastSensorRetry > 2000) {
+  if (!sensorOK && state == S_SHOW && now - lastSensorRetry > 2000) {
     lastSensorRetry = now;
-    sensorOK = startSensor(haveCal ? cal.gain : (uint8_t)AS7343_GAIN_16X);
+    sensorOK = startSensor();
     if (sensorOK) {
       Serial.println("sensor back");
-      if (state == S_CAL) {
-        calWaitRelease = false;              // only a fresh press and release measures
-        ignoreUntilRelease = buttonDown;
-        drawCalibrate(T_CHIP_BACK_T, T_CHIP_BACK_S, GREEN, T_FOOT_CAL_PRESS);
-      }
-      else drawFooter(T_FOOT_SAVED);
-      if (idle) drawFooter(T_FOOT_WAKE);   // still dimmed: the next press only wakes it
+      drawFooter(idle ? T_FOOT_WAKE : T_FOOT_SAVED);   // while dimmed, a press only wakes it
     }
   }
 
   // Battery in the header: re-checked every 3 s on every screen that shows it (idle included),
   // redrawn only when the % or the warning color changes, so nothing flickers.
-  bool hasHeader = screenAwake && (state == S_SHOW || state == S_LIVE || state == S_CAL ||
-                                   state == S_CHARGING || state == S_PEEK || state == S_LOW || state == S_LOWVIEW);
+  bool hasHeader = screenAwake && (state == S_SHOW || state == S_LIVE || state == S_CHARGING ||
+                                   state == S_PEEK || state == S_LOW || state == S_LOWVIEW);
   if (hasHeader && now - lastBarRedraw > 3000) {
     lastBarRedraw = now;
     if (batteryPercent(vbat) != shownPct || (vbat < V_WARN) != shownWarn) refreshHeader();
   }
 
   switch (state) {
-    case S_CAL:
-      if (idle) {                                    // first press only wakes the screen
-        if (pressed) { idle = false; ignoreUntilRelease = true; backlight(BL_FULL); drawFooter(calFooter); }
-        else if (now - lastActivity > NAP_MS) enterNap(S_CAL);
-        break;
-      }
-      if (ignoreUntilRelease) { if (!down) ignoreUntilRelease = false; break; }
-      if (!calWaitRelease && now - lastActivity > IDLE_MS) {
-        idle = true;
-        backlight(BL_IDLE);
-        const char *keep = calFooter;
-        drawFooter(T_FOOT_WAKE);
-        calFooter = keep;
-        break;
-      }
-      if (!sensorOK) break;
-      if (calWaitRelease) {
-        if (!down) {
-          drawCalibrate(T_CHIP_MEAS_T, T_CHIP_MEAS_S, YELLOW, T_FOOT_CAL_WAIT);
-          CalResult r = runCalibration();
-          calWaitRelease = false;
-          if (r == CAL_OK) {
-            drawCalibrate(T_CHIP_DONE_T, T_CHIP_DONE_S, GREEN, T_FOOT_CAL_DONE);
-            delay(1200);
-            enterShow();
-          } else if (r == CAL_DARK || r == CAL_BRIGHT) {
-            if (haveCal) sensor.setGain((as7343_gain_t)cal.gain);   // the search changed it; keep the old reference valid
-            if (r == CAL_DARK) drawCalibrate(T_CHIP_DARK_T, T_CHIP_DARK_S, RED, T_FOOT_CAL_PRESS);
-            else drawCalibrate(T_CHIP_BRIGHT_T, T_CHIP_BRIGHT_S, RED, T_FOOT_CAL_PRESS);
-          } else {
-            sensorOK = false;
-            drawCalibrate(T_CHIP_LOST_T, T_CHIP_LOST_S, RED, T_FOOT_CAL_NONE);
-          }
-        }
-      } else if (down) {
-        calWaitRelease = true;
-        drawCalibrate(T_CHIP_PRESSED_T, T_CHIP_PRESSED_S, YELLOW, T_FOOT_CAL_RELEASE);
-      }
-      break;
-
     case S_SHOW:
       if (released) ignoreUntilRelease = false;
       if (idle) {
@@ -820,7 +677,7 @@ void loop() {
           applyShowBrightness();
           drawFooter(sensorOK ? T_FOOT_SAVED : T_FOOT_NO_SENSOR, sensorOK ? LIGHT : RED);
         } else if (now - lastActivity > NAP_MS) {
-          enterNap(S_SHOW);
+          enterNap();
         }
         break;
       }
@@ -860,7 +717,7 @@ void loop() {
         drawFooter(T_FOOT_SENSOR_LOST, RED);
         break;
       }
-      countsToRefl(counts, refl);
+      cm::toReflectance(CAL, counts, refl);
       computeColor(refl, shown);
       liveGot = true;
       {
@@ -925,7 +782,7 @@ void loop() {
       break;
 
     case S_NAP:
-      // Light sleep in 250 ms naps: wake up to check the button and, every 2 s, the battery.
+      // Light sleep: wakes on the button, or every 2 s to check the battery.
       // A wall charger can stay connected meanwhile (charging is hardware); computer USB is
       // noticed after the next press.
       lightNap();

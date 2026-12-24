@@ -1,167 +1,146 @@
 # iDropper
 
-**A handheld spectral color picker.** Touch the tip to anything, hold the button, and it tells you
-the color: name, hex, RGB, Lab and the reflectance spectrum, while the dome glows the same color.
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Arduino: ESP32 core 3.x](https://img.shields.io/badge/Arduino-ESP32%20core%203.x-00878F)](https://github.com/espressif/arduino-esp32)
+[![Board: XIAO ESP32-S3](https://img.shields.io/badge/board-XIAO%20ESP32--S3-8DC21F)](https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/)
+[![CAD: OpenSCAD](https://img.shields.io/badge/CAD-OpenSCAD-F9D72C)](https://openscad.org/)
+
+**A handheld spectral color picker. Touch it to a surface, and it tells you the color.**
 
 ![iDropper](images/hero.jpg)
 
+iDropper measures how a surface reflects light in 11 bands across the visible spectrum, corrects the result
+against a ColorChecker reference card, and shows the color's name, hex, RGB and CIELAB values. A dome on the end
+glows to match. Everything runs on the device, with no phone, computer or network.
+
+The project covers the whole device: electronics, a 3D-printed case, firmware and color calibration.
+
 <table>
   <tr>
-    <td><img src="images/demo.gif" height="300" alt="Demo: tip on a blue panel, the screen and dome switch to blue"></td>
-    <td><img src="images/scan.jpg" height="300" alt="A saved scan: Wild Chestnut, #B95D55, with its spectrum"></td>
-    <td><img src="images/in-hand.jpg" height="300" alt="Held in hand, showing Coastal Surf"></td>
+    <td><img src="images/demo.gif" height="300" alt="Demo: with the tip on a blue panel, the screen and dome turn blue"></td>
+    <td><img src="images/scan.jpg" height="300" alt="A saved color on the screen, with its name, hex code and spectrum"></td>
+    <td><img src="images/in-hand.jpg" height="300" alt="iDropper held in one hand like a remote"></td>
   </tr>
   <tr>
-    <td>Hold the button: it reads live, then saves on release</td>
-    <td>A saved scan: name, hex, Lab, spectrum</td>
-    <td>Held like a remote</td>
+    <td>Hold the button to read live</td>
+    <td>Release it to save the color</td>
+    <td>Sized like a TV remote</td>
   </tr>
 </table>
 
-Inside: an AS7343 spectral sensor at the tip, a XIAO ESP32-S3, a 2" 240 × 320 screen, a NeoPixel
-Jewel behind a printed diffuser dome, and a 600 mAh LiPo, in a three-part printed case.
+## Highlights
 
-![Cutaway of the case with the parts inside](docs/render-cutaway.png)
-
-*Cutaway, dome (left) to sensor tip (right): screen (navy) over the battery (grey), XIAO (blue),
-button over the stripboard (tan), power switch (red), sensor (green).*
+- **Spectral, not RGB.** An AS7343 sensor reads 11 visible bands from 405 to 745 nm, instead of only red, green
+  and blue.
+- **Calibrated per unit.** A separate calibration sketch measures the 24 patches of a ColorChecker Classic and
+  fits a correction for that unit's sensor, LED and optics.
+- **Unaffected by steady room light.** Each reading is taken with the LED on, then off, and subtracted.
+- **32,004 named colors**, searched on the device for every reading, about three times a second.
+- **Built to be held.** A 151 × 43 × 30 mm printed case, a 2-inch screen, one button and a 600 mAh battery that
+  charges over USB-C.
 
 ## How it works
 
-**spectrum → reflectance (÷ white) → XYZ (CIE 1931, D65) → sRGB and Lab → nearest of 32,004 names**
-
-The AS7343 has its own white LED. Each reading is taken twice, LED on and LED off, and subtracted,
-so room light cancels out. Dividing by a stored reading of a white card gives the surface's
-reflectance in 11 visible bands from 405 to 745 nm. The firmware interpolates that into a
-380–780 nm curve, lights it with D65 daylight and weights it with the CIE 1931 color-matching
-functions to get XYZ, the same way the standard defines an object's color. From XYZ it computes
-sRGB and CIELAB, then searches 32,004 named colors for the closest match by ΔE (CIE76). It all runs
-on the XIAO, about three readings a second.
-
-## How close is it?
-
-A simulation, not a measurement: the 24 ColorChecker patches, from their published spectra. Each
-of the 11 bands is modeled as a bell curve as wide as its filter (22–100 nm), and the readings go
-through the same math as the firmware. Mean ΔE is **6.2** (CIE76, median 5.8). Greys come out
-within 2. Saturated colors are worst (blue 15.1, red and magenta 13.9) because broad bands blur
-the steep edges in their spectra. Sampled at single wavelengths instead, the mean drops to 2.3, so
-most of the error comes from band width, not interpolation. Sensor noise, the LED and the white
-card aren't modeled.
-
-![Simulated readings of the 24 ColorChecker patches, true color beside the iDropper's](docs/accuracy-sim.png)
-
-*Left: each patch's true color (left half) beside the simulated reading (right half), with its
-ΔE. Right: the red patch's real spectrum and what the 11 bands see of it.* Source:
-[`tools/simulate_accuracy.py`](tools/simulate_accuracy.py).
-
-## Specs
-
-- Live readings while you hold the button; let go and the color is saved, even through power-off
-- 600 mAh LiPo, charges over USB-C; dims after 2 min idle, sleeps after 10
-- 151 × 43 × 30 mm, three printed parts, ten screws
-
-## Build one
-
-Parts and tools: **[BOM](docs/bom.md)**.
-
-**1. Print** `lid`, `bottom` and `dome` from [`hardware/stl`](hardware/stl), already in print
-orientation. I used a Bambu H2D: PLA, textured PEI, 3 walls, 15% infill, tree supports touching the
-bed only. White PLA for the dome so it diffuses. If parts fit too tight or too loose on your printer,
-change `fit` and `self_tap_d` in [`hardware/params.scad`](hardware/params.scad) and re-export; the
-command is at the top of [`idropper.scad`](hardware/idropper.scad).
-
-> The current `bottom.stl` has a revised stripboard pocket (four separate snap walls) that I haven't
-> printed yet. My unit uses the previous bottom, where I cut one pocket wall off to get the board in.
-> If the new pocket fights you, do the same. The lid is unchanged.
-
-**2. Wire** it per the [wiring sheet](docs/wiring.svg): every pin, wire color and stripboard hole,
-part by part. Cut a 5 × 10-hole piece of stripboard and file the edges until it fits its pocket
-(26.3 × 13.9 mm). Solder the battery last: its side of the power switch is always live.
-
-[![Wiring sheet (click to zoom)](docs/wiring.png)](docs/wiring.svg)
-
-<table>
-  <tr>
-    <td><img src="images/stripboard.jpg" width="170" alt="Stripboard"></td>
-    <td><img src="images/sensor-nose.jpg" width="170" alt="Sensor in the tip"></td>
-    <td><img src="images/button-rocker.jpg" width="170" alt="Button and power switch"></td>
-    <td><img src="images/screen-pins.jpg" width="170" alt="Screen header"></td>
-  </tr>
-  <tr>
-    <td>Stripboard: power buses and battery divider</td>
-    <td>Sensor behind the tip</td>
-    <td>Button and power switch in the lid</td>
-    <td>Screen header, BL…GND, to D1–D6 in order</td>
-  </tr>
-  <tr>
-    <td><img src="images/jewel-back.jpg" width="170" alt="Jewel back"></td>
-    <td><img src="images/xiao-back.jpg" width="170" alt="XIAO back"></td>
-    <td><img src="images/battery-dome.jpg" width="170" alt="Battery and dome"></td>
-    <td><img src="images/inside-overview.jpg" width="170" alt="Both halves open"></td>
-  </tr>
-  <tr>
-    <td>Jewel with the 1000 µF cap flat on its back</td>
-    <td>XIAO in its cradle, BAT+ pad wired</td>
-    <td>Battery snapped in, dome in its slot</td>
-    <td>Everything in place, before closing</td>
-  </tr>
-</table>
-
-**3. Flash**, before closing the case, so a bad joint is still reachable. Use the Arduino IDE or
-arduino-cli with the esp32 board package 3.x (board XIAO_ESP32S3; its default *USB CDC On Boot:
-Enabled* is what the firmware expects) and three libraries from the Library Manager: **Adafruit
-ST7735 and ST7789 Library**, **Adafruit AS7343** and **Adafruit NeoPixel**.
-
-Flash [`firmware/test`](firmware/test) first. A passing run: the screen cycles red, green, blue and
-white, the backlight blinks off three times, the Jewel cycles the same colors, then a dashboard shows
-SENSOR OK, live counts, button presses and battery volts. Cover the tip and the counts drop. Then flash
-[`firmware/idropper`](firmware/idropper):
-
-```
-arduino-cli compile --fqbn esp32:esp32:XIAO_ESP32S3 firmware/idropper
-arduino-cli upload  --fqbn esp32:esp32:XIAO_ESP32S3 -p <port> firmware/idropper
+```mermaid
+flowchart LR
+    A["AS7343 sensor<br/>LED on − LED off"] --> B["Reflectance<br/>in 11 bands"]
+    B --> C["XYZ<br/>CIE 1931, D65"]
+    C --> D["Corrected XYZ<br/>3 × 3 matrix"]
+    D --> E["sRGB, hex<br/>and CIELAB"]
+    E --> F["Nearest of<br/>32,004 names"]
+    G[("calibration.h")] -.-> B
+    G -.-> D
 ```
 
-For the self-test, run the same two commands with `firmware/test`.
+1. **Measure.** The sensor's white LED lights the surface. Subtracting a reading with the LED off removes the room
+   light.
+2. **Convert to reflectance.** The calibration turns each band's raw count into the fraction of light the surface
+   reflects.
+3. **Compute the color.** The firmware interpolates the 11 bands into a 380–780 nm curve, lights it with standard
+   daylight (D65), and weights it by the CIE 1931 color-matching functions. This is how the standard defines an
+   object's color.
+4. **Correct it.** A 3 × 3 matrix from the calibration removes the skew that broad sensor bands leave behind.
+5. **Name it.** The result becomes sRGB and CIELAB, and the closest named color is the one with the smallest color
+   difference (ΔE, CIE76).
 
-**4. Close it.** Seat the dome's lip in its slot, put the halves together, and drive six M2.5 × 10
-screws from below.
+### Calibration
 
-![Underside: six screws and USB-C](images/underside.jpg)
+The sensor's bands are 22 to 100 nm wide, so they blur sharp edges in a spectrum and shift saturated colors in a
+repeatable way. Units also differ in LED brightness, filter response and stray light inside the tip. The
+[calibration sketch](firmware/calibrate) corrects for both:
 
-**5. Calibrate.** Turn the power switch ON and unplug USB (on a computer it shows the charging
-screen and won't measure). With no calibration stored it opens the calibration screen: put the tip
-flat on white paper, then press and release.
+1. **Grey patches set the scale.** A line fitted through the six greys gives each band a gain, and an offset that
+   removes the LED light reflected inside the tip.
+2. **All 24 patches set the matrix.** A least-squares fit finds the 3 × 3 matrix that brings the measured colors
+   closest to the published ones. It is weighted to minimize visible difference in CIELAB, not raw XYZ error.
+3. **Leave-one-out scores it.** Each patch is predicted by a calibration fitted to the other 23, which estimates
+   the error on colors the calibration hasn't seen.
+
+The sketch does the math on the ESP32 and prints a finished `calibration.h`, which is compiled into the main
+firmware.
+
+### Accuracy
+
+<!-- TODO after calibrating: replace each TBD with the numbers at the top of calibration.h. -->
+
+| ColorChecker Classic, leave-one-out | ΔE (CIE76) |
+|---|--:|
+| Mean of 24 patches | TBD |
+| Worst patch | TBD |
+
+As a rule of thumb, a ΔE of about 2 is just noticeable when two colors are side by side.
 
 ## Using it
 
-<img src="images/top.jpg" width="420" alt="Tip, power switch and button"><br>
-*Tip, power switch and button.*
+<img src="images/top.jpg" width="420" alt="Top view: the tip, power switch, button, screen and dome">
 
-Hold the button to measure, release to save. Hold it while switching on to recalibrate. It charges
-from USB-C only with the power switch ON.
+| To | Do this |
+|---|---|
+| Measure a color | Set the tip flat on the surface and hold the button |
+| Save it | Release the button. The last color is kept, even with the power off |
+| Wake the screen | Press once. It dims after 2 minutes and sleeps after 10 |
+| Charge | Connect USB-C with the power switch **on** |
 
-Every screen and what leads to it: **[screen sheet](docs/screens.png)** (details in
-[states.md](firmware/idropper/states.md)).
+The [screen sheet](docs/screens.png) shows every screen and what leads to it. The
+[firmware state notes](firmware/idropper/states.md) cover the behavior in full.
 
-## Known limits
+## Build your own
 
-- Close, not lab grade: 11 broad bands (about ΔE 6 on average, [simulated](#how-close-is-it)), and
-  every color is computed for daylight (D65).
-- The charging screen only appears on a computer's USB port; a wall charger charges without it.
-- It can't take readings while plugged into a computer.
-- Asleep isn't off. Use the power switch.
+The [build guide](docs/build.md) covers printing, wiring, testing and calibration, and the
+[bill of materials](docs/bom.md) lists every part and tool.
 
-## Repo
+![Cutaway of the case with the electronics inside](docs/render-cutaway.png)
 
-```
-firmware/idropper/   the firmware
-firmware/test/       self-test: screen, backlight, Jewel, sensor, button, battery
-hardware/            OpenSCAD source (idropper.scad, params.scad) and the STLs
-docs/                BOM, wiring sheet, screen sheet, cutaway render, accuracy simulation
-tools/               rebuild the color-name table and both sheets (SVG; the PNGs are renders of them),
-                     and run the accuracy simulation (draws its PNG directly)
-images/              photos
+*From the dome (left) to the tip (right): screen (navy) over the battery (grey), XIAO (blue), button over the
+stripboard (tan), power switch (red) and sensor (green).*
+
+> [!IMPORTANT]
+> Calibrating needs a full-size ColorChecker Classic, and each unit needs its own calibration. The main firmware
+> won't compile without one.
+
+## Known limitations
+
+- **Not a lab instrument.** Eleven broad bands can't resolve fine spectral detail, so two materials that differ
+  only in detail can read the same.
+- **Daylight only.** Colors are computed for D65. A surface can look different under other lighting.
+- **Flat, matte surfaces read best.** The card is matte, so glossy, textured or translucent materials are less
+  certain.
+- **No recalibration on the device.** It takes the card, a computer and two uploads.
+- **No measuring while connected to a computer.** It shows the charging screen instead. A wall charger charges it
+  without that screen.
+- **Sleep isn't off.** It still draws a few milliamps, so use the power switch for storage.
+
+## Repository layout
+
+```text
+firmware/
+  idropper/     main firmware
+  calibrate/    ColorChecker calibration, which writes calibration.h
+  test/         self-test for the screen, lights, sensor, button and battery
+hardware/       OpenSCAD source and printable STLs
+docs/           build guide, bill of materials, wiring sheet and screen sheet
+tools/          Python scripts that generate the color-name table and both sheets
+images/         photos
 ```
 
 ## Credits
@@ -169,11 +148,19 @@ images/              photos
 Designed and built by Theo Lee. Claude (AI) helped with the CAD, firmware and docs; I specified and
 verified it.
 
-Color names from [meodai/color-names](https://github.com/meodai/color-names) by David Aerne (MIT,
-notice in [`tools/colornames-license.txt`](tools/colornames-license.txt)). Built on the Adafruit
-ST7735 and ST7789, GFX, AS7343 and NeoPixel libraries and the Espressif Arduino core.
+iDropper builds on:
+
+- [color-names](https://github.com/meodai/color-names) by David Aerne, under the
+  [MIT License](tools/colornames-license.txt).
+- The Adafruit [AS7343](https://github.com/adafruit/Adafruit_AS7343),
+  [ST7735 and ST7789](https://github.com/adafruit/Adafruit-ST7735-Library),
+  [GFX](https://github.com/adafruit/Adafruit-GFX-Library) and
+  [NeoPixel](https://github.com/adafruit/Adafruit_NeoPixel) libraries.
+- Espressif's [Arduino core for the ESP32](https://github.com/espressif/arduino-esp32).
+- ColorChecker reference values published by X-Rite, and average patch spectra from
+  [BabelColor](https://babelcolor.com/colorchecker.htm).
 
 ## License
 
-MIT for my work: firmware, CAD and docs. See [LICENSE](LICENSE). The color-name data keeps its own
-MIT license.
+The firmware, CAD and documentation are under the [MIT License](LICENSE). The color-name data keeps its own MIT
+license.

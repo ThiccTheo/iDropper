@@ -1,8 +1,7 @@
 # Bill of materials
 
-Everything for one iDropper. **In the build** is what ends up inside the device. **Order** is what to
-buy: the cheap passives include spares in case one gets damaged, and the wire, screws and stripboard
-only come in bigger packs.
+Everything for one iDropper. **In the build** is what ends up inside the device, and **Order** is what to buy. The small
+capacitors and resistors include spares in case one gets damaged. The wire, screws and stripboard only come in larger packs.
 
 | Part | Description | In the build | Order | Link |
 |---|---|---|---|---|
@@ -25,6 +24,9 @@ only come in bigger packs.
 
 ## Tools
 
+- **ColorChecker Classic**, full size, for [calibration](build.md#5-calibrate). One card can calibrate any number of
+  units. The Mini and Nano won't work, because their patches are smaller than the tip. Sold by
+  [B&H](https://www.bhphotovideo.com/c/product/1649331-REG/calibrite_ccc_colorchecker_classic.html), among others.
 - Soldering station: iron, solder, flux, wick
 - Flush cutters
 - Wire strippers with a 30 AWG stranded setting

@@ -1,15 +1,41 @@
-// Color math for iDropper: sensor reflectance -> CIE XYZ -> sRGB and CIELAB.
+// Color math for iDropper: sensor counts -> reflectance -> CIE XYZ -> sRGB and CIELAB.
 //
 // The AS7343's 11 visible bands (405-745 nm) give the object's reflectance at 11
-// wavelengths (sample / white card). That's interpolated to a 380-780 nm curve,
-// lit by the D65 daylight illuminant and weighted by the CIE 1931 2-degree color
-// matching functions, which is how the standard defines an object color. The bands
-// are broad and only 11 points, so this is close but not lab grade.
+// wavelengths. That's interpolated to a 380-780 nm curve, lit by the D65 daylight
+// illuminant and weighted by the CIE 1931 2-degree color matching functions, which is
+// how the standard defines an object color. The bands are broad, so the result is skewed
+// in a repeatable way, and the calibration's 3x3 matrix corrects it.
+//
+// firmware/idropper and firmware/calibrate each hold a copy of this file, because the
+// Arduino IDE can't share one between sketches. Keep the two identical: a calibration is
+// only valid for the math it was fitted with.
 #pragma once
 #include <math.h>
 #include <stdint.h>
 
 namespace cm {
+
+const int BANDS_ALL = 12;       // in wavelength order: 11 visible bands, then near-infrared
+const int BANDS_VISIBLE = 11;
+
+// One unit's calibration, written to calibration.h by firmware/calibrate.
+struct Calibration {
+  uint8_t gain;                 // as7343_gain_t the readings were taken at
+  float scale[BANDS_ALL];       // reflectance = counts * scale + offset
+  float offset[BANDS_ALL];      // negative: the LED light that never leaves the tip
+  float matrix[3][3];           // corrected XYZ = matrix * XYZ
+};
+
+inline void toReflectance(const Calibration &c, const float *counts, float *refl) {
+  for (int i = 0; i < BANDS_ALL; i++) refl[i] = fminf(fmaxf(counts[i] * c.scale[i] + c.offset[i], 0.0f), 2.0f);
+}
+
+inline void correctXYZ(const Calibration &c, float &X, float &Y, float &Z) {
+  float in[3] = {X, Y, Z}, out[3];
+  for (int i = 0; i < 3; i++)
+    out[i] = fmaxf(c.matrix[i][0] * in[0] + c.matrix[i][1] * in[1] + c.matrix[i][2] * in[2], 0.0f);
+  X = out[0]; Y = out[1]; Z = out[2];
+}
 
 // 380..780 nm in 10 nm steps (41 rows): CIE 1931 x-bar, y-bar, z-bar, then D65.
 const float CMF[41][3] = {
@@ -88,7 +114,7 @@ inline uint8_t toSrgb8(float c) {
 }
 
 // XYZ (white Y = 1) -> 8-bit sRGB. The table white is rescaled to sRGB's D65 white
-// first, so a white card comes out as 255, 255, 255. Out-of-gamut colors are clipped.
+// first, so a perfect white comes out as 255, 255, 255. Out-of-gamut colors are clipped.
 inline void xyzToSrgb(float X, float Y, float Z, uint8_t &R, uint8_t &G, uint8_t &B) {
   float Xw, Yw, Zw;
   whiteXYZ(Xw, Yw, Zw);

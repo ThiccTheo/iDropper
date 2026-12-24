@@ -4,47 +4,12 @@
 // Terms, used consistently: "power switch" (the rocker), "button", "tip" (the sensor end).
 // Layout: header = screen name + battery. Footer = what the button does right now.
 // Live warnings (T_WARN_*) replace the "Reflectance" label: <= 26 chars.
-// Limits: footer <= 33 chars. Header <= 13. Status title <= 16. Size-1 text wraps at 36 (32 in the status box).
+// Limits: footer <= 33 chars. Header <= 13. Size-1 text wraps at 36.
 #pragma once
 
 // Startup
 #define T_SPLASH_1          "iDropper"
-#define T_SPLASH_2          "Spectral color picker"
-#define T_SPLASH_CREDIT     "Designed by Theo Lee"
-#define T_FOOT_SPLASH       "Hold now to calibrate"
-
-// Calibration
-#define T_CAL_TITLE         "CALIBRATE"
-#define T_CAL_STEP1         "Place the tip on white"
-#define T_CAL_STEP1_SUB     "Card or paper, held flat"
-#define T_CAL_STEP2         "Press and release"
-#define T_CAL_STEP2_SUB     "Hold still while it measures"
-#define T_CAL_NOTE          "Sets the white reference for all readings. To redo it, hold the button while turning the power switch on."
-#define T_CHIP_READY_T      "Ready"
-#define T_CHIP_READY_S      "Waiting for the button."
-#define T_CHIP_HELD_T       "Button held"
-#define T_CHIP_HELD_S       "Release it to start measuring."
-#define T_CHIP_PRESSED_T    "Release"
-#define T_CHIP_PRESSED_S    "Measuring starts on release."
-#define T_CHIP_MEAS_T       "Measuring"
-#define T_CHIP_MEAS_S       "Hold still for a moment."
-#define T_CHIP_DONE_T       "Calibrated"
-#define T_CHIP_DONE_S       "White reference saved."
-#define T_CHIP_DARK_T       "No white found"
-#define T_CHIP_DARK_S       "Place the tip flat on white and press again."
-#define T_CHIP_BRIGHT_T     "Too much light"
-#define T_CHIP_BRIGHT_S     "Shade the tip from bright light and press again."
-#define T_CHIP_NOSENSOR_T   "Sensor not found"
-#define T_CHIP_NOSENSOR_S   "Check the sensor wiring. Retrying automatically."
-#define T_CHIP_LOST_T       "Sensor not found"
-#define T_CHIP_LOST_S       "It stopped responding. Retrying automatically."
-#define T_CHIP_BACK_T       "Sensor found"
-#define T_CHIP_BACK_S       "Ready to calibrate."
-#define T_FOOT_CAL_PRESS    "Press and release to measure"
-#define T_FOOT_CAL_RELEASE  "Release to measure"
-#define T_FOOT_CAL_WAIT     "Hold still"
-#define T_FOOT_CAL_DONE     "Opening the color screen"
-#define T_FOOT_CAL_NONE     "Waiting for the sensor"
+#define T_SPLASH_2          "Designed by Theo Lee"
 
 // Color screens
 #define T_SAVED             "SAVED"

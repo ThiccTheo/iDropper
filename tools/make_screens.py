@@ -2,7 +2,8 @@
 
 Mirrors the drawing code in idropper.ino (same coordinates, text sizes, wrapping and
 colors) with a monospace stand-in for the Adafruit GFX 6x8 font, and runs the
-same color math as color_math.h, so the example color and its name are real.
+same color math as color_math.h (without a unit's calibration), so the example color and
+its name are real.
 
 Usage: python -I tools/make_screens.py   (or pass: colornames.csv out.svg)
 """
@@ -114,10 +115,10 @@ def color_of(refl):
     return dict(refl=refl, rgb=rgb, L=L, a=a, b=b, name=name, dE=dE)
 
 
-# example scans: a teal object and the white calibration card
+# example scans: a teal object and a perfect white
 TEAL = color_of([0.10, 0.12, 0.20, 0.38, 0.55, 0.47, 0.44, 0.17, 0.08, 0.07, 0.12, 0.30])
-WHITE_CARD = color_of([1.0] * 12)
-assert WHITE_CARD["rgb"] == (255, 255, 255), WHITE_CARD["rgb"]
+WHITE_OBJ = color_of([1.0] * 12)
+assert WHITE_OBJ["rgb"] == (255, 255, 255), WHITE_OBJ["rgb"]
 
 
 def wavelength_rgb(nm):
@@ -253,32 +254,10 @@ def color_screen(c, live, v=3.94, foot=None, foot_color=LIGHT, warn=None):
 
 def splash():
     s = Screen()
-    s.centered(126, T["T_SPLASH_1"], 4, WHITE)
+    s.centered(125, T["T_SPLASH_1"], 4, WHITE)
     for i in range(11):
-        s.rect(43 + i * 14, 172, 12, 4, "#%02x%02x%02x" % wavelength_rgb(BANDS[i][0]))
-    s.centered(188, T["T_SPLASH_2"], 1, GREY)
-    s.right(228, 10, T["T_SPLASH_CREDIT"], 1, GREY)
-    footer(s, T["T_FOOT_SPLASH"], GREY)
-    return s
-
-
-def step(s, y, n, title, sub):
-    s.circle(24, y + 7, 10, fill=YELLOW)
-    s.text(19, y, str(n), 2, BLACK)
-    ny = s.wrapped(44, y, 184, title, 2, WHITE, 2)
-    s.wrapped(44, ny + 1, 184, sub, 1, GREY, 2)
-
-
-def calibrate(chip, color, foot, v=3.94):
-    s = Screen()
-    header(s, T["T_CAL_TITLE"], YELLOW, v)
-    step(s, 42, 1, T["T_CAL_STEP1"], T["T_CAL_STEP1_SUB"])
-    step(s, 104, 2, T["T_CAL_STEP2"], T["T_CAL_STEP2_SUB"])
-    s.frame(12, 166, 216, 66, color, rx=8)
-    s.text(24, 178, T[f"T_CHIP_{chip}_T"], 2, color)
-    s.wrapped(24, 200, 192, T[f"T_CHIP_{chip}_S"], 1, LIGHT, 2)
-    s.wrapped(12, 244, 216, T["T_CAL_NOTE"], 1, GREY, 4)
-    footer(s, T[foot])
+        s.rect(44 + i * 14, 171, 12, 4, "#%02x%02x%02x" % wavelength_rgb(BANDS[i][0]))
+    s.centered(187, T["T_SPLASH_2"], 1, GREY)
     return s
 
 
@@ -319,11 +298,6 @@ def off():
     return s
 
 
-def with_footer(s, t, color=LIGHT):
-    footer(s, t, color)
-    return s
-
-
 # ---------------- the sheet ----------------
 tr, tg, tb = TEAL["rgb"]
 teal_hex = "%02X%02X%02X" % (tr, tg, tb)
@@ -332,67 +306,46 @@ SW = "power switch"
 groups = [
   ("Startup", [
     ("1. Startup", splash(), 1.0, "Shown for 2 s after you turn the " + SW + " on.",
-     ["Hold the button while switching on, or during this screen → 2.",
-      "First startup → 2. Connected to a computer → 17.", "Otherwise → 10."]),
-  ]),
-  ("Calibration", [
-    ("2. Calibration: ready", calibrate("READY", LIGHT, "T_FOOT_CAL_PRESS"), 1.0, "Sets the white reference.",
-     ["Tip flat on white paper, press and release → 4.", "No input for 2 min → 9."]),
-    ("3. Calibration: button held", calibrate("HELD", YELLOW, "T_FOOT_CAL_RELEASE"), 1.0,
-     "Measuring starts when you let go.", ["Release → 4."]),
-    ("4. Calibration: measuring", calibrate("MEAS", YELLOW, "T_FOOT_CAL_WAIT"), 1.0,
-     "Takes 0.3 to 3 s.", ["Keep the tip still on white."]),
-    ("5. Calibration complete", calibrate("DONE", GREEN, "T_FOOT_CAL_DONE"), 1.0, "Shown for about a second.",
-     ["Continues to 10, with the white as the saved color."]),
-    ("6. Calibration: no white", calibrate("DARK", RED, "T_FOOT_CAL_PRESS"), 1.0, "The tip wasn't flat on something white.",
-     ["Reposition, then press and release → 4."]),
-    ("7. Calibration: too much light", calibrate("BRIGHT", RED, "T_FOOT_CAL_PRESS"), 1.0,
-     "Sunlight or a lamp is too bright for the sensor. The previous calibration is kept.",
-     ["Shade the tip, then press and release → 4."]),
-    ("8. Calibration: no sensor", calibrate("NOSENSOR", RED, "T_FOOT_CAL_NONE"), 1.0,
-     "The sensor isn't responding. It keeps retrying and shows \"" + T["T_CHIP_BACK_T"] + "\" when it's back.",
-     ["Check the sensor wiring."]),
-    ("9. Calibration: idle", with_footer(calibrate("READY", LIGHT, "T_FOOT_CAL_PRESS"), T["T_FOOT_WAKE"]), 0.45,
-     "Dims after 2 min without input.", ["The first press only wakes it → 2.", "No input for 10 min → 15."]),
+     ["Connected to a computer → 9.", "Battery low → 13.", "Otherwise → 2."]),
   ]),
   ("Color", [
-    ("10. Saved color", color_screen(TEAL, False), 1.0, "The last color you measured. The dome glows the same color.",
-     ["Hold the button → 11.", "No input for 2 min → 14.", "Kept when you switch off."]),
-    ("11. Live", color_screen(TEAL, True), 1.0, "About 3 readings a second while you hold the button. The dome follows.",
-     ["Release → color saved → 10."]),
-    ("12. Live: overexposed", color_screen(WHITE_CARD, True, warn="T_WARN_BRIGHT"), 1.0,
+    ("2. Saved color", color_screen(TEAL, False), 1.0, "The last color you measured. The dome glows the same color.",
+     ["Hold the button → 3.", "No input for 2 min → 6.", "Kept when you switch off."]),
+    ("3. Live", color_screen(TEAL, True), 1.0, "About 3 readings a second while you hold the button. The dome follows.",
+     ["Release → color saved → 2."]),
+    ("4. Live: overexposed", color_screen(WHITE_OBJ, True, warn="T_WARN_BRIGHT"), 1.0,
      "Glare or a light source is swamping the reading.",
-     ["Press the tip flat on the surface.", "Release → saved anyway → 10."]),
-    ("13. Live: no surface", color_screen(DARK_OBJ, True, warn="T_WARN_NO_SURFACE"), 1.0,
+     ["Press the tip flat on the surface.", "Release → saved anyway → 2."]),
+    ("5. Live: no surface", color_screen(DARK_OBJ, True, warn="T_WARN_NO_SURFACE"), 1.0,
      "Almost no light comes back: the tip is in the air, or the surface is very dark.",
-     ["Touch the tip to the object.", "Release → saved anyway → 10."]),
-    ("14. Idle", color_screen(TEAL, False, foot=T["T_FOOT_WAKE"]), 0.45,
-     "Dims after 2 min without input, dome too.", ["The first press only wakes it → 10.", "No input for 10 min → 15."]),
-    ("15. Asleep", off(), 1.0,
+     ["Touch the tip to the object.", "Release → saved anyway → 2."]),
+    ("6. Idle", color_screen(TEAL, False, foot=T["T_FOOT_WAKE"]), 0.45,
+     "Dims after 2 min without input, dome too.", ["The first press only wakes it → 2.", "No input for 10 min → 7."]),
+    ("7. Asleep", off(), 1.0,
      "After 10 min without input the screen and dome turn off, so a " + SW + " left on lasts days.",
-     ["Press → wakes to the same screen.", "Battery low → 21."]),
-    ("16. Saved: no sensor", color_screen(WHITE_CARD, False, foot=T["T_FOOT_NO_SENSOR"], foot_color=RED), 1.0,
+     ["Press → wakes to the same screen.", "Battery low → 13."]),
+    ("8. Saved: no sensor", color_screen(WHITE_OBJ, False, foot=T["T_FOOT_NO_SENSOR"], foot_color=RED), 1.0,
      "Shows the saved color while the sensor isn't responding. It keeps retrying.", ["Check the sensor wiring."]),
   ]),
   ("Charging (computer USB)", [
-    ("17. Charging", charging(4.08, False), 0.55,
+    ("9. Charging", charging(4.08, False), 0.55,
      "Dim. Charges only with the " + SW + " ON. Counts down, then the screen turns off.",
-     ["After 10 s → 18.", "Hold the button → 19.", "Unplug → 10."]),
-    ("18. Charging: display off", off(), 1.0, "Screen and dome off while it charges.",
-     ["Hold the button → 19.", "Unplug → 10."]),
-    ("19. Charging: view", charging(4.08, True), 0.55, "Dim. While you hold the button. The dome goes from red (empty) to green (full).",
-     ["Release → 18."]),
-    ("20. Charged", charging(4.18, True), 0.55,
+     ["After 10 s → 10.", "Hold the button → 11.", "Unplug → 2."]),
+    ("10. Charging: display off", off(), 1.0, "Screen and dome off while it charges.",
+     ["Hold the button → 11.", "Unplug → 2."]),
+    ("11. Charging: view", charging(4.08, True), 0.55, "Dim. While you hold the button. The dome goes from red (empty) to green (full).",
+     ["Release → 10."]),
+    ("12. Charged", charging(4.18, True), 0.55,
      "Dim. Full, or the " + SW + " is OFF (it can't tell the two apart, so the note covers both).",
-     ["Release → 18.", "Unplug → 10."]),
+     ["Release → 10.", "Unplug → 2."]),
   ]),
   ("Low battery", [
-    ("21. Low battery", low(), 0.55, "Dim. The battery is empty (3.5 V). Counts down, then the screen turns off.",
-     ["After 10 s → 23.", "Hold the button → 22.", "Plug into a computer → 17.", "Other charger → restarts once charging."]),
-    ("22. Low battery: view", low(view=True), 0.55, "Dim. While you hold the button.",
-     ["Release → 23.", "Plug into a computer → 17."]),
-    ("23. Low battery: asleep", off(), 1.0, "Screen off. It still draws a little, so switch it off if you can't charge soon.",
-     ["Hold the button → 22 (a quick tap → 21).", "Charging → restarts."]),
+    ("13. Low battery", low(), 0.55, "Dim. The battery is empty (3.5 V). Counts down, then the screen turns off.",
+     ["After 10 s → 15.", "Hold the button → 14.", "Plug into a computer → 9.", "Other charger → restarts once charging."]),
+    ("14. Low battery: view", low(view=True), 0.55, "Dim. While you hold the button.",
+     ["Release → 15.", "Plug into a computer → 9."]),
+    ("15. Low battery: asleep", off(), 1.0, "Screen off. It still draws a little, so switch it off if you can't charge soon.",
+     ["Hold the button → 14 (a quick tap → 13).", "Charging → restarts."]),
   ]),
 ]
 

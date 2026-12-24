@@ -176,7 +176,7 @@ void setup() {
   tft.setTextSize(2);
   tft.setTextColor(ST77XX_WHITE);
   tft.setCursor(8, 9);
-  tft.print("WAND SELF-TEST");
+  tft.print("IDROPPER TEST");
   row(R_SCREEN, "SCREEN", "OK", ST77XX_GREEN);
   row(R_LIGHT, "LIGHT", "blinked?", ST77XX_YELLOW);
   row(R_JEWEL, "JEWEL", "RGBW?", ST77XX_YELLOW);

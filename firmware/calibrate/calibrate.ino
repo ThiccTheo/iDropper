@@ -50,6 +50,7 @@ const float BAND_NM[cm::BANDS_VISIBLE] = {405, 425, 450, 475, 515, 550, 555, 600
 
 // White goes first, because it sets the sensor gain for all the others.
 const int WHITE_PATCH = 18;
+const uint32_t GREYS = 0x3FUL << fit::FIRST_GREY;   // the six greys, as bits of Session.done
 const int ORDER[fit::PATCHES] = {18, 19, 20, 21, 22, 23, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17};
 
 const uint16_t BLACK = ST77XX_BLACK, WHITE = ST77XX_WHITE, RED = ST77XX_RED, GREEN = ST77XX_GREEN,
@@ -199,11 +200,17 @@ uint16_t trueColor(int patch) {
   return tft.color565(r, g, b);
 }
 
-// A first look at a reading, using only the white patch: good enough to spot a wrong patch.
+// A first look at a reading, before there is a matrix: good enough to spot a wrong patch. Uses
+// the white patch alone until all six greys are in, then the greys, which remove stray light too.
 uint16_t roughColor(int patch, double *lab) {
-  float refl[cm::BANDS_VISIBLE], X, Y, Z;
-  for (int i = 0; i < cm::BANDS_VISIBLE; i++)
-    refl[i] = fmaxf(session.counts[patch][i] / session.counts[WHITE_PATCH][i] * fit::GREY[0][i], 0.0f);
+  cm::Calibration c = {};
+  if ((session.done & GREYS) != GREYS || !fit::fitGreys(session.counts, -1, c))
+    for (int i = 0; i < cm::BANDS_ALL; i++) {
+      c.scale[i] = fit::GREY[0][i] / session.counts[WHITE_PATCH][i];
+      c.offset[i] = 0;
+    }
+  float refl[cm::BANDS_ALL], X, Y, Z;
+  cm::toReflectance(c, session.counts[patch], refl);
   cm::reflToXYZ(BAND_NM, refl, cm::BANDS_VISIBLE, X, Y, Z);
   double xyz[3] = {X, Y, Z};
   fit::toLab(xyz, lab);
@@ -212,17 +219,23 @@ uint16_t roughColor(int patch, double *lab) {
   return tft.color565(r, g, b);
 }
 
-// True when a different patch of the card fits the reading at least twice as well.
-bool looksLikeAnother(int patch, const double *lab) {
+// True when the reading doesn't fit the patch. Each grey must be clearly darker than the one before
+// it, and no other patch of the card may fit at least twice as well. While the greys are still being
+// measured, stray light makes dark ones look lighter, so there only their color is compared: a grey
+// should have almost none.
+bool looksWrong(int patch, const double *lab) {
+  if (patch > WHITE_PATCH && visibleTotal(session.counts[patch]) > 0.9f * visibleTotal(session.counts[patch - 1]))
+    return true;
+  bool greysDone = (session.done & GREYS) == GREYS;
   double own = 0, best = INFINITY;
   for (int p = 0; p < fit::PATCHES; p++) {
     double t[3];
     trueLab(p, t);
-    double d = sqrt(sq(t[0] - lab[0]) + sq(t[1] - lab[1]) + sq(t[2] - lab[2]));
+    double d = sqrt((greysDone ? sq(t[0] - lab[0]) : 0) + sq(t[1] - lab[1]) + sq(t[2] - lab[2]));
     if (p == patch) own = d;
     else if (d < best) best = d;
   }
-  return own > 15 && best < 0.5 * own;
+  return own > 15 && (!greysDone || best < 0.5 * own);
 }
 
 // ---------------- screen ----------------
@@ -282,14 +295,14 @@ void drawPatchScreen(int last = -1) {
   } else {
     double lab[3];
     uint16_t read = roughColor(last, lab);
-    bool wrong = looksLikeAnother(last, lab);
+    bool wrong = looksWrong(last, lab);
     snprintf(buf, sizeof(buf), "Last: %s", fit::CARD[last].name);
     if (wrong) drawStatus("Wrong patch?", buf, YELLOW);
     else drawStatus("Measured", buf, GREEN);
     tft.fillRect(12, 228, 106, 34, trueColor(last));
     tft.fillRect(122, 228, 106, 34, read);
     textAt(12, 268, "Card", 1, GREY);
-    textAt(122, 268, "Reading (uncorrected)", 1, GREY);
+    textAt(122, 268, "Reading, so far", 1, GREY);
   }
   drawFooter(last < 0 ? "Press to measure" : "Press: measure.  Hold: go back");
 }
@@ -316,6 +329,8 @@ void drawResults() {
   textAt(12, 228, "Open the Serial Monitor, press to", 1, LIGHT);
   textAt(12, 238, "print, and copy the output into", 1, LIGHT);
   textAt(12, 248, "firmware/idropper/calibration.h", 1, LIGHT);
+  textAt(12, 264, "To start over, restart with the", 1, GREY);
+  textAt(12, 274, "button held.", 1, GREY);
   drawFooter("Press: print.  Hold: redo worst");
 }
 
@@ -359,12 +374,9 @@ void next(int last = -1) {
   fitOK = fit::fitAll(session.counts, BAND_NM, -1, result) && fit::score(session.counts, BAND_NM, score);
   drawResults();
   if (!fitOK) return;
-  // Colors saved by the main firmware were measured with the old calibration, so drop them.
-  // "wand" is where versions with a white-paper calibration kept theirs.
-  for (const char *old : {"idropper", "wand"}) {
-    Preferences p;
-    if (p.begin(old, false)) { p.clear(); p.end(); }
-  }
+  // The main firmware's saved color was measured with the previous calibration, so drop it.
+  Preferences saved;
+  if (saved.begin("idropper", false)) { saved.clear(); saved.end(); }
   printCalibration();
 }
 
@@ -404,7 +416,10 @@ void shortPress() {
 }
 
 void setup() {
+  // Room for the whole printout and no waiting, so closing the Serial Monitor can't stall the sketch.
+  Serial.setTxBufferSize(8192);
   Serial.begin(115200);
+  Serial.setTxTimeoutMs(0);
   pinMode(PIN_BTN, INPUT_PULLUP);
   buttonTicker.attach_ms(5, pollButton);
   pinMode(PIN_BL, OUTPUT);
@@ -446,7 +461,7 @@ void loop() {
     if (sensorOK) next();
   }
   if (down && !wasDown) { pressedAt = now; used = false; }
-  if (down && !used && now - pressedAt > HOLD_MS) { used = true; goBack(); }
+  if (down && !used && now - pressedAt > HOLD_MS) { used = true; if (sensorOK) goBack(); }
   if (!down && wasDown && !used && (sensorOK || current < 0)) shortPress();   // on release, so the press can't tilt the tip
   wasDown = down;
   delay(5);

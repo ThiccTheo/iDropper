@@ -48,6 +48,7 @@ stateDiagram-v2
     LIVE --> LOW_BATTERY: below 3.50 V for 5 s (reading stored)
     LOW_BATTERY --> LOW_VIEW: button held
     LOW_VIEW --> LOW_ASLEEP: button released
+    LOW_VIEW --> CHARGING: computer USB
     LOW_BATTERY --> LOW_ASLEEP: 10 s
     LOW_ASLEEP --> LOW_VIEW: button held (a quick tap shows LOW_BATTERY again)
     LOW_ASLEEP --> STARTUP: charging detected (above 3.70 V, or +0.10 V after 60 s settled) -> restart

@@ -95,7 +95,7 @@ bat_lip  = 1.3;     // snap lips overhang the long edges by this much (1.0 went 
 bat_wall = 1.2;     // side walls; thin so they flex when the battery is pressed in
 
 // ---------- Stripboard: snaps into a pocket on the bay-A floor, under the button ----------
-sb      = [26.3, 13.9, 1.6];  // length (x) x width (y) x thickness: user's cut board (calipers 2026-12-04); thickness assumed 1.6
+sb      = [26.3, 13.9, 1.6];  // length (x) x width (y) x thickness: the cut board, measured with calipers; thickness assumed 1.6
 sb_x1   = 60.0;               // its end toward the XIAO (clear of the USB-C hole and the middle posts)
 sb_rib  = 1.5;                // ribs under the empty edge strips: the solder joints hang clear of the floor
 sb_lip  = 0.55;               // snap lips on all four sides, 45-degree lead-in on top
@@ -320,10 +320,8 @@ module battery_holder() {
   }
 }
 
-// Connector-shaped hole: only the USB-C receptacle shows. Its face sits ~0.2 mm
-// inside the outer surface, so the cable's plug body just butts against the shell.
 // Stripboard pocket: ribs under the two empty edge strips, four separate thin walls
-// (open corners, like the battery holder) with 0.6 mm snap lips. The lips only overhang the empty margins.
+// (open corners, like the battery holder) with snap lips (sb_lip). The lips only overhang the empty margins.
 module stripboard_holder() {
   hw = sb[1]/2 + fit;  x0 = sb_x0 - fit;  x1 = sb_x1 + fit;
   u = z_sb1 + 0.1;                      // underside of the lips
@@ -342,6 +340,8 @@ module stripboard_holder() {
   }
 }
 
+// Connector-shaped hole: only the USB-C receptacle shows. Its face sits ~0.2 mm
+// inside the outer surface, so the cable's plug body just butts against the shell.
 module usb_cuts() {
   usb_x = (x_parts0 + x_xf)/2;
   hx = (x_xf - x_parts0)/2 + xiao_usb_c;   // half the hole's thickness (along x), also the end radius

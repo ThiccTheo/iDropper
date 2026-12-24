@@ -91,7 +91,7 @@ Color shown;
 bool sensorOK = false;
 bool idle = false, ignoreUntilRelease = false, screenAwake = true;
 bool prevDown = false;
-uint32_t lastActivity = 0, lastBattery = 0, lastSensorRetry = 0, lastBarRedraw = 0, lastChargeRedraw = 0;
+uint32_t lastActivity = 0, lastBattery = 0, lastSensorRetry = 0, lastBarRedraw = 0;
 uint32_t lowSince = 0, lowUntil = 0, chargeScreenUntil = 0, sleepTicks = 0;
 float vbat = 0, sleepStartV = 0;
 int shownPct = -1;
@@ -203,11 +203,11 @@ uint32_t nearestName(float L, float a, float b, float &dE) {
   return bi;
 }
 
-void computeColor(const float *refl, Color &c) {
+void computeColor(const float *refl, Color &c, bool correct = true) {
   memcpy(c.refl, refl, sizeof(c.refl));
   float X, Y, Z;
   cm::reflToXYZ(BAND_NM, refl, NVIS, X, Y, Z);
-  cm::correctXYZ(CAL, X, Y, Z);
+  if (correct) cm::correctXYZ(CAL, X, Y, Z);
   cm::xyzToSrgb(X, Y, Z, c.r, c.g, c.b);
   cm::xyzToLab(X, Y, Z, c.L, c.A, c.B);
   c.name = nearestName(c.L, c.A, c.B, c.dE);
@@ -250,12 +250,8 @@ void jewelShowColor(const Color &c, uint8_t cap) {
   jewelShow((uint8_t)lroundf(r * k), (uint8_t)lroundf(g * k), (uint8_t)lroundf(b * k), (uint8_t)lroundf(cap * level));
 }
 
-// Plain color, no gamma (the charging view uses this for its red-to-green level).
-void jewelShowRaw(uint8_t r, uint8_t g, uint8_t b, uint8_t brightness) {
-  jewel.setBrightness(brightness);
-  jewel.fill(jewel.Color(r, g, b));
-  jewel.show();
-}
+// Battery level: red at empty to green at full.
+void jewelShowLevel(int pct) { jewelShow(255 * (100 - pct) / 100, 255 * pct / 100, 0, JEWEL_DIMMED); }
 
 uint16_t lerpRedGreen(int pct) {
   pct = constrain(pct, 0, 100);
@@ -513,7 +509,6 @@ void enterCharging() {
   chargeScreenUntil = millis() + CHARGE_MESSAGE_MS;   // set first: the footer counts down from it
   drawCharging(false);
   backlight(BL_DIM);
-  lastChargeRedraw = millis();
 }
 
 void leaveCharging() {
@@ -607,7 +602,7 @@ void setup() {
   // Startup screen for 2 s: long enough to read, and for a computer's USB link to show up.
   uint32_t t0 = millis();
   while (millis() - t0 < 2000) { updateUsb(); delay(20); }
-  computeColor(saved.refl, shown);
+  computeColor(saved.refl, shown, haveColor);   // the first-startup white isn't a reading: nothing to correct
   prevDown = buttonDown;
   Serial.printf("boot: color %d, sensor %d, %.2f V, usb %d\n", haveColor, sensorOK, vbat, usbPresent);
 
@@ -748,11 +743,7 @@ void loop() {
         screenOn();
         drawCharging(true);
         backlight(BL_DIM);
-        {
-          int pct = batteryPercent(vbat);   // Jewel: red at empty -> green at full
-          jewelShowRaw(255 * (100 - pct) / 100, 255 * pct / 100, 0, JEWEL_DIMMED);
-        }
-        lastChargeRedraw = now;
+        jewelShowLevel(batteryPercent(vbat));
       }
       break;
 
@@ -762,8 +753,7 @@ void loop() {
         jewelOff();
         screenOff();
       } else if (drawChargingBody()) {                 // % or charged state changed
-        int pct = chargeDrawnPct;
-        jewelShowRaw(255 * (100 - pct) / 100, 255 * pct / 100, 0, JEWEL_DIMMED);
+        jewelShowLevel(chargeDrawnPct);
       }
       break;
 

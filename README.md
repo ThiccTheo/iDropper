@@ -92,7 +92,7 @@ As a rule of thumb, a ΔE of about 2 is just noticeable when two colors are side
 
 ## Using it
 
-<img src="images/top.jpg" width="420" alt="Top view: the tip, power switch, button, screen and dome">
+<img src="images/top.jpg" width="420" alt="iDropper from the tip end, showing the power switch, button and screen">
 
 | To | Do this |
 |---|---|

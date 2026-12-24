@@ -92,8 +92,8 @@ arduino-cli upload --fqbn esp32:esp32:XIAO_ESP32S3 -p <port> firmware/test
 1. The screen fills with red, green, blue, then white.
 2. The backlight goes dark three times.
 3. The Jewel shows red, green, blue, then white.
-4. A dashboard reports the sensor as OK, with live counts, button presses and battery voltage. Covering the tip
-   makes the counts drop.
+4. A dashboard reports the sensor as OK, with live counts, button presses and battery voltage. Hold white paper
+   against the tip and the counts rise. Take it away and they fall.
 
 ## 4. Close the case
 
@@ -118,18 +118,19 @@ inside one patch, which rules out the Mini and Nano. Keep the card clean and out
 2. Lay the card with **Dark skin** at the top left and **White** at the bottom left.
 3. The screen shows which patch comes next. Set the tip flat inside it, press the button, and hold still for
    about two seconds. White comes first, because it sets the sensor's gain.
-4. After each patch, compare the two swatches on the screen. The reading isn't corrected yet, so expect a
-   similar color, not an exact match. To redo the last patch, hold the button for a second.
+4. After each patch, compare the two swatches on the screen. The reading isn't fully corrected yet, so expect a
+   similar color, not an exact match. If they clearly differ, or the screen asks **Wrong patch?**, hold the button
+   for a second to go back and measure it again. If the warning comes back, go back one more patch.
 5. After the last patch, the screen shows the average error and the worst patch. If one stands out, hold the
    button to measure it again.
-6. Open the Serial Monitor at 115200 baud and press the button. Save everything between the two dashed lines as
-   `firmware/idropper/calibration.h`.
+6. Open the Serial Monitor at 115200 baud and press the button. Save everything between the two dashed lines of the
+   last printout as `firmware/idropper/calibration.h`.
 
 Progress is saved after every patch, so a reset or a loose cable doesn't lose it. To start over, hold the button
 while the device starts.
 
 **When to repeat it:** after replacing the sensor or opening the case, or when the white patch no longer reads
-close to L\* 95.
+close to L\* 95. Hold the button while the sketch starts, or it shows the previous session's result.
 
 ## 6. Install the main firmware
 

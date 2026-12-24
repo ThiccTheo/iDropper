@@ -14,7 +14,8 @@
 //   3. Jewel shows red, green, blue, white.         (Jewel data, power, R1)
 //   4. Dashboard: SENSOR OK, live BLUE/GREEN/RED counts, a color swatch at the
 //      bottom, BUTTON count, BATTERY volts. Hold the button: the Jewel lights dim
-//      white and the count goes up. Cover the sensor: the counts drop.
+//      white and the count goes up. Hold white paper against the tip: the
+//      color counts rise. Take it away: they fall.
 
 #include <SPI.h>
 #include <Wire.h>

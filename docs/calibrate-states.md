@@ -98,7 +98,7 @@ sensor coming back or the results opening, it does nothing more until the button
 | **Failed** | | | | |
 | 8 | Too early | READY | hold → 3 | button; 2 min → 7 |
 | 9 | Too bright | MEASURING, then READY once released | hold → 3 | light blocked → 3; 2 min → 7 |
-| 10 | Wrong patch | MEASURING, then READY once released (on the grey before it, if this one isn't darker) | hold → 3; press → counts it and moves on (colors only) | button; 2 min → 7 |
+| 10 | Wrong patch | MEASURING, then READY once released (if a gray isn't darker than the one before it: on that one, saying "Wrong gray") | hold → 3; press → counts it and moves on (colors only) | button; 2 min → 7 |
 | 11 | Wrong White | MEASURING, then READY on White once released | hold → 3 | button; 2 min → 7 |
 | 12 | Sensor not found | NO_SENSOR | only in a redo: press → back to the results | sensor responds → 2 (retried every 2 s); 2 min → 7 |
 | **Results** | | | | |
@@ -126,11 +126,11 @@ It dims with the screen. Everywhere else it is off, so if it stays off when you 
   the tip moves, the 2 seconds start again.
 - Letting go can nudge the tip, so the reading taken at that moment is skipped, and the last steady average counts if it
   is under a second old.
-- White can't be checked by itself, because everything else is measured against it. If the grey after it doesn't fit, or
-  a later grey is brighter, White was measured on the wrong patch, and the sketch goes back to it.
-- A grey has to be darker than the one before it. If it isn't, either could be the wrong one, so the sketch goes back to
+- White can't be checked by itself, because everything else is measured against it. If the gray after it doesn't fit, or
+  a later gray is brighter, White was measured on the wrong patch, and the sketch goes back to it.
+- A gray has to be darker than the one before it. If it isn't, either could be the wrong one, so the sketch goes back to
   the earlier one. It can't be too dark either, which catches most readings with the tip off the chart. These checks
-  can't be skipped, so the readings can always be fitted. On the darkest greys, stray light can hide a mistake, and then
+  can't be skipped, so the readings can always be fitted. On the darkest grays, stray light can hide a mistake, and then
   the results show it instead.
 - A color is "Wrong patch" when another patch fits it much better. Before there is a matrix, that can be a mistake, so a
   press accepts it.

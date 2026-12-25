@@ -1,6 +1,6 @@
 // Turns 24 ColorChecker readings into a calibration, and scores it.
 //
-// 1. The six grey patches reflect every wavelength about equally, by a known amount. A line
+// 1. The six gray patches reflect every wavelength about equally, by a known amount. A line
 //    fitted through them gives each band its scale, and an offset that removes the LED
 //    light bouncing around inside the tip.
 // 2. All 24 patches then give the 3x3 matrix that brings the measured XYZ closest to the
@@ -15,7 +15,7 @@
 
 namespace fit {
 
-const int PATCHES = 24, FIRST_GREY = 18;
+const int PATCHES = 24, FIRST_GRAY = 18;
 
 // In chart order: Dark Skin at the top left, rows of six, white to black along the bottom.
 // L*a*b* (D50, 2 degree) as published by X-Rite for charts made from November 2014 on.
@@ -35,10 +35,10 @@ const Patch CHART[PATCHES] = {
   {"Neutral 3.5", 35.63f, -0.46f, -0.48f},    {"Black", 20.64f, 0.07f, -0.46f},
 };
 
-// What each band should read on the greys. From BabelColor's average ColorChecker spectra,
+// What each band should read on the grays. From BabelColor's average ColorChecker spectra,
 // seen through the band widths in the AS7343 datasheet and scaled to the brightness above.
 // There is no published near-infrared value, so that band repeats 745 nm (display only).
-const float GREY[PATCHES - FIRST_GREY][cm::BANDS_ALL] = {
+const float GRAY[PATCHES - FIRST_GRAY][cm::BANDS_ALL] = {
   {0.5258f, 0.7823f, 0.8268f, 0.8656f, 0.8768f, 0.8807f, 0.8798f, 0.8842f, 0.8881f, 0.8931f, 0.8992f, 0.8992f},
   {0.4238f, 0.5650f, 0.5779f, 0.5907f, 0.5911f, 0.5914f, 0.5901f, 0.5869f, 0.5798f, 0.5714f, 0.5678f, 0.5678f},
   {0.2931f, 0.3552f, 0.3610f, 0.3656f, 0.3648f, 0.3662f, 0.3650f, 0.3624f, 0.3553f, 0.3434f, 0.3367f, 0.3367f},
@@ -94,14 +94,14 @@ inline bool solve9(double A[9][9], double *b, double *x) {
   return true;
 }
 
-// Each band's line through the greys, counts -> reflectance. Weighted toward relative error,
+// Each band's line through the grays, counts -> reflectance. Weighted toward relative error,
 // so the dark patches (which set the offset) count as much as the bright ones.
-inline bool fitGreys(const float counts[][cm::BANDS_ALL], int skip, cm::Calibration &c) {
+inline bool fitGrays(const float counts[][cm::BANDS_ALL], int skip, cm::Calibration &c) {
   for (int b = 0; b < cm::BANDS_ALL; b++) {
     double s = 0, sx = 0, sy = 0, sxx = 0, sxy = 0;
-    for (int g = 0; g < PATCHES - FIRST_GREY; g++) {
-      if (FIRST_GREY + g == skip) continue;
-      double x = counts[FIRST_GREY + g][b], y = GREY[g][b], w = 1 / ((y + 0.03) * (y + 0.03));
+    for (int g = 0; g < PATCHES - FIRST_GRAY; g++) {
+      if (FIRST_GRAY + g == skip) continue;
+      double x = counts[FIRST_GRAY + g][b], y = GRAY[g][b], w = 1 / ((y + 0.03) * (y + 0.03));
       s += w; sx += w * x; sy += w * y; sxx += w * x * x; sxy += w * x * y;
     }
     double det = s * sxx - sx * sx, slope = det > 0 ? (s * sxy - sx * sy) / det : 0;
@@ -124,7 +124,7 @@ inline void patchXYZ(const cm::Calibration &c, const float *nm, const float *cou
 
 // Fits c.scale, c.offset and c.matrix to every patch except 'skip' (-1 uses all 24).
 inline bool fitAll(const float counts[][cm::BANDS_ALL], const float *nm, int skip, cm::Calibration &c) {
-  if (!fitGreys(counts, skip, c)) return false;
+  if (!fitGrays(counts, skip, c)) return false;
   double A[9][9] = {}, b[9] = {}, x[9];
   for (int p = 0; p < PATCHES; p++) {
     if (p == skip) continue;

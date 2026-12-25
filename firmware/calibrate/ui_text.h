@@ -41,6 +41,7 @@
 #define T_ERR_EARLY         "Too early: hold until measured"
 #define T_ERR_BRIGHT        "Too bright: block outside light"
 #define T_ERR_PATCH         "Wrong patch: measure again"
+#define T_ERR_GRAY          "Wrong gray: measure both again"  // back at the gray before it
 #define T_ERR_WHITE         "Wrong White: measure White again"
 #define T_ERR_SENSOR        "Sensor not found: check wiring"
 

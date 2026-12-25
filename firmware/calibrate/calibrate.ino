@@ -61,11 +61,11 @@ const float BAND_NM[cm::BANDS_VISIBLE] = {405, 425, 450, 475, 515, 550, 555, 600
 
 // White goes first, because it sets the sensor gain for all the others.
 const int WHITE_PATCH = 18;
-const uint32_t GREYS = 0x3FUL << fit::FIRST_GREY;   // the six greys, as bits of Session.done
+const uint32_t GRAYS = 0x3FUL << fit::FIRST_GRAY;   // the six grays, as bits of Session.done
 const int ORDER[fit::PATCHES] = {18, 19, 20, 21, 22, 23, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17};
 
 const uint16_t BLACK = ST77XX_BLACK, WHITE = ST77XX_WHITE, RED = ST77XX_RED, GREEN = ST77XX_GREEN,
-               YELLOW = ST77XX_YELLOW, GREY = 0x8410, LIGHT = 0xC618, LINE = 0x39E7, FOOT_BG = 0x10A2;
+               YELLOW = ST77XX_YELLOW, GRAY = 0x8410, LIGHT = 0xC618, LINE = 0x39E7, FOOT_BG = 0x10A2;
 
 // ---------------- hardware ----------------
 Adafruit_ST7789 tft(PIN_CS, PIN_DC, PIN_RST);
@@ -207,16 +207,16 @@ uint16_t trueColor(int patch) {
 bool measured() { return session.done >> current & 1; }
 
 // A first look at a reading of the current patch, before there is a matrix: good enough to spot a
-// wrong patch. Uses White alone until all six greys are in, then the greys, which remove stray light
-// too. A grey being redone is left out, so its old reading can't speak against the new one.
-bool greysDone() { return redoing || (session.done & GREYS) == GREYS; }
+// wrong patch. Uses White alone until all six grays are in, then the grays, which remove stray light
+// too. A gray being redone is left out, so its old reading can't speak against the new one.
+bool graysDone() { return redoing || (session.done & GRAYS) == GRAYS; }
 
 uint16_t roughColor(const float *counts, double *lab) {
   cm::Calibration c = {};
-  if (!greysDone() || !fit::fitGreys(session.counts, current, c)) {
+  if (!graysDone() || !fit::fitGrays(session.counts, current, c)) {
     const float *white = current == WHITE_PATCH ? counts : session.counts[WHITE_PATCH];
     for (int i = 0; i < cm::BANDS_ALL; i++) {
-      c.scale[i] = white[i] > 0 ? fit::GREY[0][i] / white[i] : 0;
+      c.scale[i] = white[i] > 0 ? fit::GRAY[0][i] / white[i] : 0;
       c.offset[i] = 0;
     }
   }
@@ -230,39 +230,39 @@ uint16_t roughColor(const float *counts, double *lab) {
   return tft.color565(r, g, b);
 }
 
-// Each grey must be clearly darker than the one before it.
+// Each gray must be clearly darker than the one before it.
 bool notDarker(const float *counts) {
   return current > WHITE_PATCH && visibleTotal(counts) > 0.9f * visibleTotal(session.counts[current - 1]);
 }
 
 // What a steady reading says: STEADY if it fits the current patch, otherwise WRONG_PATCH or WRONG_WHITE.
 Status judge(const float *counts) {
-  bool grey = current > WHITE_PATCH, wrong = false;
+  bool gray = current > WHITE_PATCH, wrong = false;
   float total = visibleTotal(counts), white = visibleTotal(session.counts[WHITE_PATCH]);
-  if (grey) {
-    // Stray light can make a grey look lighter than it is, but never darker: too dark means the tip is
+  if (gray) {
+    // Stray light can make a gray look lighter than it is, but never darker: too dark means the tip is
     // off the chart, or on a dark patch.
     float expected = 0;
     for (int i = 0; i < cm::BANDS_VISIBLE; i++)
-      expected += session.counts[WHITE_PATCH][i] * fit::GREY[current - WHITE_PATCH][i] / fit::GREY[0][i];
+      expected += session.counts[WHITE_PATCH][i] * fit::GRAY[current - WHITE_PATCH][i] / fit::GRAY[0][i];
     if (total < 0.7f * expected) return WRONG_PATCH;
     wrong = notDarker(counts);
   }
-  // No other patch may fit at least twice as well. While the greys are still being measured, only their
-  // color is compared, because of the stray light: a grey should have almost none.
+  // No other patch may fit at least twice as well. While the grays are still being measured, only their
+  // color is compared, because of the stray light: a gray should have almost none.
   double lab[3], own = 0, best = INFINITY;
   roughColor(counts, lab);
   for (int p = 0; p < fit::PATCHES; p++) {
     double t[3];
     trueLab(p, t);
-    double d = sqrt((greysDone() ? sq(t[0] - lab[0]) : 0) + sq(t[1] - lab[1]) + sq(t[2] - lab[2]));
+    double d = sqrt((graysDone() ? sq(t[0] - lab[0]) : 0) + sq(t[1] - lab[1]) + sq(t[2] - lab[2]));
     if (p == current) own = d;
     else if (d < best) best = d;
   }
-  if (own > 15 && (!greysDone() || best < 0.5 * own)) wrong = true;
+  if (own > 15 && (!graysDone() || best < 0.5 * own)) wrong = true;
   // White can't be checked by itself, because everything is measured against it. It must have been the
-  // wrong patch if the one right after it doesn't fit, or if a later grey is brighter.
-  if (grey && !redoing && ((wrong && current == ORDER[1]) || total > 1.1f * white)) return WRONG_WHITE;
+  // wrong patch if the one right after it doesn't fit, or if a later gray is brighter.
+  if (gray && !redoing && ((wrong && current == ORDER[1]) || total > 1.1f * white)) return WRONG_WHITE;
   return wrong ? WRONG_PATCH : STEADY;
 }
 
@@ -412,7 +412,7 @@ void drawSplash(bool progress) {
     cm::wavelengthRGB(BAND_NM[i], r, g, b);
     tft.fillRect(44 + i * 14, 171, 12, 4, tft.color565(r, g, b));
   }
-  centered(187, T_SPLASH_2, 1, GREY);
+  centered(187, T_SPLASH_2, 1, GRAY);
   if (progress) drawFooter(T_FOOT_SPLASH);
 }
 
@@ -467,7 +467,7 @@ void drawDisconnected() {
   centered(154, buf, 3, WHITE);
   centered(196, T_USB_NOTE, 1, LIGHT);
   centered(213, T_USB_SAVED, 1, LIGHT);
-  centered(230, T_USB_NEXT, 1, GREY);
+  centered(230, T_USB_NEXT, 1, GRAY);
 }
 
 void setFace(const char *title, uint16_t color, const char *footer) {
@@ -503,7 +503,7 @@ void drawPatchText() {
                      : current == 23 ? T_BOTTOM_RIGHT : "";
   textOver(12, 248, 216, fit::CHART[current].name, 2, WHITE);
   snprintf(buf, sizeof(buf), T_POSITION_FMT "%s", current / 6 + 1, current % 6 + 1, corner);
-  textOver(12, 271, 216, buf, 1, GREY);
+  textOver(12, 271, 216, buf, 1, GRAY);
 }
 
 bool resultBad() { return score.worst > BAD_PATCH; }
@@ -514,16 +514,16 @@ void drawResults() {
   snprintf(buf, sizeof(buf), T_AVERAGE_FMT, score.mean);
   textAt(12, 134, buf, 2, WHITE);
   snprintf(buf, sizeof(buf), T_WORST_FMT, fit::CHART[score.worstPatch].name);
-  textAt(12, 155, buf, 1, GREY);
+  textAt(12, 155, buf, 1, GRAY);
   snprintf(buf, sizeof(buf), T_WORST_DE_FMT, score.worst);
-  textAt(228 - textWidth(buf, 1), 155, buf, 1, GREY);
+  textAt(228 - textWidth(buf, 1), 155, buf, 1, GRAY);
   for (int p = 0; p < fit::PATCHES; p++) {
     int h = score.worst > 0 ? max(1, (int)lroundf(74 * score.each[p] / score.worst)) : 1;
     tft.fillRect(12 + 9 * p, 250 - h, 7, h, trueColor(p));
   }
   tft.drawFastHLine(12, 250, 216, LINE);
   textAt(12, 260, resultBad() ? T_BAD_1 : T_GOOD_1, 1, LIGHT);
-  textAt(12, 274, resultBad() ? T_BAD_2 : T_GOOD_2, 1, GREY);
+  textAt(12, 274, resultBad() ? T_BAD_2 : T_GOOD_2, 1, GRAY);
 }
 
 // Draws the screen for the current patch, or the results. Between two patches only the differences are
@@ -545,8 +545,8 @@ void drawScreen(bool fresh = false) {
   else {
     if (all) {
       tft.drawRoundRect(12, 138, 216, 84, 8, LINE);
-      textAt(66 - textWidth(T_PATCH, 1) / 2, 228, T_PATCH, 1, GREY);                // under each half
-      textAt(174 - textWidth(T_MEASUREMENT, 1) / 2, 228, T_MEASUREMENT, 1, GREY);
+      textAt(66 - textWidth(T_PATCH, 1) / 2, 228, T_PATCH, 1, GRAY);                // under each half
+      textAt(174 - textWidth(T_MEASUREMENT, 1) / 2, 228, T_MEASUREMENT, 1, GRAY);
       drawn.reading = false;
     }
     if (all || framed != drawn.framed) {
@@ -656,7 +656,7 @@ void startOver() {
   offered = 0;
 }
 
-// Back to White. The readings after it, only greys at this point, were taken at the wrong gain.
+// Back to White. The readings after it, only grays at this point, were taken at the wrong gain.
 void redoWhite() {
   startOver();
   current = WHITE_PATCH;
@@ -665,7 +665,7 @@ void redoWhite() {
 
 // The finish: works out the calibration from the 24 readings and prints it.
 void enterResults() {
-  // The checks on the greys leave nothing that can't be fitted, short of a damaged session.
+  // The checks on the grays leave nothing that can't be fitted, short of a damaged session.
   if (!fit::fitAll(session.counts, BAND_NM, -1, result) || !fit::score(session.counts, BAND_NM, score)) { redoWhite(); return; }
   Preferences saved;                       // the main firmware's saved color used the previous calibration: drop it
   if (saved.begin("idropper", false)) { saved.clear(); saved.end(); }
@@ -680,6 +680,7 @@ void enterResults() {
   current = -1;
   redoing = rejected = false;
   printDue = true;
+  printAt = millis();
   showState(S_RESULT, resultBad() ? T_FAILED : T_CALIBRATED, resultBad() ? RED : GREEN, footer);
 }
 
@@ -733,8 +734,8 @@ void endMeasuring() {
   if (s == WRONG_WHITE) redoWhite();
   else if (s == TOO_BRIGHT) fail(T_ERR_BRIGHT);
   else if (s == WRONG_PATCH && steady && notDarker(live.steady) && !redoing) {
-    session.done &= ~(1UL << --current);   // either grey can be the wrong one, so do the earlier one again too
-    fail(T_ERR_PATCH);
+    session.done &= ~(1UL << --current);   // either gray can be the wrong one, so do the earlier one again too
+    fail(T_ERR_GRAY);
   }
   else if (s == WRONG_PATCH) { rejected = steady; fail(T_ERR_PATCH); }
   else if (s == STEADY && steady) {
@@ -745,7 +746,7 @@ void endMeasuring() {
 }
 
 // A press moves on once the patch has a reading. One that only looks wrong can be accepted that way,
-// because without a matrix the check can be mistaken about a color. About a grey it can't.
+// because without a matrix the check can be mistaken about a color. About a gray it can't.
 void press() {
   if (rejected && current < WHITE_PATCH) accept();
   if (measured()) moveOn();

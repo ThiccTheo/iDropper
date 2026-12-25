@@ -65,7 +65,7 @@ float BAND_NM[NVIS];
 
 // Screen colors
 const uint16_t BLACK = ST77XX_BLACK, WHITE = ST77XX_WHITE, RED = ST77XX_RED, GREEN = ST77XX_GREEN,
-               YELLOW = ST77XX_YELLOW, GREY = 0x8410, LIGHT = 0xC618, LINE = 0x39E7, FOOT_BG = 0x10A2;
+               YELLOW = ST77XX_YELLOW, GRAY = 0x8410, LIGHT = 0xC618, LINE = 0x39E7, FOOT_BG = 0x10A2;
 
 // ---------------- hardware ----------------
 Adafruit_ST7789 tft(PIN_CS, PIN_DC, PIN_RST);
@@ -266,10 +266,10 @@ uint16_t lerpRedGreen(int pct) {
 // ---------------- drawing ----------------
 // Layout system, the same on every screen:
 //   header (y 0-28):    screen name on the left, battery on the right
-//   body   (y 30-290):  one main element (swatch or big battery), then a headline, then grey detail
+//   body   (y 30-290):  one main element (swatch or big battery), then a headline, then gray detail
 //   footer (y 292-320): a shaded bar that always says what the button does right now
 // Color screens are left-aligned. Battery screens are centered, across and between header and footer.
-// Margins are 12 px. Size-3 text for the main number, size 2 for headlines, size 1 grey for detail.
+// Margins are 12 px. Size-3 text for the main number, size 2 for headlines, size 1 gray for detail.
 //
 // Nothing that changes in place is erased first, or it would flicker. Text is drawn with its
 // background, straight over the old text, in a slot of fixed width.
@@ -395,7 +395,7 @@ void drawSpectrum(const float *refl, bool full = true) {
   if (full) {
     tft.fillRect(0, 222, tft.width(), 70, BLACK);
     tft.drawFastHLine(12, bottom + 1, 216, LINE);
-    for (int i = 0; i < NB; i++) textAt(x0 + i * slot, i % 2 ? 282 : 272, BANDS[i].label, 1, GREY);
+    for (int i = 0; i < NB; i++) textAt(x0 + i * slot, i % 2 ? 282 : 272, BANDS[i].label, 1, GRAY);
   }
   float mx = 0.01f;
   for (int i = 0; i < NB; i++) mx = fmaxf(mx, refl[i]);
@@ -435,7 +435,7 @@ void drawColorBody(const Color &c, bool full = true) {
   snprintf(buf, sizeof(buf), "#%02X%02X%02X", c.r, c.g, c.b);
   textOver(12, 192, 84, buf, 2, WHITE);
   snprintf(buf, sizeof(buf), T_MATCH_FMT, c.dE);
-  rightOver(228, 199, 90, buf, 1, GREY);
+  rightOver(228, 199, 90, buf, 1, GRAY);
   snprintf(buf, sizeof(buf), "RGB %u %u %u", c.r, c.g, c.b);
   textOver(12, 212, 90, buf, 1, LIGHT);
   snprintf(buf, sizeof(buf), "L*a*b* %d %d %d", (int)lroundf(c.L), (int)lroundf(c.A), (int)lroundf(c.B));   // no "-0"
@@ -463,7 +463,7 @@ void drawSplash() {
     cm::wavelengthRGB(BANDS[i].nm, r, g, b);
     tft.fillRect(44 + i * 14, 171, 12, 4, tft.color565(r, g, b));
   }
-  centered(187, T_SPLASH_2, 1, GREY);                  // Designed by Theo Lee
+  centered(187, T_SPLASH_2, 1, GRAY);                  // Designed by Theo Lee
 }
 
 void drawBigBattery(int pct, uint16_t fill, uint16_t outline) {
@@ -479,7 +479,7 @@ void drawBigBattery(int pct, uint16_t fill, uint16_t outline) {
 void drawNotes(const char *what, const char *powerSwitch, const char *next) {
   centered(196, what, 1, LIGHT);
   centered(213, powerSwitch, 1, LIGHT);
-  centered(230, next, 1, GREY);
+  centered(230, next, 1, GRAY);
 }
 
 int chargeDrawnPct = -1;

@@ -161,7 +161,7 @@ def volts(pct):
 
 # ---------------- a tiny GFX-like canvas ----------------
 WHITE, BLACK, RED, GREEN, YELLOW = "#ffffff", "#000000", "#ff0000", "#00ff00", "#ffff00"
-GREY, LIGHT, LINE, FOOT_BG = "#848284", "#c6c3c6", "#393c39", "#101410"
+GRAY, LIGHT, LINE, FOOT_BG = "#848284", "#c6c3c6", "#393c39", "#101410"
 FONT = 'font-family="Consolas, Menlo, monospace"'
 
 
@@ -252,7 +252,7 @@ def spectrum(s, refl):
     for i, (nm, lab) in enumerate(BANDS):
         h = int(42 * max(0, refl[i]) / mx)
         if h: s.rect(12 + i * 18 + 2, 268 - h, 14, h, "#%02x%02x%02x" % (wavelength_rgb(nm) if i < 11 else (110, 110, 110)))
-        s.text(12 + i * 18, 282 if i % 2 else 272, lab, 1, GREY)
+        s.text(12 + i * 18, 282 if i % 2 else 272, lab, 1, GRAY)
     s.rect(12, 269, 216, 1, LINE)
 
 
@@ -264,7 +264,7 @@ def color_screen(c, live, v=3.94, foot=None, title=None, title_color=None):
     s.frame(12, 38, 216, 104, LINE, rx=8)
     s.wrapped(12, 152 if len(c["name"]) > 18 else 161, 216, c["name"], 2, WHITE, 2)   # one line sits mid-slot
     s.text(12, 192, "#%02X%02X%02X" % (r, g, b), 2, WHITE)
-    s.right(228, 199, T["T_MATCH_FMT"].replace("%.1f", "%.1f" % c["dE"]), 1, GREY)
+    s.right(228, 199, T["T_MATCH_FMT"].replace("%.1f", "%.1f" % c["dE"]), 1, GRAY)
     s.text(12, 212, "RGB %u %u %u" % (r, g, b), 1, LIGHT)
     s.right(228, 212, "L*a*b* %d %d %d" % (round(c["L"]), round(c["a"]), round(c["b"])), 1, LIGHT)
     spectrum(s, c["refl"])
@@ -281,7 +281,7 @@ def splash(text, foot=None):
     s.centered(125, text["T_SPLASH_1"], 4, WHITE)
     for i in range(11):
         s.rect(44 + i * 14, 171, 12, 4, "#%02x%02x%02x" % wavelength_rgb(BANDS[i][0]))
-    s.centered(187, text["T_SPLASH_2"], 1, GREY)
+    s.centered(187, text["T_SPLASH_2"], 1, GRAY)
     if foot: footer(s, foot)
     return s
 
@@ -297,7 +297,7 @@ def big_battery(s, pct, fill, outline):
 def notes(s, what, switch, after):
     s.centered(196, T[what], 1, LIGHT)
     s.centered(213, T[switch], 1, LIGHT)
-    s.centered(230, T[after], 1, GREY)
+    s.centered(230, T[after], 1, GRAY)
 
 
 def charging(v, peek):
@@ -383,9 +383,9 @@ def patch_screen(title, color, foot, n, read=None, counted=False):
         s.rect(x, 139, 107, 82, c, 7)
         s.rect(square, 139, 7, 82, c)
     s.frame(12, 138, 216, 84, LINE, 8)
-    for x, label in ((66, "T_PATCH"), (174, "T_MEASUREMENT")): s.text(x - len(C[label]) * 3, 228, C[label], 1, GREY)
+    for x, label in ((66, "T_PATCH"), (174, "T_MEASUREMENT")): s.text(x - len(C[label]) * 3, 228, C[label], 1, GRAY)
     s.text(12, 248, CHART[p][0], 2, WHITE)
-    s.text(12, 271, C["T_POSITION_FMT"] % (p // 6 + 1, p % 6 + 1) + C.get(CORNERS.get(p), ""), 1, GREY)
+    s.text(12, 271, C["T_POSITION_FMT"] % (p // 6 + 1, p % 6 + 1) + C.get(CORNERS.get(p), ""), 1, GRAY)
     return s
 
 
@@ -395,14 +395,14 @@ def results(errors):
     bad = errors[worst] > 15
     s = chart("T_FAILED" if bad else "T_CALIBRATED", RED if bad else GREEN, C["T_FOOT_REDO_FMT"] % CHART[worst][0], 24, worst)
     s.text(12, 134, C["T_AVERAGE_FMT"] % (sum(errors) / 24), 2, WHITE)
-    s.text(12, 155, C["T_WORST_FMT"] % CHART[worst][0], 1, GREY)
-    s.right(228, 155, C["T_WORST_DE_FMT"] % errors[worst], 1, GREY)
+    s.text(12, 155, C["T_WORST_FMT"] % CHART[worst][0], 1, GRAY)
+    s.right(228, 155, C["T_WORST_DE_FMT"] % errors[worst], 1, GRAY)
     for p, e in enumerate(errors):
         h = max(1, round(74 * e / errors[worst]))
         s.rect(12 + 9 * p, 250 - h, 7, h, hex_of(chart_rgb(p)))
     s.rect(12, 250, 216, 1, LINE)
     s.text(12, 260, C["T_BAD_1" if bad else "T_GOOD_1"], 1, LIGHT)
-    s.text(12, 274, C["T_BAD_2" if bad else "T_GOOD_2"], 1, GREY)
+    s.text(12, 274, C["T_BAD_2" if bad else "T_GOOD_2"], 1, GRAY)
     return s
 
 
@@ -486,7 +486,7 @@ def disconnected(n, view=False):
     s.centered(154, count, 3, WHITE)
     s.centered(196, C["T_USB_NOTE"], 1, LIGHT)
     s.centered(213, C["T_USB_SAVED"], 1, LIGHT)
-    s.centered(230, C["T_USB_NEXT"], 1, GREY)
+    s.centered(230, C["T_USB_NEXT"], 1, GRAY)
     footer(s, C["T_FOOT_PEEK"] if view else C["T_FOOT_OFF_FMT"].replace("%d", "10"))
     return s
 
@@ -529,10 +529,10 @@ calibrate_groups = [
     ("9. Too bright", patch_screen("T_FAILED", RED, "T_ERR_BRIGHT", 19), 1.0,
      "Sunlight or a lamp is swamping the sensor.", ["Block the light while holding → 3.", "Released: hold the button → 3.", IDLE], OFF),
     ("10. Wrong patch", patch_screen("T_FAILED", RED, "T_ERR_PATCH", 16, read=ORDER[9]), 1.0,
-     "It fits another patch better, or the tip is off the chart, so it doesn't count. If a grey isn't darker than the last one, that one is redone too.",
+     "It fits another patch better, or the tip is off the chart. A gray no darker than the last one says Wrong gray, and both are redone.",
      [HOLD, "A color, and it was the right patch: press → counts it and moves on.", IDLE], OFF),
     ("11. Wrong White", patch_screen("T_FAILED", RED, "T_ERR_WHITE", 0), 1.0,
-     "The next grey doesn't fit, so White was measured on the wrong patch. It goes back to White by itself.", [HOLD, IDLE], OFF),
+     "The next gray doesn't fit, so White was measured on the wrong patch. It goes back to White by itself.", [HOLD, IDLE], OFF),
     ("12. Sensor not found", patch_screen("T_FAILED", RED, "T_ERR_SENSOR", 17), 1.0,
      "The sensor isn't responding. It retries every 2 s, and no other patch is lost.",
      ["Check the sensor wiring.", "Sensor responds → 2.", "In a redo: press → keeps the old reading.", IDLE], OFF),

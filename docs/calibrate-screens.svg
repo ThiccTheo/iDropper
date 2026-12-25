@@ -496,8 +496,8 @@
 <text x="12" y="262" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="142" lengthAdjust="spacingAndGlyphs">Yellow Green</text>
 <text x="12" y="278" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="83" lengthAdjust="spacingAndGlyphs">Row 2 Column 5</text></g>
 <text x="754" y="2622.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">It fits another patch better, or the tip is off</text>
-<text x="754" y="2639.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">the chart, so it doesn't count. If a grey isn't</text>
-<text x="754" y="2656.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">darker than the last one, that one is redone too.</text>
+<text x="754" y="2639.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">the chart. A gray no darker than the last one says</text>
+<text x="754" y="2656.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">Wrong gray, and both are redone.</text>
 <text x="754" y="2681.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Hold the button → 3.</text>
 <text x="754" y="2698.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ A color, and it was the right patch:</text>
 <text x="766" y="2715.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">press → counts it and moves on.</text>
@@ -548,7 +548,7 @@
 <text x="141" y="235" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="65" lengthAdjust="spacingAndGlyphs">Measurement</text>
 <text x="12" y="262" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="58" lengthAdjust="spacingAndGlyphs">White</text>
 <text x="12" y="278" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="209" lengthAdjust="spacingAndGlyphs">Row 4 Column 1 at chart bottom left</text></g>
-<text x="1114" y="2622.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">The next grey doesn't fit, so White was measured</text>
+<text x="1114" y="2622.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">The next gray doesn't fit, so White was measured</text>
 <text x="1114" y="2639.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">on the wrong patch. It goes back to White by</text>
 <text x="1114" y="2656.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">itself.</text>
 <text x="1114" y="2681.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Hold the button → 3.</text>

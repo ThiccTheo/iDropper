@@ -69,7 +69,7 @@ The sensor's bands are 22 to 100 nm wide, so they blur sharp edges in a spectrum
 repeatable way. Units also differ in LED brightness, filter response and stray light inside the tip. The
 [calibration sketch](firmware/calibrate) corrects for both:
 
-1. **Grey patches set the scale.** A line fitted through the six greys gives each band a gain, and an offset that
+1. **Gray patches set the scale.** A line fitted through the six grays gives each band a gain, and an offset that
    removes the LED light reflected inside the tip.
 2. **All 24 patches set the matrix.** A least-squares fit finds the 3 × 3 matrix that brings the measured colors
    closest to the published ones. It is weighted to minimize visible difference in CIELAB, not raw XYZ error.
@@ -112,7 +112,7 @@ The [build guide](docs/build.md) covers printing, wiring, testing and calibratio
 
 ![Cutaway of the case with the electronics inside](docs/cutaway.png)
 
-*From the dome (left) to the tip (right): screen (navy) over the battery (grey), XIAO (blue), button over the
+*From the dome (left) to the tip (right): screen (navy) over the battery (gray), XIAO (blue), button over the
 stripboard (tan), power switch (red) and sensor (green).*
 
 > [!IMPORTANT]

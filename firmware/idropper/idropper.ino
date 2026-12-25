@@ -257,9 +257,10 @@ void jewelShowColor(const Color &c, uint8_t cap) {
   jewelShow((uint8_t)lroundf(r * k), (uint8_t)lroundf(g * k), (uint8_t)lroundf(b * k), (uint8_t)lroundf(cap * level));
 }
 
+// Red at 0%, yellow in the middle, green at 100%. One channel is always full, so no level is dark.
 uint16_t lerpRedGreen(int pct) {
   pct = constrain(pct, 0, 100);
-  return tft.color565(255 * (100 - pct) / 100, 255 * pct / 100, 0);
+  return tft.color565(min(255, 510 * (100 - pct) / 100), min(255, 510 * pct / 100), 0);
 }
 
 // ---------------- drawing ----------------
@@ -267,6 +268,7 @@ uint16_t lerpRedGreen(int pct) {
 //   header (y 0-28):    screen name on the left, battery on the right
 //   body   (y 30-290):  one main element (swatch or big battery), then a headline, then grey detail
 //   footer (y 292-320): a shaded bar that always says what the button does right now
+// Color screens are left-aligned. Battery screens are centered, across and between header and footer.
 // Margins are 12 px. Size-3 text for the main number, size 2 for headlines, size 1 grey for detail.
 //
 // Nothing that changes in place is erased first, or it would flicker. Text is drawn with its
@@ -291,7 +293,9 @@ int drawWrapped(int x, int y, int w, const char *text, uint8_t size, uint16_t co
     String line;
     if ((int)rest.length() <= perLine) { line = rest; rest = ""; }
     else {
-      int cut = rest.lastIndexOf(' ', perLine);
+      int cut = rest.lastIndexOf(' ', perLine), hyphen = rest.lastIndexOf('-', perLine - 1) + 1;
+      // Break after a hyphen only when breaking at the space leaves too much for the next line.
+      if (hyphen > cut && (int)rest.length() - cut - 1 > perLine) cut = hyphen;
       if (cut <= 0) cut = perLine;
       line = rest.substring(0, cut);
       rest = rest.substring(cut);
@@ -367,9 +371,9 @@ void drawHeader(const char *label, uint16_t color) {
 void drawFooter(const char *text) {
   if (!footerDrawn) tft.fillRect(0, 292, tft.width(), 28, FOOT_BG);
   footerDrawn = true;
-  tft.drawCircle(20, 305, 6, LIGHT);   // the button
-  tft.fillCircle(20, 305, 2, LIGHT);
-  textOver(34, 302, 204, text, 1, LIGHT, FOOT_BG);
+  tft.drawCircle(18, 305, 6, LIGHT);   // the button
+  tft.fillCircle(18, 305, 2, LIGHT);
+  textOver(32, 302, 204, text, 1, LIGHT, FOOT_BG);
 }
 
 // Countdown footers ("Display off in N s") are redrawn each time the whole second changes.
@@ -405,6 +409,19 @@ void drawSpectrum(const float *refl, bool full = true) {
   }
 }
 
+// The name has room for two lines (y 152-187). One line sits in the middle of it. The strips cleared
+// here are only the ones the new text doesn't cover.
+void drawName(const char *name) {
+  if (strlen(name) > 18) {
+    tft.fillRect(12, 168, 216, 3, BLACK);
+    drawWrapped(12, 152, 216, name, 2, WHITE, 2, true);
+  } else {
+    tft.fillRect(12, 152, 216, 9, BLACK);
+    drawWrapped(12, 161, 216, name, 2, WHITE, 1, true);
+    tft.fillRect(12, 177, 216, 10, BLACK);
+  }
+}
+
 uint32_t bodyKey = 0xFFFFFFFF;   // color + name last drawn, so unchanged text isn't redrawn
 void drawColorBody(const Color &c, bool full = true) {
   uint32_t key = ((uint32_t)c.r << 16 | (uint32_t)c.g << 8 | c.b) ^ (c.name * 2654435761u);
@@ -413,12 +430,12 @@ void drawColorBody(const Color &c, bool full = true) {
   bodyKey = key;
   tft.fillRoundRect(13, 39, 214, 102, 7, tft.color565(c.r, c.g, c.b));   // inside the border
   tft.drawRoundRect(12, 38, 216, 104, 8, LINE);
-  drawWrapped(12, 152, 216, COLOR_NAMES + COLOR_NAME_OFS[c.name], 2, WHITE, 2, true);
+  drawName(COLOR_NAMES + COLOR_NAME_OFS[c.name]);
   char buf[40];
   snprintf(buf, sizeof(buf), "#%02X%02X%02X", c.r, c.g, c.b);
   textOver(12, 192, 84, buf, 2, WHITE);
   snprintf(buf, sizeof(buf), T_MATCH_FMT, c.dE);
-  rightOver(228, 197, 90, buf, 1, GREY);
+  rightOver(228, 199, 90, buf, 1, GREY);
   snprintf(buf, sizeof(buf), "RGB %u %u %u", c.r, c.g, c.b);
   textOver(12, 212, 90, buf, 1, LIGHT);
   snprintf(buf, sizeof(buf), "L*a*b* %d %d %d", (int)lroundf(c.L), (int)lroundf(c.A), (int)lroundf(c.B));   // no "-0"
@@ -450,19 +467,19 @@ void drawSplash() {
 }
 
 void drawBigBattery(int pct, uint16_t fill, uint16_t outline) {
-  tft.drawRoundRect(56, 52, 120, 56, 6, outline);
-  tft.drawRoundRect(57, 53, 118, 54, 5, outline);
-  tft.fillRoundRect(176, 68, 8, 24, 2, outline);
+  tft.drawRoundRect(56, 82, 120, 56, 6, outline);
+  tft.drawRoundRect(57, 83, 118, 54, 5, outline);
+  tft.fillRoundRect(176, 98, 8, 24, 2, outline);
   int w = 108 * constrain(pct, 0, 100) / 100, end = max(w - 3, 0);
-  tft.fillRect(62 + end, 58, 108 - end, 44, BLACK);    // from the fill's rounded end onward
-  if (w > 0) tft.fillRoundRect(62, 58, w, 44, 3, fill);
+  tft.fillRect(62 + end, 88, 108 - end, 44, BLACK);    // from the fill's rounded end onward
+  if (w > 0) tft.fillRoundRect(62, 88, w, 44, 3, fill);
 }
 
 // The three lines on every battery screen: what is happening, the power switch, what to do next.
 void drawNotes(const char *what, const char *powerSwitch, const char *next) {
-  int y = drawWrapped(12, 166, 216, what, 1, LIGHT, 2) + 6;
-  y = drawWrapped(12, y, 216, powerSwitch, 1, LIGHT, 2) + 6;
-  drawWrapped(12, y, 216, next, 1, GREY, 2);
+  centered(196, what, 1, LIGHT);
+  centered(213, powerSwitch, 1, LIGHT);
+  centered(230, next, 1, GREY);
 }
 
 int chargeDrawnPct = -1;
@@ -480,11 +497,11 @@ void drawChargingBody(bool force = false) {
   char buf[8];
   snprintf(buf, sizeof(buf), "%d%%", pct);
   int x = (tft.width() - textWidth(buf, 3)) / 2;
-  tft.fillRect(84, 124, x - 84, 24, BLACK);             // the slot is as wide as "100%"
-  textOver(x, 124, 156 - x, buf, 3, WHITE);
+  tft.fillRect(84, 154, x - 84, 24, BLACK);             // the slot is as wide as "100%"
+  textOver(x, 154, 156 - x, buf, 3, WHITE);
   drawHeader(full ? T_CHG_FULL_TITLE : T_CHG_TITLE, lerpRedGreen(pct));   // the color of the battery
   if (!retitle) return;
-  tft.fillRect(0, 160, tft.width(), 130, BLACK);
+  tft.fillRect(0, 190, tft.width(), 100, BLACK);
   drawNotes(full ? T_CHG_FULL_NOTE : T_CHG_NOTE, full ? T_CHG_FULL_SWITCH : T_KEEP_ON, T_CHG_NEXT);
   backlight(full ? BL_FULL : BL_DIM);
   if (full) jewelShow(0, 255, 0, JEWEL_ON);
@@ -504,7 +521,7 @@ void drawLow(bool view = false) {
   clearScreen();
   drawHeader(T_LOW_TITLE, RED);
   drawBigBattery(0, RED, batteryOutline(0));
-  centered(124, "0%", 3, WHITE);
+  centered(154, "0%", 3, WHITE);
   drawNotes(T_LOW_NOTE, T_KEEP_ON, T_LOW_NEXT);
   if (view) drawFooter(T_FOOT_PEEK);
   else drawCountdownFooter(T_FOOT_OFF_FMT, lowUntil, true);

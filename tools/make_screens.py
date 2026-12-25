@@ -123,8 +123,13 @@ def color_of(refl):
     return dict(refl=refl, rgb=rgb, L=L, a=a, b=b, name=name, dE=dE)
 
 
-# the example scan: a teal object
+# example scans, one per color screen
 TEAL = color_of([0.10, 0.12, 0.20, 0.38, 0.55, 0.47, 0.44, 0.17, 0.08, 0.07, 0.12, 0.30])
+RED_SCAN = color_of([0.08, 0.03, 0.02, 0.02, 0.02, 0.02, 0.02, 0.24, 0.95, 0.95, 0.95, 0.95])   # a two-line name
+PURPLE = color_of([0.30, 0.34, 0.33, 0.24, 0.12, 0.10, 0.10, 0.16, 0.28, 0.38, 0.46, 0.55])
+YELLOW_SCAN = color_of([0.06, 0.06, 0.08, 0.16, 0.58, 0.74, 0.76, 0.80, 0.82, 0.83, 0.84, 0.85])
+SKY = color_of([0.45, 0.58, 0.70, 0.72, 0.60, 0.48, 0.46, 0.34, 0.30, 0.32, 0.38, 0.50])
+BROWN = color_of([0.05, 0.05, 0.05, 0.03, 0.02, 0.06, 0.11, 0.18, 0.20, 0.21, 0.21, 0.23])       # a name that has to break at its hyphen
 assert color_of([1.0] * 12)["rgb"] == (255, 255, 255)   # a perfect white must come out white
 
 
@@ -147,6 +152,11 @@ def pct_of(v):
     if v >= V[-1]: return 100
     for i in range(1, 20):
         if v < V[i]: return min(99, round(100 / 19 * (i - 1 + (v - V[i - 1]) / (V[i] - V[i - 1]))))
+
+
+def volts(pct):
+    """The battery voltage that shows as pct."""
+    return next(v / 1000 for v in range(3500, 4200) if pct_of(v / 1000) == pct)
 
 
 # ---------------- a tiny GFX-like canvas ----------------
@@ -195,7 +205,8 @@ class Screen:
             if len(rest) <= per:
                 line, rest = rest, ""
             else:
-                cut = rest.rfind(" ", 0, per + 1)
+                cut, hyphen = rest.rfind(" ", 0, per + 1), rest.rfind("-", 0, per) + 1
+                if hyphen > cut and len(rest) - cut - 1 > per: cut = hyphen
                 if cut <= 0: cut = per
                 line, rest = rest[:cut], rest[cut:].strip()
             if lines == max_lines - 1 and rest:
@@ -209,7 +220,7 @@ class Screen:
 
 
 def lerp_rg(pct):
-    return "#%02x%02x00" % (255 * (100 - pct) // 100, 255 * pct // 100)
+    return "#%02x%02x00" % (min(255, 510 * (100 - pct) // 100), min(255, 510 * pct // 100))
 
 
 def battery_outline(pct): return RED if pct == 0 else GREEN if pct == 100 else LIGHT
@@ -226,11 +237,11 @@ def header(s, label, color, v):
     s.rect(12, 28, 216, 1, LINE)
 
 
-def footer(s, t, color=LIGHT):
+def footer(s, t, color=LIGHT, x=18):   # the calibration sketch still has the button at 20
     s.rect(0, 292, 240, 28, FOOT_BG)
-    s.circle(20, 305, 6, stroke=color)
-    s.circle(20, 305, 2, fill=color)
-    s.text(34, 302, t, 1, color)
+    s.circle(x, 305, 6, stroke=color)
+    s.circle(x, 305, 2, fill=color)
+    s.text(x + 14, 302, t, 1, color)
 
 
 def spectrum(s, refl):
@@ -248,9 +259,9 @@ def color_screen(c, live, v=3.94, foot=None, title=None, title_color=None):
     r, g, b = c["rgb"]
     s.rect(12, 38, 216, 104, "#%02x%02x%02x" % (r, g, b), rx=8)
     s.frame(12, 38, 216, 104, LINE, rx=8)
-    s.wrapped(12, 152, 216, c["name"], 2, WHITE, 2)
+    s.wrapped(12, 152 if len(c["name"]) > 18 else 161, 216, c["name"], 2, WHITE, 2)   # one line sits mid-slot
     s.text(12, 192, "#%02X%02X%02X" % (r, g, b), 2, WHITE)
-    s.right(228, 197, T["T_MATCH_FMT"].replace("%.1f", "%.1f" % c["dE"]), 1, GREY)
+    s.right(228, 199, T["T_MATCH_FMT"].replace("%.1f", "%.1f" % c["dE"]), 1, GREY)
     s.text(12, 212, "RGB %u %u %u" % (r, g, b), 1, LIGHT)
     s.right(228, 212, "L*a*b* %d %d %d" % (round(c["L"]), round(c["a"]), round(c["b"])), 1, LIGHT)
     spectrum(s, c["refl"])
@@ -258,8 +269,8 @@ def color_screen(c, live, v=3.94, foot=None, title=None, title_color=None):
     return s
 
 
-def failed_screen(warn):
-    return color_screen(TEAL, True, foot=T[warn], title=T["T_FAILED"], title_color=RED)
+def failed_screen(warn, c, pct):
+    return color_screen(c, True, volts(pct), foot=T[warn], title=T["T_FAILED"], title_color=RED)
 
 
 def splash(text, foot=None):
@@ -268,22 +279,22 @@ def splash(text, foot=None):
     for i in range(11):
         s.rect(44 + i * 14, 171, 12, 4, "#%02x%02x%02x" % wavelength_rgb(BANDS[i][0]))
     s.centered(187, text["T_SPLASH_2"], 1, GREY)
-    if foot: footer(s, foot, GREY)
+    if foot: footer(s, foot, GREY, 20)
     return s
 
 
 def big_battery(s, pct, fill, outline):
-    s.frame(56, 52, 120, 56, outline, rx=6)
-    s.frame(57, 53, 118, 54, outline, rx=5)
-    s.rect(176, 68, 8, 24, outline, rx=2)
+    s.frame(56, 82, 120, 56, outline, rx=6)
+    s.frame(57, 83, 118, 54, outline, rx=5)
+    s.rect(176, 98, 8, 24, outline, rx=2)
     w = 108 * max(0, min(100, pct)) // 100
-    if w: s.rect(62, 58, w, 44, fill, rx=3)
+    if w: s.rect(62, 88, w, 44, fill, rx=3)
 
 
 def notes(s, what, switch, after):
-    y = s.wrapped(12, 166, 216, T[what], 1, LIGHT, 2) + 6
-    y = s.wrapped(12, y, 216, T[switch], 1, LIGHT, 2) + 6
-    s.wrapped(12, y, 216, T[after], 1, GREY, 2)
+    s.centered(196, T[what], 1, LIGHT)
+    s.centered(213, T[switch], 1, LIGHT)
+    s.centered(230, T[after], 1, GREY)
 
 
 def charging(v, peek):
@@ -291,7 +302,7 @@ def charging(v, peek):
     pct, full = pct_of(v), v >= 4.15
     header(s, T["T_CHG_FULL_TITLE"] if full else T["T_CHG_TITLE"], lerp_rg(pct), v)
     big_battery(s, pct, lerp_rg(pct), battery_outline(pct))
-    s.centered(124, f"{pct}%", 3, WHITE)
+    s.centered(154, f"{pct}%", 3, WHITE)
     notes(s, "T_CHG_FULL_NOTE" if full else "T_CHG_NOTE", "T_CHG_FULL_SWITCH" if full else "T_KEEP_ON", "T_CHG_NEXT")
     footer(s, T["T_FOOT_PEEK"] if peek else T["T_FOOT_OFF_FMT"].replace("%d", "10"))
     return s
@@ -301,7 +312,7 @@ def low(view=False):
     s = Screen()
     header(s, T["T_LOW_TITLE"], RED, 3.48)
     big_battery(s, 0, RED, RED)
-    s.centered(124, "0%", 3, WHITE)
+    s.centered(154, "0%", 3, WHITE)
     notes(s, "T_LOW_NOTE", "T_KEEP_ON", "T_LOW_NEXT")
     footer(s, T["T_FOOT_PEEK"] if view else T["T_FOOT_OFF_FMT"].replace("%d", "10"))
     return s
@@ -370,7 +381,7 @@ def calibrate(chip, sub, color, foot, patch=None, done=0, last=None, read=None, 
     s.frame(12, 166, 216, 66, color, rx=8)
     s.text(24, 178, C[chip], 2, color)
     s.wrapped(24, 200, 192, sub, 1, LIGHT, 2)
-    footer(s, C[foot])
+    footer(s, C[foot], x=20)
     return s
 
 
@@ -388,8 +399,6 @@ def dome_color(rgb, level=1.0):
 
 # what the dome does on each screen: fill color, and the words beside it
 OFF = ("#b9b9b1", "off")
-CAPTURED = (dome_color(TEAL["rgb"]), "captured color")
-LAST = (CAPTURED[0], "last good color")
 DIM = 0.5   # how dark a dimmed screen is drawn
 groups = [
   ("Startup", [
@@ -397,32 +406,32 @@ groups = [
      ["Connected to a computer → 9.", "Battery empty → 13.", "Otherwise → 2."], OFF),
   ]),
   ("Color", [
-    ("2. Captured", color_screen(TEAL, False), 1.0, "The last color you measured.",
-     ["Hold the button → 3.", "No input for 2 min → 4.", "Kept when you switch off."], CAPTURED),
-    ("3. Measuring", color_screen(TEAL, True), 1.0, "About 3 readings a second while you hold the button.",
-     ["Release → color captured → 2."], (CAPTURED[0], "color being measured")),
-    ("4. Idle", color_screen(TEAL, False, foot=T["T_FOOT_WAKE"]), DIM,
-     "Dims after 2 min without input.", ["The first press only wakes it → 2.", "No input for 10 min → 5."], (dome_color(TEAL["rgb"], 0.35), "captured color, dimmed")),
+    ("2. Captured", color_screen(TEAL, False, volts(72)), 1.0, "The last color you measured.",
+     ["Hold the button → 3.", "No input for 2 min → 4.", "Kept when you switch off."], (dome_color(TEAL["rgb"]), "captured color")),
+    ("3. Measuring", color_screen(RED_SCAN, True, volts(91)), 1.0, "About 3 readings a second while you hold the button.",
+     ["Release → color captured → 2."], (dome_color(RED_SCAN["rgb"]), "color being measured")),
+    ("4. Idle", color_screen(PURPLE, False, volts(58), foot=T["T_FOOT_WAKE"]), DIM,
+     "Dims after 2 min without input.", ["The first press only wakes it → 2.", "No input for 10 min → 5."], (dome_color(PURPLE["rgb"], 0.35), "captured color, dimmed")),
     ("5. Asleep", off(), 1.0,
      "After 10 min without input the screen turns off, so a " + SW + " left on lasts days.",
      ["Press → wakes to the same screen.", "Battery empty → 13."], OFF),
-    ("6. Failed: too bright", failed_screen("T_WARN_BRIGHT"), 1.0,
+    ("6. Failed: too bright", failed_screen("T_WARN_BRIGHT", YELLOW_SCAN, 43), 1.0,
      "Glare or a light source is swamping the sensor. The last good color stays.",
-     ["Block the outside light → 3.", "Release → keeps the color shown → 2."], LAST),
-    ("7. Failed: no surface", failed_screen("T_WARN_NO_SURFACE"), 1.0,
+     ["Block the outside light → 3.", "Release → keeps the color shown → 2."], (dome_color(YELLOW_SCAN["rgb"]), "last good color")),
+    ("7. Failed: no surface", failed_screen("T_WARN_NO_SURFACE", SKY, 26), 1.0,
      "Almost no light comes back: the tip is in the air, or the surface is nearly pure black. The last good color stays.",
-     ["Set the tip flush on the object → 3.", "Release → keeps the color shown → 2."], LAST),
-    ("8. Failed: no sensor", failed_screen("T_FOOT_NO_SENSOR"), 1.0,
+     ["Set the tip flush on the object → 3.", "Release → keeps the color shown → 2."], (dome_color(SKY["rgb"]), "last good color")),
+    ("8. Failed: no sensor", failed_screen("T_FOOT_NO_SENSOR", BROWN, 12), 1.0,
      "The sensor isn't responding. The captured color stays, and it keeps retrying.",
-     ["Check the sensor wiring.", "Sensor responds → 2.", "No input for 2 min → 4."], CAPTURED),
+     ["Check the sensor wiring.", "Sensor responds → 2.", "No input for 2 min → 4."], (dome_color(BROWN["rgb"]), "captured color")),
   ]),
   ("Charging (computer USB)", [
-    ("9. Charging", charging(4.08, False), DIM,
+    ("9. Charging", charging(volts(35), False), DIM,
      "Dim. Charges only with the " + SW + " ON. Counts down, then the screen turns off.",
      ["After 10 s → 10.", "Hold the button → 11.", "Unplug → 2."], OFF),
     ("10. Charging: display off", off(), 1.0, "Screen off while it charges.",
      ["Hold the button → 11.", "Unplug → 2."], OFF),
-    ("11. Charging: view", charging(4.08, True), DIM, "Dim. While you hold the button.",
+    ("11. Charging: view", charging(volts(68), True), DIM, "Dim. While you hold the button.",
      ["Release → 10."], OFF),
     ("12. Charged", charging(4.18, False), 1.0,
      "Bright. The battery is full, or the " + SW + " is OFF (it can't tell the two apart, so the note covers both).",
@@ -579,4 +588,4 @@ write_sheet("calibrate-screens.svg", "iDropper calibration: every screen",
             "Grouped by step; the numbers in the notes point to the screen that comes next. Keep the computer connected throughout. "
             "The dome stays off.",
             calibrate_groups)
-print("teal example:", TEAL["rgb"], TEAL["name"], "dE %.1f" % TEAL["dE"])
+print("examples:", ", ".join(c["name"] for c in (TEAL, RED_SCAN, PURPLE, YELLOW_SCAN, SKY, BROWN)))

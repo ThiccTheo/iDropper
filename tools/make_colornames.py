@@ -35,8 +35,15 @@ def srgb_to_lab(hexstr):
     return 116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)
 
 
+# Characters that don't break down into a plain letter and an accent.
+PLAIN = str.maketrans({"’": "'", "ß": "ss", "œ": "oe", "ł": "l", "ı": "i", "Я": "R"})
+
+
 def ascii_name(s):
-    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode("ascii")
+    s = unicodedata.normalize("NFKD", s.translate(PLAIN))
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    if not s.isascii():
+        raise ValueError(f"add a plain version to PLAIN for: {s!a}")   # don't let a letter vanish
     return " ".join(s.split())
 
 

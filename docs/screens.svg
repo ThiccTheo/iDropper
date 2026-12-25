@@ -38,13 +38,13 @@
 <text x="179" y="17" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">72%</text>
 <rect x="202.5" y="8.5" width="23" height="11" rx="0" fill="none" stroke="#c6c3c6"/>
 <rect x="226" y="11" width="2" height="6" rx="0" fill="#c6c3c6"/>
-<rect x="204" y="10" width="14" height="8" rx="0" fill="#47b700"/>
+<rect x="204" y="10" width="14" height="8" rx="0" fill="#8eff00"/>
 <rect x="12" y="28" width="216" height="1" rx="0" fill="#393c39"/>
 <rect x="12" y="38" width="216" height="104" rx="8" fill="#2bba84"/>
 <rect x="12.5" y="38.5" width="215" height="103" rx="8" fill="none" stroke="#393c39"/>
-<text x="12" y="166" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="58" lengthAdjust="spacingAndGlyphs">Vegan</text>
+<text x="12" y="175" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="58" lengthAdjust="spacingAndGlyphs">Vegan</text>
 <text x="12" y="206" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="82" lengthAdjust="spacingAndGlyphs">#2BBA84</text>
-<text x="157" y="204" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="71" lengthAdjust="spacingAndGlyphs">Match dE 1.7</text>
+<text x="157" y="206" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="71" lengthAdjust="spacingAndGlyphs">Match dE 1.7</text>
 <text x="12" y="219" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="83" lengthAdjust="spacingAndGlyphs">RGB 43 186 132</text>
 <text x="133" y="219" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="95" lengthAdjust="spacingAndGlyphs">L*a*b* 67 -49 17</text>
 <rect x="14" y="261" width="14" height="7" rx="0" fill="#7300c5"/>
@@ -73,9 +73,9 @@
 <text x="210" y="289" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">NIR</text>
 <rect x="12" y="269" width="216" height="1" rx="0" fill="#393c39"/>
 <rect x="0" y="292" width="240" height="28" rx="0" fill="#101410"/>
-<circle cx="20.5" cy="305.5" r="6" fill="none" stroke="#c6c3c6"/>
-<circle cx="20.5" cy="305.5" r="2" fill="#c6c3c6" stroke="none"/>
-<text x="34" y="309" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="131" lengthAdjust="spacingAndGlyphs">Hold button to measure</text></g>
+<circle cx="18.5" cy="305.5" r="6" fill="none" stroke="#c6c3c6"/>
+<circle cx="18.5" cy="305.5" r="2" fill="#c6c3c6" stroke="none"/>
+<text x="32" y="309" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="131" lengthAdjust="spacingAndGlyphs">Hold button to measure</text></g>
 <text x="34" y="1296.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">The last color you measured.</text>
 <text x="34" y="1321.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Hold the button → 3.</text>
 <text x="34" y="1338.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ No input for 2 min → 4.</text>
@@ -87,102 +87,98 @@
 <rect x="396.0" y="864" width="312.0" height="412.0" rx="6" fill="#1b1b1b"/>
 <g transform="translate(402.0,870) scale(1.25)"><rect width="240" height="320" fill="#000000"/>
 <text x="12" y="21" font-size="21.82" fill="#ffff00" font-family="Consolas, Menlo, monospace" textLength="106" lengthAdjust="spacingAndGlyphs">MEASURING</text>
-<text x="179" y="17" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">72%</text>
+<text x="179" y="17" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">91%</text>
 <rect x="202.5" y="8.5" width="23" height="11" rx="0" fill="none" stroke="#c6c3c6"/>
 <rect x="226" y="11" width="2" height="6" rx="0" fill="#c6c3c6"/>
-<rect x="204" y="10" width="14" height="8" rx="0" fill="#47b700"/>
+<rect x="204" y="10" width="18" height="8" rx="0" fill="#2dff00"/>
 <rect x="12" y="28" width="216" height="1" rx="0" fill="#393c39"/>
-<rect x="12" y="38" width="216" height="104" rx="8" fill="#2bba84"/>
+<rect x="12" y="38" width="216" height="104" rx="8" fill="#ce1e1e"/>
 <rect x="12.5" y="38.5" width="215" height="103" rx="8" fill="none" stroke="#393c39"/>
-<text x="12" y="166" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="58" lengthAdjust="spacingAndGlyphs">Vegan</text>
-<text x="12" y="206" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="82" lengthAdjust="spacingAndGlyphs">#2BBA84</text>
-<text x="157" y="204" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="71" lengthAdjust="spacingAndGlyphs">Match dE 1.7</text>
-<text x="12" y="219" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="83" lengthAdjust="spacingAndGlyphs">RGB 43 186 132</text>
-<text x="133" y="219" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="95" lengthAdjust="spacingAndGlyphs">L*a*b* 67 -49 17</text>
-<rect x="14" y="261" width="14" height="7" rx="0" fill="#7300c5"/>
+<text x="12" y="166" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="190" lengthAdjust="spacingAndGlyphs">Thunder Mountain</text>
+<text x="12" y="185" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="178" lengthAdjust="spacingAndGlyphs">Longhorn Pepper</text>
+<text x="12" y="206" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="82" lengthAdjust="spacingAndGlyphs">#CE1E1E</text>
+<text x="157" y="206" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="71" lengthAdjust="spacingAndGlyphs">Match dE 0.8</text>
+<text x="12" y="219" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="77" lengthAdjust="spacingAndGlyphs">RGB 206 30 30</text>
+<text x="139" y="219" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="89" lengthAdjust="spacingAndGlyphs">L*a*b* 44 65 47</text>
+<rect x="14" y="265" width="14" height="3" rx="0" fill="#7300c5"/>
 <text x="12" y="279" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">405</text>
-<rect x="32" y="259" width="14" height="9" rx="0" fill="#3f00ff"/>
+<rect x="32" y="267" width="14" height="1" rx="0" fill="#3f00ff"/>
 <text x="30" y="289" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">425</text>
-<rect x="50" y="253" width="14" height="15" rx="0" fill="#0033ff"/>
 <text x="48" y="279" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">450</text>
-<rect x="68" y="239" width="14" height="29" rx="0" fill="#00b2ff"/>
 <text x="66" y="289" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">475</text>
-<rect x="86" y="226" width="14" height="42" rx="0" fill="#12ff00"/>
 <text x="84" y="279" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">515</text>
-<rect x="104" y="233" width="14" height="35" rx="0" fill="#91ff00"/>
 <text x="102" y="289" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">550</text>
-<rect x="122" y="235" width="14" height="33" rx="0" fill="#a3ff00"/>
 <text x="120" y="279" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">555</text>
-<rect x="140" y="256" width="14" height="12" rx="0" fill="#ffb000"/>
+<rect x="140" y="258" width="14" height="10" rx="0" fill="#ffb000"/>
 <text x="138" y="289" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">600</text>
-<rect x="158" y="262" width="14" height="6" rx="0" fill="#ff1300"/>
+<rect x="158" y="226" width="14" height="42" rx="0" fill="#ff1300"/>
 <text x="156" y="279" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">640</text>
-<rect x="176" y="263" width="14" height="5" rx="0" fill="#ff0000"/>
+<rect x="176" y="226" width="14" height="42" rx="0" fill="#ff0000"/>
 <text x="174" y="289" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">690</text>
-<rect x="194" y="259" width="14" height="9" rx="0" fill="#a80000"/>
+<rect x="194" y="226" width="14" height="42" rx="0" fill="#a80000"/>
 <text x="192" y="279" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">745</text>
-<rect x="212" y="246" width="14" height="22" rx="0" fill="#6e6e6e"/>
+<rect x="212" y="226" width="14" height="42" rx="0" fill="#6e6e6e"/>
 <text x="210" y="289" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">NIR</text>
 <rect x="12" y="269" width="216" height="1" rx="0" fill="#393c39"/>
 <rect x="0" y="292" width="240" height="28" rx="0" fill="#101410"/>
-<circle cx="20.5" cy="305.5" r="6" fill="none" stroke="#c6c3c6"/>
-<circle cx="20.5" cy="305.5" r="2" fill="#c6c3c6" stroke="none"/>
-<text x="34" y="309" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="149" lengthAdjust="spacingAndGlyphs">Release button to capture</text></g>
+<circle cx="18.5" cy="305.5" r="6" fill="none" stroke="#c6c3c6"/>
+<circle cx="18.5" cy="305.5" r="2" fill="#c6c3c6" stroke="none"/>
+<text x="32" y="309" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="149" lengthAdjust="spacingAndGlyphs">Release button to capture</text></g>
 <text x="394" y="1296.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">About 3 readings a second while you hold the</text>
 <text x="394" y="1313.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">button.</text>
 <text x="394" y="1338.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Release → color captured → 2.</text>
-<circle cx="407" cy="1426" r="11" fill="#3bffb5" stroke="#8c8c84" stroke-width="1.5"/>
+<circle cx="407" cy="1426" r="11" fill="#ff2525" stroke="#8c8c84" stroke-width="1.5"/>
 <text x="426" y="1431" font-size="13" font-family="Segoe UI, Arial" fill="#555">Dome: color being measured</text>
 <rect x="740" y="828" width="344" height="624" rx="10" fill="#fff" stroke="#d4d4cc"/>
 <text x="754" y="856" font-size="16" font-weight="bold" font-family="Segoe UI, Arial" fill="#222">4. Idle</text>
 <rect x="756.0" y="864" width="312.0" height="412.0" rx="6" fill="#1b1b1b"/>
 <g transform="translate(762.0,870) scale(1.25)"><rect width="240" height="320" fill="#000000"/>
 <text x="12" y="21" font-size="21.82" fill="#00ff00" font-family="Consolas, Menlo, monospace" textLength="94" lengthAdjust="spacingAndGlyphs">CAPTURED</text>
-<text x="179" y="17" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">72%</text>
+<text x="179" y="17" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">58%</text>
 <rect x="202.5" y="8.5" width="23" height="11" rx="0" fill="none" stroke="#c6c3c6"/>
 <rect x="226" y="11" width="2" height="6" rx="0" fill="#c6c3c6"/>
-<rect x="204" y="10" width="14" height="8" rx="0" fill="#47b700"/>
+<rect x="204" y="10" width="11" height="8" rx="0" fill="#d6ff00"/>
 <rect x="12" y="28" width="216" height="1" rx="0" fill="#393c39"/>
-<rect x="12" y="38" width="216" height="104" rx="8" fill="#2bba84"/>
+<rect x="12" y="38" width="216" height="104" rx="8" fill="#835998"/>
 <rect x="12.5" y="38.5" width="215" height="103" rx="8" fill="none" stroke="#393c39"/>
-<text x="12" y="166" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="58" lengthAdjust="spacingAndGlyphs">Vegan</text>
-<text x="12" y="206" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="82" lengthAdjust="spacingAndGlyphs">#2BBA84</text>
-<text x="157" y="204" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="71" lengthAdjust="spacingAndGlyphs">Match dE 1.7</text>
-<text x="12" y="219" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="83" lengthAdjust="spacingAndGlyphs">RGB 43 186 132</text>
-<text x="133" y="219" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="95" lengthAdjust="spacingAndGlyphs">L*a*b* 67 -49 17</text>
-<rect x="14" y="261" width="14" height="7" rx="0" fill="#7300c5"/>
+<text x="12" y="175" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="142" lengthAdjust="spacingAndGlyphs">Purple Squid</text>
+<text x="12" y="206" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="82" lengthAdjust="spacingAndGlyphs">#835998</text>
+<text x="157" y="206" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="71" lengthAdjust="spacingAndGlyphs">Match dE 0.4</text>
+<text x="12" y="219" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="83" lengthAdjust="spacingAndGlyphs">RGB 131 89 152</text>
+<text x="133" y="219" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="95" lengthAdjust="spacingAndGlyphs">L*a*b* 45 29 -28</text>
+<rect x="14" y="246" width="14" height="22" rx="0" fill="#7300c5"/>
 <text x="12" y="279" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">405</text>
-<rect x="32" y="259" width="14" height="9" rx="0" fill="#3f00ff"/>
+<rect x="32" y="243" width="14" height="25" rx="0" fill="#3f00ff"/>
 <text x="30" y="289" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">425</text>
-<rect x="50" y="253" width="14" height="15" rx="0" fill="#0033ff"/>
+<rect x="50" y="243" width="14" height="25" rx="0" fill="#0033ff"/>
 <text x="48" y="279" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">450</text>
-<rect x="68" y="239" width="14" height="29" rx="0" fill="#00b2ff"/>
+<rect x="68" y="250" width="14" height="18" rx="0" fill="#00b2ff"/>
 <text x="66" y="289" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">475</text>
-<rect x="86" y="226" width="14" height="42" rx="0" fill="#12ff00"/>
+<rect x="86" y="259" width="14" height="9" rx="0" fill="#12ff00"/>
 <text x="84" y="279" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">515</text>
-<rect x="104" y="233" width="14" height="35" rx="0" fill="#91ff00"/>
+<rect x="104" y="261" width="14" height="7" rx="0" fill="#91ff00"/>
 <text x="102" y="289" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">550</text>
-<rect x="122" y="235" width="14" height="33" rx="0" fill="#a3ff00"/>
+<rect x="122" y="261" width="14" height="7" rx="0" fill="#a3ff00"/>
 <text x="120" y="279" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">555</text>
 <rect x="140" y="256" width="14" height="12" rx="0" fill="#ffb000"/>
 <text x="138" y="289" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">600</text>
-<rect x="158" y="262" width="14" height="6" rx="0" fill="#ff1300"/>
+<rect x="158" y="247" width="14" height="21" rx="0" fill="#ff1300"/>
 <text x="156" y="279" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">640</text>
-<rect x="176" y="263" width="14" height="5" rx="0" fill="#ff0000"/>
+<rect x="176" y="239" width="14" height="29" rx="0" fill="#ff0000"/>
 <text x="174" y="289" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">690</text>
-<rect x="194" y="259" width="14" height="9" rx="0" fill="#a80000"/>
+<rect x="194" y="233" width="14" height="35" rx="0" fill="#a80000"/>
 <text x="192" y="279" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">745</text>
-<rect x="212" y="246" width="14" height="22" rx="0" fill="#6e6e6e"/>
+<rect x="212" y="226" width="14" height="42" rx="0" fill="#6e6e6e"/>
 <text x="210" y="289" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">NIR</text>
 <rect x="12" y="269" width="216" height="1" rx="0" fill="#393c39"/>
 <rect x="0" y="292" width="240" height="28" rx="0" fill="#101410"/>
-<circle cx="20.5" cy="305.5" r="6" fill="none" stroke="#c6c3c6"/>
-<circle cx="20.5" cy="305.5" r="2" fill="#c6c3c6" stroke="none"/>
-<text x="34" y="309" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="119" lengthAdjust="spacingAndGlyphs">Press button to wake</text><rect width="240" height="320" fill="#000" fill-opacity="0.50"/></g>
+<circle cx="18.5" cy="305.5" r="6" fill="none" stroke="#c6c3c6"/>
+<circle cx="18.5" cy="305.5" r="2" fill="#c6c3c6" stroke="none"/>
+<text x="32" y="309" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="119" lengthAdjust="spacingAndGlyphs">Press button to wake</text><rect width="240" height="320" fill="#000" fill-opacity="0.50"/></g>
 <text x="754" y="1296.0" font-size="13" font-family="Segoe UI, Arial" fill="#b26a00" font-weight="bold">Dims after 2 min without input.</text>
 <text x="754" y="1321.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ The first press only wakes it → 2.</text>
 <text x="754" y="1338.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ No input for 10 min → 5.</text>
-<circle cx="767" cy="1426" r="11" fill="#aef3d5" stroke="#8c8c84" stroke-width="1.5"/>
+<circle cx="767" cy="1426" r="11" fill="#e6ceef" stroke="#8c8c84" stroke-width="1.5"/>
 <text x="786" y="1431" font-size="13" font-family="Segoe UI, Arial" fill="#555">Dome: captured color, dimmed</text>
 <rect x="1100" y="828" width="344" height="624" rx="10" fill="#fff" stroke="#d4d4cc"/>
 <text x="1114" y="856" font-size="16" font-weight="bold" font-family="Segoe UI, Arial" fill="#222">5. Asleep</text>
@@ -200,158 +196,159 @@
 <rect x="36.0" y="1504" width="312.0" height="412.0" rx="6" fill="#1b1b1b"/>
 <g transform="translate(42.0,1510) scale(1.25)"><rect width="240" height="320" fill="#000000"/>
 <text x="12" y="21" font-size="21.82" fill="#ff0000" font-family="Consolas, Menlo, monospace" textLength="70" lengthAdjust="spacingAndGlyphs">FAILED</text>
-<text x="179" y="17" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">72%</text>
+<text x="179" y="17" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">43%</text>
 <rect x="202.5" y="8.5" width="23" height="11" rx="0" fill="none" stroke="#c6c3c6"/>
 <rect x="226" y="11" width="2" height="6" rx="0" fill="#c6c3c6"/>
-<rect x="204" y="10" width="14" height="8" rx="0" fill="#47b700"/>
+<rect x="204" y="10" width="8" height="8" rx="0" fill="#ffdb00"/>
 <rect x="12" y="28" width="216" height="1" rx="0" fill="#393c39"/>
-<rect x="12" y="38" width="216" height="104" rx="8" fill="#2bba84"/>
+<rect x="12" y="38" width="216" height="104" rx="8" fill="#f2d93e"/>
 <rect x="12.5" y="38.5" width="215" height="103" rx="8" fill="none" stroke="#393c39"/>
-<text x="12" y="166" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="58" lengthAdjust="spacingAndGlyphs">Vegan</text>
-<text x="12" y="206" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="82" lengthAdjust="spacingAndGlyphs">#2BBA84</text>
-<text x="157" y="204" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="71" lengthAdjust="spacingAndGlyphs">Match dE 1.7</text>
-<text x="12" y="219" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="83" lengthAdjust="spacingAndGlyphs">RGB 43 186 132</text>
-<text x="133" y="219" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="95" lengthAdjust="spacingAndGlyphs">L*a*b* 67 -49 17</text>
-<rect x="14" y="261" width="14" height="7" rx="0" fill="#7300c5"/>
+<text x="12" y="175" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="106" lengthAdjust="spacingAndGlyphs">Sandstorm</text>
+<text x="12" y="206" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="82" lengthAdjust="spacingAndGlyphs">#F2D93E</text>
+<text x="157" y="206" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="71" lengthAdjust="spacingAndGlyphs">Match dE 2.7</text>
+<text x="12" y="219" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="83" lengthAdjust="spacingAndGlyphs">RGB 242 217 62</text>
+<text x="139" y="219" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="89" lengthAdjust="spacingAndGlyphs">L*a*b* 86 -7 74</text>
+<rect x="14" y="266" width="14" height="2" rx="0" fill="#7300c5"/>
 <text x="12" y="279" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">405</text>
-<rect x="32" y="259" width="14" height="9" rx="0" fill="#3f00ff"/>
+<rect x="32" y="266" width="14" height="2" rx="0" fill="#3f00ff"/>
 <text x="30" y="289" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">425</text>
-<rect x="50" y="253" width="14" height="15" rx="0" fill="#0033ff"/>
+<rect x="50" y="265" width="14" height="3" rx="0" fill="#0033ff"/>
 <text x="48" y="279" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">450</text>
-<rect x="68" y="239" width="14" height="29" rx="0" fill="#00b2ff"/>
+<rect x="68" y="261" width="14" height="7" rx="0" fill="#00b2ff"/>
 <text x="66" y="289" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">475</text>
-<rect x="86" y="226" width="14" height="42" rx="0" fill="#12ff00"/>
+<rect x="86" y="240" width="14" height="28" rx="0" fill="#12ff00"/>
 <text x="84" y="279" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">515</text>
-<rect x="104" y="233" width="14" height="35" rx="0" fill="#91ff00"/>
+<rect x="104" y="232" width="14" height="36" rx="0" fill="#91ff00"/>
 <text x="102" y="289" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">550</text>
-<rect x="122" y="235" width="14" height="33" rx="0" fill="#a3ff00"/>
+<rect x="122" y="231" width="14" height="37" rx="0" fill="#a3ff00"/>
 <text x="120" y="279" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">555</text>
-<rect x="140" y="256" width="14" height="12" rx="0" fill="#ffb000"/>
+<rect x="140" y="229" width="14" height="39" rx="0" fill="#ffb000"/>
 <text x="138" y="289" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">600</text>
-<rect x="158" y="262" width="14" height="6" rx="0" fill="#ff1300"/>
+<rect x="158" y="228" width="14" height="40" rx="0" fill="#ff1300"/>
 <text x="156" y="279" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">640</text>
-<rect x="176" y="263" width="14" height="5" rx="0" fill="#ff0000"/>
+<rect x="176" y="227" width="14" height="41" rx="0" fill="#ff0000"/>
 <text x="174" y="289" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">690</text>
-<rect x="194" y="259" width="14" height="9" rx="0" fill="#a80000"/>
+<rect x="194" y="227" width="14" height="41" rx="0" fill="#a80000"/>
 <text x="192" y="279" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">745</text>
-<rect x="212" y="246" width="14" height="22" rx="0" fill="#6e6e6e"/>
+<rect x="212" y="227" width="14" height="41" rx="0" fill="#6e6e6e"/>
 <text x="210" y="289" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">NIR</text>
 <rect x="12" y="269" width="216" height="1" rx="0" fill="#393c39"/>
 <rect x="0" y="292" width="240" height="28" rx="0" fill="#101410"/>
-<circle cx="20.5" cy="305.5" r="6" fill="none" stroke="#c6c3c6"/>
-<circle cx="20.5" cy="305.5" r="2" fill="#c6c3c6" stroke="none"/>
-<text x="34" y="309" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="185" lengthAdjust="spacingAndGlyphs">Too bright: block outside light</text></g>
+<circle cx="18.5" cy="305.5" r="6" fill="none" stroke="#c6c3c6"/>
+<circle cx="18.5" cy="305.5" r="2" fill="#c6c3c6" stroke="none"/>
+<text x="32" y="309" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="185" lengthAdjust="spacingAndGlyphs">Too bright: block outside light</text></g>
 <text x="34" y="1936.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">Glare or a light source is swamping the sensor.</text>
 <text x="34" y="1953.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">The last good color stays.</text>
 <text x="34" y="1978.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Block the outside light → 3.</text>
 <text x="34" y="1995.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Release → keeps the color shown → 2.</text>
-<circle cx="47" cy="2066" r="11" fill="#3bffb5" stroke="#8c8c84" stroke-width="1.5"/>
+<circle cx="47" cy="2066" r="11" fill="#ffe541" stroke="#8c8c84" stroke-width="1.5"/>
 <text x="66" y="2071" font-size="13" font-family="Segoe UI, Arial" fill="#555">Dome: last good color</text>
 <rect x="380" y="1468" width="344" height="624" rx="10" fill="#fff" stroke="#d4d4cc"/>
 <text x="394" y="1496" font-size="16" font-weight="bold" font-family="Segoe UI, Arial" fill="#222">7. Failed: no surface</text>
 <rect x="396.0" y="1504" width="312.0" height="412.0" rx="6" fill="#1b1b1b"/>
 <g transform="translate(402.0,1510) scale(1.25)"><rect width="240" height="320" fill="#000000"/>
 <text x="12" y="21" font-size="21.82" fill="#ff0000" font-family="Consolas, Menlo, monospace" textLength="70" lengthAdjust="spacingAndGlyphs">FAILED</text>
-<text x="179" y="17" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">72%</text>
+<text x="179" y="17" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">26%</text>
 <rect x="202.5" y="8.5" width="23" height="11" rx="0" fill="none" stroke="#c6c3c6"/>
 <rect x="226" y="11" width="2" height="6" rx="0" fill="#c6c3c6"/>
-<rect x="204" y="10" width="14" height="8" rx="0" fill="#47b700"/>
+<rect x="204" y="10" width="5" height="8" rx="0" fill="#ff8400"/>
 <rect x="12" y="28" width="216" height="1" rx="0" fill="#393c39"/>
-<rect x="12" y="38" width="216" height="104" rx="8" fill="#2bba84"/>
+<rect x="12" y="38" width="216" height="104" rx="8" fill="#87bed9"/>
 <rect x="12.5" y="38.5" width="215" height="103" rx="8" fill="none" stroke="#393c39"/>
-<text x="12" y="166" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="58" lengthAdjust="spacingAndGlyphs">Vegan</text>
-<text x="12" y="206" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="82" lengthAdjust="spacingAndGlyphs">#2BBA84</text>
-<text x="157" y="204" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="71" lengthAdjust="spacingAndGlyphs">Match dE 1.7</text>
-<text x="12" y="219" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="83" lengthAdjust="spacingAndGlyphs">RGB 43 186 132</text>
-<text x="133" y="219" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="95" lengthAdjust="spacingAndGlyphs">L*a*b* 67 -49 17</text>
-<rect x="14" y="261" width="14" height="7" rx="0" fill="#7300c5"/>
+<text x="12" y="175" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="154" lengthAdjust="spacingAndGlyphs">High Elf Blue</text>
+<text x="12" y="206" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="82" lengthAdjust="spacingAndGlyphs">#87BED9</text>
+<text x="157" y="206" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="71" lengthAdjust="spacingAndGlyphs">Match dE 2.0</text>
+<text x="12" y="219" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="89" lengthAdjust="spacingAndGlyphs">RGB 135 190 217</text>
+<text x="127" y="219" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="101" lengthAdjust="spacingAndGlyphs">L*a*b* 74 -11 -19</text>
+<rect x="14" y="242" width="14" height="26" rx="0" fill="#7300c5"/>
 <text x="12" y="279" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">405</text>
-<rect x="32" y="259" width="14" height="9" rx="0" fill="#3f00ff"/>
+<rect x="32" y="235" width="14" height="33" rx="0" fill="#3f00ff"/>
 <text x="30" y="289" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">425</text>
-<rect x="50" y="253" width="14" height="15" rx="0" fill="#0033ff"/>
+<rect x="50" y="228" width="14" height="40" rx="0" fill="#0033ff"/>
 <text x="48" y="279" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">450</text>
-<rect x="68" y="239" width="14" height="29" rx="0" fill="#00b2ff"/>
+<rect x="68" y="226" width="14" height="42" rx="0" fill="#00b2ff"/>
 <text x="66" y="289" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">475</text>
-<rect x="86" y="226" width="14" height="42" rx="0" fill="#12ff00"/>
+<rect x="86" y="233" width="14" height="35" rx="0" fill="#12ff00"/>
 <text x="84" y="279" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">515</text>
-<rect x="104" y="233" width="14" height="35" rx="0" fill="#91ff00"/>
+<rect x="104" y="240" width="14" height="28" rx="0" fill="#91ff00"/>
 <text x="102" y="289" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">550</text>
-<rect x="122" y="235" width="14" height="33" rx="0" fill="#a3ff00"/>
+<rect x="122" y="242" width="14" height="26" rx="0" fill="#a3ff00"/>
 <text x="120" y="279" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">555</text>
-<rect x="140" y="256" width="14" height="12" rx="0" fill="#ffb000"/>
+<rect x="140" y="249" width="14" height="19" rx="0" fill="#ffb000"/>
 <text x="138" y="289" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">600</text>
-<rect x="158" y="262" width="14" height="6" rx="0" fill="#ff1300"/>
+<rect x="158" y="251" width="14" height="17" rx="0" fill="#ff1300"/>
 <text x="156" y="279" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">640</text>
-<rect x="176" y="263" width="14" height="5" rx="0" fill="#ff0000"/>
+<rect x="176" y="250" width="14" height="18" rx="0" fill="#ff0000"/>
 <text x="174" y="289" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">690</text>
-<rect x="194" y="259" width="14" height="9" rx="0" fill="#a80000"/>
+<rect x="194" y="246" width="14" height="22" rx="0" fill="#a80000"/>
 <text x="192" y="279" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">745</text>
-<rect x="212" y="246" width="14" height="22" rx="0" fill="#6e6e6e"/>
+<rect x="212" y="239" width="14" height="29" rx="0" fill="#6e6e6e"/>
 <text x="210" y="289" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">NIR</text>
 <rect x="12" y="269" width="216" height="1" rx="0" fill="#393c39"/>
 <rect x="0" y="292" width="240" height="28" rx="0" fill="#101410"/>
-<circle cx="20.5" cy="305.5" r="6" fill="none" stroke="#c6c3c6"/>
-<circle cx="20.5" cy="305.5" r="2" fill="#c6c3c6" stroke="none"/>
-<text x="34" y="309" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="149" lengthAdjust="spacingAndGlyphs">No surface: set tip flush</text></g>
+<circle cx="18.5" cy="305.5" r="6" fill="none" stroke="#c6c3c6"/>
+<circle cx="18.5" cy="305.5" r="2" fill="#c6c3c6" stroke="none"/>
+<text x="32" y="309" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="149" lengthAdjust="spacingAndGlyphs">No surface: set tip flush</text></g>
 <text x="394" y="1936.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">Almost no light comes back: the tip is in the air,</text>
 <text x="394" y="1953.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">or the surface is nearly pure black. The last good</text>
 <text x="394" y="1970.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">color stays.</text>
 <text x="394" y="1995.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Set the tip flush on the object → 3.</text>
 <text x="394" y="2012.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Release → keeps the color shown → 2.</text>
-<circle cx="407" cy="2066" r="11" fill="#3bffb5" stroke="#8c8c84" stroke-width="1.5"/>
+<circle cx="407" cy="2066" r="11" fill="#9fdfff" stroke="#8c8c84" stroke-width="1.5"/>
 <text x="426" y="2071" font-size="13" font-family="Segoe UI, Arial" fill="#555">Dome: last good color</text>
 <rect x="740" y="1468" width="344" height="624" rx="10" fill="#fff" stroke="#d4d4cc"/>
 <text x="754" y="1496" font-size="16" font-weight="bold" font-family="Segoe UI, Arial" fill="#222">8. Failed: no sensor</text>
 <rect x="756.0" y="1504" width="312.0" height="412.0" rx="6" fill="#1b1b1b"/>
 <g transform="translate(762.0,1510) scale(1.25)"><rect width="240" height="320" fill="#000000"/>
 <text x="12" y="21" font-size="21.82" fill="#ff0000" font-family="Consolas, Menlo, monospace" textLength="70" lengthAdjust="spacingAndGlyphs">FAILED</text>
-<text x="179" y="17" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">72%</text>
+<text x="179" y="17" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">12%</text>
 <rect x="202.5" y="8.5" width="23" height="11" rx="0" fill="none" stroke="#c6c3c6"/>
 <rect x="226" y="11" width="2" height="6" rx="0" fill="#c6c3c6"/>
-<rect x="204" y="10" width="14" height="8" rx="0" fill="#47b700"/>
+<rect x="204" y="10" width="2" height="8" rx="0" fill="#ff3d00"/>
 <rect x="12" y="28" width="216" height="1" rx="0" fill="#393c39"/>
-<rect x="12" y="38" width="216" height="104" rx="8" fill="#2bba84"/>
+<rect x="12" y="38" width="216" height="104" rx="8" fill="#864735"/>
 <rect x="12.5" y="38.5" width="215" height="103" rx="8" fill="none" stroke="#393c39"/>
-<text x="12" y="166" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="58" lengthAdjust="spacingAndGlyphs">Vegan</text>
-<text x="12" y="206" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="82" lengthAdjust="spacingAndGlyphs">#2BBA84</text>
-<text x="157" y="204" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="71" lengthAdjust="spacingAndGlyphs">Match dE 1.7</text>
-<text x="12" y="219" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="83" lengthAdjust="spacingAndGlyphs">RGB 43 186 132</text>
-<text x="133" y="219" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="95" lengthAdjust="spacingAndGlyphs">L*a*b* 67 -49 17</text>
-<rect x="14" y="261" width="14" height="7" rx="0" fill="#7300c5"/>
+<text x="12" y="166" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="142" lengthAdjust="spacingAndGlyphs">Deep Orange-</text>
+<text x="12" y="185" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="166" lengthAdjust="spacingAndGlyphs">Coloured Brown</text>
+<text x="12" y="206" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="82" lengthAdjust="spacingAndGlyphs">#864735</text>
+<text x="157" y="206" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="71" lengthAdjust="spacingAndGlyphs">Match dE 0.2</text>
+<text x="12" y="219" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="77" lengthAdjust="spacingAndGlyphs">RGB 134 71 53</text>
+<text x="139" y="219" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="89" lengthAdjust="spacingAndGlyphs">L*a*b* 38 25 22</text>
+<rect x="14" y="259" width="14" height="9" rx="0" fill="#7300c5"/>
 <text x="12" y="279" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">405</text>
 <rect x="32" y="259" width="14" height="9" rx="0" fill="#3f00ff"/>
 <text x="30" y="289" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">425</text>
-<rect x="50" y="253" width="14" height="15" rx="0" fill="#0033ff"/>
+<rect x="50" y="259" width="14" height="9" rx="0" fill="#0033ff"/>
 <text x="48" y="279" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">450</text>
-<rect x="68" y="239" width="14" height="29" rx="0" fill="#00b2ff"/>
+<rect x="68" y="263" width="14" height="5" rx="0" fill="#00b2ff"/>
 <text x="66" y="289" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">475</text>
-<rect x="86" y="226" width="14" height="42" rx="0" fill="#12ff00"/>
+<rect x="86" y="265" width="14" height="3" rx="0" fill="#12ff00"/>
 <text x="84" y="279" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">515</text>
-<rect x="104" y="233" width="14" height="35" rx="0" fill="#91ff00"/>
+<rect x="104" y="258" width="14" height="10" rx="0" fill="#91ff00"/>
 <text x="102" y="289" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">550</text>
-<rect x="122" y="235" width="14" height="33" rx="0" fill="#a3ff00"/>
+<rect x="122" y="248" width="14" height="20" rx="0" fill="#a3ff00"/>
 <text x="120" y="279" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">555</text>
-<rect x="140" y="256" width="14" height="12" rx="0" fill="#ffb000"/>
+<rect x="140" y="236" width="14" height="32" rx="0" fill="#ffb000"/>
 <text x="138" y="289" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">600</text>
-<rect x="158" y="262" width="14" height="6" rx="0" fill="#ff1300"/>
+<rect x="158" y="232" width="14" height="36" rx="0" fill="#ff1300"/>
 <text x="156" y="279" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">640</text>
-<rect x="176" y="263" width="14" height="5" rx="0" fill="#ff0000"/>
+<rect x="176" y="230" width="14" height="38" rx="0" fill="#ff0000"/>
 <text x="174" y="289" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">690</text>
-<rect x="194" y="259" width="14" height="9" rx="0" fill="#a80000"/>
+<rect x="194" y="230" width="14" height="38" rx="0" fill="#a80000"/>
 <text x="192" y="279" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">745</text>
-<rect x="212" y="246" width="14" height="22" rx="0" fill="#6e6e6e"/>
+<rect x="212" y="226" width="14" height="42" rx="0" fill="#6e6e6e"/>
 <text x="210" y="289" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">NIR</text>
 <rect x="12" y="269" width="216" height="1" rx="0" fill="#393c39"/>
 <rect x="0" y="292" width="240" height="28" rx="0" fill="#101410"/>
-<circle cx="20.5" cy="305.5" r="6" fill="none" stroke="#c6c3c6"/>
-<circle cx="20.5" cy="305.5" r="2" fill="#c6c3c6" stroke="none"/>
-<text x="34" y="309" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="179" lengthAdjust="spacingAndGlyphs">Sensor not found: check wiring</text></g>
+<circle cx="18.5" cy="305.5" r="6" fill="none" stroke="#c6c3c6"/>
+<circle cx="18.5" cy="305.5" r="2" fill="#c6c3c6" stroke="none"/>
+<text x="32" y="309" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="179" lengthAdjust="spacingAndGlyphs">Sensor not found: check wiring</text></g>
 <text x="754" y="1936.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">The sensor isn't responding. The captured color</text>
 <text x="754" y="1953.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">stays, and it keeps retrying.</text>
 <text x="754" y="1978.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Check the sensor wiring.</text>
 <text x="754" y="1995.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Sensor responds → 2.</text>
 <text x="754" y="2012.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ No input for 2 min → 4.</text>
-<circle cx="767" cy="2066" r="11" fill="#3bffb5" stroke="#8c8c84" stroke-width="1.5"/>
+<circle cx="767" cy="2066" r="11" fill="#ff8765" stroke="#8c8c84" stroke-width="1.5"/>
 <text x="786" y="2071" font-size="13" font-family="Segoe UI, Arial" fill="#555">Dome: captured color</text>
 <text x="24" y="2138" font-size="20" font-weight="bold" font-family="Segoe UI, Arial" fill="#333">Charging (computer USB)</text>
 <rect x="24" y="2146" width="1432" height="1" fill="#cfcfc6"/>
@@ -359,24 +356,24 @@
 <text x="34" y="2182" font-size="16" font-weight="bold" font-family="Segoe UI, Arial" fill="#222">9. Charging</text>
 <rect x="36.0" y="2190" width="312.0" height="412.0" rx="6" fill="#1b1b1b"/>
 <g transform="translate(42.0,2196) scale(1.25)"><rect width="240" height="320" fill="#000000"/>
-<text x="12" y="21" font-size="21.82" fill="#1ce200" font-family="Consolas, Menlo, monospace" textLength="94" lengthAdjust="spacingAndGlyphs">CHARGING</text>
-<text x="179" y="17" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">89%</text>
+<text x="12" y="21" font-size="21.82" fill="#ffb200" font-family="Consolas, Menlo, monospace" textLength="94" lengthAdjust="spacingAndGlyphs">CHARGING</text>
+<text x="179" y="17" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">35%</text>
 <rect x="202.5" y="8.5" width="23" height="11" rx="0" fill="none" stroke="#c6c3c6"/>
 <rect x="226" y="11" width="2" height="6" rx="0" fill="#c6c3c6"/>
-<rect x="204" y="10" width="17" height="8" rx="0" fill="#1ce200"/>
+<rect x="204" y="10" width="7" height="8" rx="0" fill="#ffb200"/>
 <rect x="12" y="28" width="216" height="1" rx="0" fill="#393c39"/>
-<rect x="56.5" y="52.5" width="119" height="55" rx="6" fill="none" stroke="#c6c3c6"/>
-<rect x="57.5" y="53.5" width="117" height="53" rx="5" fill="none" stroke="#c6c3c6"/>
-<rect x="176" y="68" width="8" height="24" rx="2" fill="#c6c3c6"/>
-<rect x="62" y="58" width="96" height="44" rx="3" fill="#1ce200"/>
-<text x="94" y="145" font-size="32.73" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="51" lengthAdjust="spacingAndGlyphs">89%</text>
-<text x="12" y="173" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="101" lengthAdjust="spacingAndGlyphs">Charging from USB</text>
-<text x="12" y="190" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="119" lengthAdjust="spacingAndGlyphs">Keep power switch ON</text>
-<text x="12" y="207" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="179" lengthAdjust="spacingAndGlyphs">Disconnect USB to use iDropper</text>
+<rect x="56.5" y="82.5" width="119" height="55" rx="6" fill="none" stroke="#c6c3c6"/>
+<rect x="57.5" y="83.5" width="117" height="53" rx="5" fill="none" stroke="#c6c3c6"/>
+<rect x="176" y="98" width="8" height="24" rx="2" fill="#c6c3c6"/>
+<rect x="62" y="88" width="37" height="44" rx="3" fill="#ffb200"/>
+<text x="94" y="175" font-size="32.73" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="51" lengthAdjust="spacingAndGlyphs">35%</text>
+<text x="69" y="203" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="101" lengthAdjust="spacingAndGlyphs">Charging from USB</text>
+<text x="60" y="220" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="119" lengthAdjust="spacingAndGlyphs">Keep power switch ON</text>
+<text x="30" y="237" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="179" lengthAdjust="spacingAndGlyphs">Disconnect USB to use iDropper</text>
 <rect x="0" y="292" width="240" height="28" rx="0" fill="#101410"/>
-<circle cx="20.5" cy="305.5" r="6" fill="none" stroke="#c6c3c6"/>
-<circle cx="20.5" cy="305.5" r="2" fill="#c6c3c6" stroke="none"/>
-<text x="34" y="309" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="113" lengthAdjust="spacingAndGlyphs">Display off in 10 s</text><rect width="240" height="320" fill="#000" fill-opacity="0.50"/></g>
+<circle cx="18.5" cy="305.5" r="6" fill="none" stroke="#c6c3c6"/>
+<circle cx="18.5" cy="305.5" r="2" fill="#c6c3c6" stroke="none"/>
+<text x="32" y="309" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="113" lengthAdjust="spacingAndGlyphs">Display off in 10 s</text><rect width="240" height="320" fill="#000" fill-opacity="0.50"/></g>
 <text x="34" y="2622.0" font-size="13" font-family="Segoe UI, Arial" fill="#b26a00" font-weight="bold">Dim. Charges only with the power switch ON.</text>
 <text x="34" y="2639.0" font-size="13" font-family="Segoe UI, Arial" fill="#b26a00" font-weight="normal">Counts down, then the screen turns off.</text>
 <text x="34" y="2664.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ After 10 s → 10.</text>
@@ -398,24 +395,24 @@
 <text x="754" y="2182" font-size="16" font-weight="bold" font-family="Segoe UI, Arial" fill="#222">11. Charging: view</text>
 <rect x="756.0" y="2190" width="312.0" height="412.0" rx="6" fill="#1b1b1b"/>
 <g transform="translate(762.0,2196) scale(1.25)"><rect width="240" height="320" fill="#000000"/>
-<text x="12" y="21" font-size="21.82" fill="#1ce200" font-family="Consolas, Menlo, monospace" textLength="94" lengthAdjust="spacingAndGlyphs">CHARGING</text>
-<text x="179" y="17" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">89%</text>
+<text x="12" y="21" font-size="21.82" fill="#a3ff00" font-family="Consolas, Menlo, monospace" textLength="94" lengthAdjust="spacingAndGlyphs">CHARGING</text>
+<text x="179" y="17" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="17" lengthAdjust="spacingAndGlyphs">68%</text>
 <rect x="202.5" y="8.5" width="23" height="11" rx="0" fill="none" stroke="#c6c3c6"/>
 <rect x="226" y="11" width="2" height="6" rx="0" fill="#c6c3c6"/>
-<rect x="204" y="10" width="17" height="8" rx="0" fill="#1ce200"/>
+<rect x="204" y="10" width="13" height="8" rx="0" fill="#a3ff00"/>
 <rect x="12" y="28" width="216" height="1" rx="0" fill="#393c39"/>
-<rect x="56.5" y="52.5" width="119" height="55" rx="6" fill="none" stroke="#c6c3c6"/>
-<rect x="57.5" y="53.5" width="117" height="53" rx="5" fill="none" stroke="#c6c3c6"/>
-<rect x="176" y="68" width="8" height="24" rx="2" fill="#c6c3c6"/>
-<rect x="62" y="58" width="96" height="44" rx="3" fill="#1ce200"/>
-<text x="94" y="145" font-size="32.73" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="51" lengthAdjust="spacingAndGlyphs">89%</text>
-<text x="12" y="173" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="101" lengthAdjust="spacingAndGlyphs">Charging from USB</text>
-<text x="12" y="190" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="119" lengthAdjust="spacingAndGlyphs">Keep power switch ON</text>
-<text x="12" y="207" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="179" lengthAdjust="spacingAndGlyphs">Disconnect USB to use iDropper</text>
+<rect x="56.5" y="82.5" width="119" height="55" rx="6" fill="none" stroke="#c6c3c6"/>
+<rect x="57.5" y="83.5" width="117" height="53" rx="5" fill="none" stroke="#c6c3c6"/>
+<rect x="176" y="98" width="8" height="24" rx="2" fill="#c6c3c6"/>
+<rect x="62" y="88" width="73" height="44" rx="3" fill="#a3ff00"/>
+<text x="94" y="175" font-size="32.73" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="51" lengthAdjust="spacingAndGlyphs">68%</text>
+<text x="69" y="203" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="101" lengthAdjust="spacingAndGlyphs">Charging from USB</text>
+<text x="60" y="220" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="119" lengthAdjust="spacingAndGlyphs">Keep power switch ON</text>
+<text x="30" y="237" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="179" lengthAdjust="spacingAndGlyphs">Disconnect USB to use iDropper</text>
 <rect x="0" y="292" width="240" height="28" rx="0" fill="#101410"/>
-<circle cx="20.5" cy="305.5" r="6" fill="none" stroke="#c6c3c6"/>
-<circle cx="20.5" cy="305.5" r="2" fill="#c6c3c6" stroke="none"/>
-<text x="34" y="309" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="137" lengthAdjust="spacingAndGlyphs">Release button to sleep</text><rect width="240" height="320" fill="#000" fill-opacity="0.50"/></g>
+<circle cx="18.5" cy="305.5" r="6" fill="none" stroke="#c6c3c6"/>
+<circle cx="18.5" cy="305.5" r="2" fill="#c6c3c6" stroke="none"/>
+<text x="32" y="309" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="137" lengthAdjust="spacingAndGlyphs">Release button to sleep</text><rect width="240" height="320" fill="#000" fill-opacity="0.50"/></g>
 <text x="754" y="2622.0" font-size="13" font-family="Segoe UI, Arial" fill="#b26a00" font-weight="bold">Dim. While you hold the button.</text>
 <text x="754" y="2647.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Release → 10.</text>
 <circle cx="767" cy="2752" r="11" fill="#b9b9b1" stroke="#8c8c84" stroke-width="1.5"/>
@@ -430,18 +427,18 @@
 <rect x="226" y="11" width="2" height="6" rx="0" fill="#00ff00"/>
 <rect x="204" y="10" width="20" height="8" rx="0" fill="#00ff00"/>
 <rect x="12" y="28" width="216" height="1" rx="0" fill="#393c39"/>
-<rect x="56.5" y="52.5" width="119" height="55" rx="6" fill="none" stroke="#00ff00"/>
-<rect x="57.5" y="53.5" width="117" height="53" rx="5" fill="none" stroke="#00ff00"/>
-<rect x="176" y="68" width="8" height="24" rx="2" fill="#00ff00"/>
-<rect x="62" y="58" width="108" height="44" rx="3" fill="#00ff00"/>
-<text x="85" y="145" font-size="32.73" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="69" lengthAdjust="spacingAndGlyphs">100%</text>
-<text x="12" y="173" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="125" lengthAdjust="spacingAndGlyphs">Battery fully charged</text>
-<text x="12" y="190" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="185" lengthAdjust="spacingAndGlyphs">If power switch OFF: turn it ON</text>
-<text x="12" y="207" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="179" lengthAdjust="spacingAndGlyphs">Disconnect USB to use iDropper</text>
+<rect x="56.5" y="82.5" width="119" height="55" rx="6" fill="none" stroke="#00ff00"/>
+<rect x="57.5" y="83.5" width="117" height="53" rx="5" fill="none" stroke="#00ff00"/>
+<rect x="176" y="98" width="8" height="24" rx="2" fill="#00ff00"/>
+<rect x="62" y="88" width="108" height="44" rx="3" fill="#00ff00"/>
+<text x="85" y="175" font-size="32.73" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="69" lengthAdjust="spacingAndGlyphs">100%</text>
+<text x="57" y="203" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="125" lengthAdjust="spacingAndGlyphs">Battery fully charged</text>
+<text x="27" y="220" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="185" lengthAdjust="spacingAndGlyphs">If power switch OFF: turn it ON</text>
+<text x="30" y="237" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="179" lengthAdjust="spacingAndGlyphs">Disconnect USB to use iDropper</text>
 <rect x="0" y="292" width="240" height="28" rx="0" fill="#101410"/>
-<circle cx="20.5" cy="305.5" r="6" fill="none" stroke="#c6c3c6"/>
-<circle cx="20.5" cy="305.5" r="2" fill="#c6c3c6" stroke="none"/>
-<text x="34" y="309" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="113" lengthAdjust="spacingAndGlyphs">Display off in 10 s</text></g>
+<circle cx="18.5" cy="305.5" r="6" fill="none" stroke="#c6c3c6"/>
+<circle cx="18.5" cy="305.5" r="2" fill="#c6c3c6" stroke="none"/>
+<text x="32" y="309" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="113" lengthAdjust="spacingAndGlyphs">Display off in 10 s</text></g>
 <text x="1114" y="2622.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">Bright. The battery is full, or the power switch</text>
 <text x="1114" y="2639.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">is OFF (it can't tell the two apart, so the note</text>
 <text x="1114" y="2656.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">covers both).</text>
@@ -462,17 +459,17 @@
 <rect x="226" y="11" width="2" height="6" rx="0" fill="#ff0000"/>
 <rect x="204" y="10" width="0" height="8" rx="0" fill="#ff0000"/>
 <rect x="12" y="28" width="216" height="1" rx="0" fill="#393c39"/>
-<rect x="56.5" y="52.5" width="119" height="55" rx="6" fill="none" stroke="#ff0000"/>
-<rect x="57.5" y="53.5" width="117" height="53" rx="5" fill="none" stroke="#ff0000"/>
-<rect x="176" y="68" width="8" height="24" rx="2" fill="#ff0000"/>
-<text x="103" y="145" font-size="32.73" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="33" lengthAdjust="spacingAndGlyphs">0%</text>
-<text x="12" y="173" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="125" lengthAdjust="spacingAndGlyphs">Connect USB to charge</text>
-<text x="12" y="190" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="119" lengthAdjust="spacingAndGlyphs">Keep power switch ON</text>
-<text x="12" y="207" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="191" lengthAdjust="spacingAndGlyphs">If no USB: turn power switch OFF</text>
+<rect x="56.5" y="82.5" width="119" height="55" rx="6" fill="none" stroke="#ff0000"/>
+<rect x="57.5" y="83.5" width="117" height="53" rx="5" fill="none" stroke="#ff0000"/>
+<rect x="176" y="98" width="8" height="24" rx="2" fill="#ff0000"/>
+<text x="103" y="175" font-size="32.73" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="33" lengthAdjust="spacingAndGlyphs">0%</text>
+<text x="57" y="203" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="125" lengthAdjust="spacingAndGlyphs">Connect USB to charge</text>
+<text x="60" y="220" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="119" lengthAdjust="spacingAndGlyphs">Keep power switch ON</text>
+<text x="24" y="237" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="191" lengthAdjust="spacingAndGlyphs">If no USB: turn power switch OFF</text>
 <rect x="0" y="292" width="240" height="28" rx="0" fill="#101410"/>
-<circle cx="20.5" cy="305.5" r="6" fill="none" stroke="#c6c3c6"/>
-<circle cx="20.5" cy="305.5" r="2" fill="#c6c3c6" stroke="none"/>
-<text x="34" y="309" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="113" lengthAdjust="spacingAndGlyphs">Display off in 10 s</text><rect width="240" height="320" fill="#000" fill-opacity="0.50"/></g>
+<circle cx="18.5" cy="305.5" r="6" fill="none" stroke="#c6c3c6"/>
+<circle cx="18.5" cy="305.5" r="2" fill="#c6c3c6" stroke="none"/>
+<text x="32" y="309" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="113" lengthAdjust="spacingAndGlyphs">Display off in 10 s</text><rect width="240" height="320" fill="#000" fill-opacity="0.50"/></g>
 <text x="34" y="3308.0" font-size="13" font-family="Segoe UI, Arial" fill="#b26a00" font-weight="bold">Dim. The battery is empty (3.5 V). Counts</text>
 <text x="34" y="3325.0" font-size="13" font-family="Segoe UI, Arial" fill="#b26a00" font-weight="normal">down, then the screen turns off.</text>
 <text x="34" y="3350.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ After 10 s → 15.</text>
@@ -491,17 +488,17 @@
 <rect x="226" y="11" width="2" height="6" rx="0" fill="#ff0000"/>
 <rect x="204" y="10" width="0" height="8" rx="0" fill="#ff0000"/>
 <rect x="12" y="28" width="216" height="1" rx="0" fill="#393c39"/>
-<rect x="56.5" y="52.5" width="119" height="55" rx="6" fill="none" stroke="#ff0000"/>
-<rect x="57.5" y="53.5" width="117" height="53" rx="5" fill="none" stroke="#ff0000"/>
-<rect x="176" y="68" width="8" height="24" rx="2" fill="#ff0000"/>
-<text x="103" y="145" font-size="32.73" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="33" lengthAdjust="spacingAndGlyphs">0%</text>
-<text x="12" y="173" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="125" lengthAdjust="spacingAndGlyphs">Connect USB to charge</text>
-<text x="12" y="190" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="119" lengthAdjust="spacingAndGlyphs">Keep power switch ON</text>
-<text x="12" y="207" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="191" lengthAdjust="spacingAndGlyphs">If no USB: turn power switch OFF</text>
+<rect x="56.5" y="82.5" width="119" height="55" rx="6" fill="none" stroke="#ff0000"/>
+<rect x="57.5" y="83.5" width="117" height="53" rx="5" fill="none" stroke="#ff0000"/>
+<rect x="176" y="98" width="8" height="24" rx="2" fill="#ff0000"/>
+<text x="103" y="175" font-size="32.73" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="33" lengthAdjust="spacingAndGlyphs">0%</text>
+<text x="57" y="203" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="125" lengthAdjust="spacingAndGlyphs">Connect USB to charge</text>
+<text x="60" y="220" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="119" lengthAdjust="spacingAndGlyphs">Keep power switch ON</text>
+<text x="24" y="237" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="191" lengthAdjust="spacingAndGlyphs">If no USB: turn power switch OFF</text>
 <rect x="0" y="292" width="240" height="28" rx="0" fill="#101410"/>
-<circle cx="20.5" cy="305.5" r="6" fill="none" stroke="#c6c3c6"/>
-<circle cx="20.5" cy="305.5" r="2" fill="#c6c3c6" stroke="none"/>
-<text x="34" y="309" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="137" lengthAdjust="spacingAndGlyphs">Release button to sleep</text><rect width="240" height="320" fill="#000" fill-opacity="0.50"/></g>
+<circle cx="18.5" cy="305.5" r="6" fill="none" stroke="#c6c3c6"/>
+<circle cx="18.5" cy="305.5" r="2" fill="#c6c3c6" stroke="none"/>
+<text x="32" y="309" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="137" lengthAdjust="spacingAndGlyphs">Release button to sleep</text><rect width="240" height="320" fill="#000" fill-opacity="0.50"/></g>
 <text x="394" y="3308.0" font-size="13" font-family="Segoe UI, Arial" fill="#b26a00" font-weight="bold">Dim. While you hold the button.</text>
 <text x="394" y="3333.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Release → 15.</text>
 <text x="394" y="3350.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Plug into a computer → 9.</text>

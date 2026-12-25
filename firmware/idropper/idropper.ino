@@ -442,17 +442,17 @@ void drawColorBody(const Color &c, bool full = true) {
   rightOver(228, 212, 126, buf, 1, LIGHT);
 }
 
-// Header and footer while showing the captured color. Without a sensor nothing can be measured: FAILED.
-void drawCapturedStatus() {
-  drawHeader(sensorOK ? T_CAPTURED : T_FAILED, sensorOK ? GREEN : RED);
+// Header and footer while showing the measured color. Without a sensor nothing can be measured: FAILED.
+void drawMeasuredStatus() {
+  drawHeader(sensorOK ? T_MEASURED : T_FAILED, sensorOK ? GREEN : RED);
   if (idle) drawFooter(T_FOOT_WAKE);       // while dimmed, a press only wakes it
-  else drawFooter(sensorOK ? T_FOOT_CAPTURED : T_FOOT_NO_SENSOR);
+  else drawFooter(sensorOK ? T_FOOT_MEASURED : T_FOOT_NO_SENSOR);
 }
 
 void drawColorScreen() {
   clearScreen();
   drawColorBody(shown);
-  drawCapturedStatus();
+  drawMeasuredStatus();
 }
 
 void drawSplash() {
@@ -499,7 +499,7 @@ void drawChargingBody(bool force = false) {
   int x = (tft.width() - textWidth(buf, 3)) / 2;
   tft.fillRect(84, 154, x - 84, 24, BLACK);             // the slot is as wide as "100%"
   textOver(x, 154, 156 - x, buf, 3, WHITE);
-  drawHeader(full ? T_CHG_FULL_TITLE : T_CHG_TITLE, lerpRedGreen(pct));   // the color of the battery
+  drawHeader(full ? T_CHG_FULL_TITLE : T_CHG_TITLE, full ? GREEN : YELLOW);
   if (!retitle) return;
   tft.fillRect(0, 190, tft.width(), 100, BLACK);
   drawNotes(full ? T_CHG_FULL_NOTE : T_CHG_NOTE, full ? T_CHG_FULL_SWITCH : T_KEEP_ON, T_CHG_NEXT);
@@ -552,6 +552,7 @@ void enterShow() {
 void enterCharging() {
   setState(S_CHARGING);
   idle = false;
+  ignoreUntilRelease = buttonDown;   // ... nor does it cut the message short
   jewelOff();
   if (sensorOK) sensor.enableLED(false);
   screenOn();
@@ -569,6 +570,7 @@ void leaveCharging() {
 
 void enterLow() {
   setState(S_LOW);
+  ignoreUntilRelease = buttonDown;
   jewelOff();
   if (sensorOK) sensor.enableLED(false);
   screenOn();
@@ -666,9 +668,11 @@ void loop() {
   if (!asleep) updateUsb();
 
   bool down = buttonDown;
-  bool pressed = down && !prevDown, released = !down && prevDown;
+  bool pressed = down && !prevDown;
   prevDown = down;
   if (pressed) lastActivity = now;
+  if (!down) ignoreUntilRelease = false;
+  bool held = down && !ignoreUntilRelease;   // a hold counts only on the screen where it started
 
   // ---- transitions that apply from any state ----
   bool charging = state == S_CHARGING || state == S_PEEK;
@@ -696,7 +700,7 @@ void loop() {
     sensorOK = startSensor();
     if (sensorOK) {
       Serial.println("sensor back");
-      drawCapturedStatus();
+      drawMeasuredStatus();
     }
   }
 
@@ -711,20 +715,19 @@ void loop() {
 
   switch (state) {
     case S_SHOW:
-      if (released) ignoreUntilRelease = false;
       if (idle) {
         if (pressed) {                     // a press only wakes it up
           idle = false;
           ignoreUntilRelease = true;
           applyShowBrightness();
-          drawCapturedStatus();
+          drawMeasuredStatus();
         } else if (now - lastActivity > NAP_MS) {
           enterNap();
         }
         break;
       }
       if (pressed && !ignoreUntilRelease) {
-        if (!sensorOK) { drawCapturedStatus(); break; }
+        if (!sensorOK) { drawMeasuredStatus(); break; }
         setState(S_LIVE);
         liveGot = liveGood = false;
         liveWarn = nullptr;
@@ -744,7 +747,7 @@ void loop() {
         if (liveGood) saveColor(shown.refl);
         setState(S_SHOW);
         lastActivity = now;
-        drawCapturedStatus();
+        drawMeasuredStatus();
         break;
       }
       float counts[NB], refl[NB];
@@ -754,7 +757,7 @@ void loop() {
         if (liveGood) saveColor(shown.refl);  // keep the stored color in step with the screen
         setState(S_SHOW);
         lastActivity = millis();              // so the message below gets its full 2 min
-        drawCapturedStatus();
+        drawMeasuredStatus();
         break;
       }
       cm::toReflectance(CAL, counts, refl);
@@ -789,7 +792,7 @@ void loop() {
         jewelOff();
         screenOff();
       }
-      if (down) {
+      if (held) {
         setState(S_PEEK);
         screenOn();
         drawCharging(true);
@@ -805,7 +808,7 @@ void loop() {
       break;
 
     case S_LOW:
-      if (down) {                                      // hold to keep it on, as on the charging screen
+      if (held) {                                      // hold to keep it on, as on the charging screen
         setState(S_LOWVIEW);
         drawFooter(T_FOOT_PEEK);
         break;
@@ -832,8 +835,11 @@ void loop() {
       // Light sleep; wakes on the button or every 2 s to check the battery. A resting LiPo
       // creeps back up by itself after the load is removed, so the "rising = charging" baseline
       // is taken only after 60 s asleep.
-      lightNap();
-      if (digitalRead(PIN_BTN) == LOW) {
+      if (ignoreUntilRelease) {                        // still held since before the message, so it would wake
+        if (now - lastBattery < 2000) break;           // the XIAO at once: stay awake, but keep checking
+        lastBattery = now;
+      } else lightNap();
+      if (!ignoreUntilRelease && digitalRead(PIN_BTN) == LOW) {
         delay(40);                                     // let the 5 ms button sampler register the press
         prevDown = buttonDown;
         if (buttonDown) {                              // held: show the screen until release

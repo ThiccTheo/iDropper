@@ -4,12 +4,19 @@ How the calibration sketch behaves: its states, every screen, and the reasoning 
 drawn on the [calibration screen sheet](calibrate-screens.png), numbered as in the [table](#screens) below.
 All on-screen text lives in [`ui_text.h`](../firmware/calibrate/ui_text.h).
 
-The sketch follows the [main firmware](states.md): the same terms, layout, colors and button. The header
-shows the screen name and how many patches are done, the footer says what the button does, and the outlined box between
-them says what is happening.
+The sketch follows the [main firmware](states.md): the same terms, layout, colors and button. The header says what is
+happening and how many patches are done. The footer says what the button does, or what is wrong. Between them are the
+chart, then the patch's color with your measurement beside it.
 
-**Keep the computer connected from start to finish.** It powers the session and receives the result through the Serial
-Monitor. That is why the sketch has no battery, charging or sleep screens.
+**The button does two things.** On a patch, holding it measures, as often as you like, and a press (under half a second)
+moves on. On the results, which are the finish, any press redoes the worst patch.
+
+**The count is what is done.** It goes up when a reading counts and down when that patch is measured again, so it always
+matches the filled patches. At 24/24, the results are one press away.
+
+**It only works while a computer is connected.** The computer powers the session and receives the results through the
+Serial Monitor. Unplug it and everything pauses, the mirror image of the main firmware, which stops measuring while it
+is plugged in.
 
 ## State diagram
 
@@ -23,19 +30,16 @@ stateDiagram-v2
     STARTUP --> RESULT: all 24 measured
     STARTUP --> NO_SENSOR: patches left, no sensor
 
-    READY --> PRESSED: pressed
-    PRESSED --> MEASURING: released
-    PRESSED --> READY: held, back one patch
-    PRESSED --> RESULT: held, redo cancelled
-    MEASURING --> READY: next patch, or rejected
-    MEASURING --> RESULT: last patch, or sensor lost in a redo
-    MEASURING --> NO_SENSOR: sensor lost
-    NO_SENSOR --> READY: sensor responds
+    READY --> MEASURING: held
+    MEASURING --> READY: released
+    READY --> RESULT: pressed, all 24 done or a redo cancelled
+    RESULT --> READY: pressed, redo the worst patch
 
-    RESULT --> RESULT_PRESSED: pressed
-    RESULT_PRESSED --> RESULT: released
-    RESULT_PRESSED --> READY: held, redo or start over
-    RESULT_PRESSED --> NO_SENSOR: held, start over with no sensor
+    MEASURING --> NO_SENSOR: sensor lost
+    READY --> NO_SENSOR: held, no sensor
+    RESULT --> NO_SENSOR: pressed, no sensor
+    NO_SENSOR --> READY: sensor responds
+    NO_SENSOR --> RESULT: pressed, during a redo
 
     READY --> IDLE: 2 min
     RESULT --> IDLE: 2 min
@@ -45,81 +49,111 @@ stateDiagram-v2
     IDLE --> NO_SENSOR: pressed
 ```
 
+A missing computer pauses all of it:
+
+```mermaid
+stateDiagram-v2
+    state "any state above" as ACTIVE
+    STARTUP --> DISCONNECTED: no computer
+    ACTIVE --> DISCONNECTED: computer unplugged
+    DISCONNECTED --> ACTIVE: computer connected
+    DISCONNECTED --> VIEW: pressed
+    VIEW --> DISCONNECTED: released
+    VIEW --> ACTIVE: computer connected
+```
+
 ## Inputs
 
 What every input does in every state. A dash means it is ignored.
 
-| State | Press | Release | Hold 1 s | 2 min without input | Sensor responds again |
+| State | Press (under 0.5 s) | Hold | Release after a hold | 2 min without input | Sensor responds again |
 |---|---|---|---|---|---|
-| STARTUP | – | – | still held when it closes: discards saved progress, READY | – | – |
-| READY | PRESSED | – | – | IDLE | – |
-| PRESSED | – | MEASURING | back one patch: READY. While redoing: cancels, RESULT. On the first patch: – | – | – |
-| MEASURING | – | – | – | – | – |
-| NO_SENSOR | – | – | – | IDLE | READY |
-| RESULT | RESULT_PRESSED | – | – | IDLE | – |
-| RESULT_PRESSED | – | prints, RESULT | redo the worst patch: READY, or RESULT with no sensor. With no result: start over, READY, or NO_SENSOR with no sensor | – | – |
-| IDLE | back to the state it dimmed from | – | – | – | stays dimmed; the next press opens READY |
+| STARTUP | – | still held when it closes: discards saved progress, READY | – | – | – |
+| READY | measured: next patch, or RESULT at 24/24. A wrong color: counts it, then the same. In a redo: puts the old reading back, RESULT. Otherwise a reminder to hold | MEASURING, or NO_SENSOR if it doesn't respond | – | IDLE | – |
+| MEASURING | – | keeps measuring, for any length of time | green: it counts. Otherwise it doesn't. READY either way | – | – |
+| NO_SENSOR | in a redo: puts the old reading back, RESULT. Otherwise – | as a press | – | IDLE | READY |
+| RESULT | redo: READY, or NO_SENSOR | as a press | – | IDLE | – |
+| IDLE | back to the state it dimmed from | as a press | – | – | stays dimmed; the next press opens READY |
+| DISCONNECTED | VIEW | VIEW, for as long as it is held | display off | display off after 10 s | – |
 
-A press that has already done something, such as waking the screen or going back, counts for nothing more until the
-button is released. MEASURING ends by itself after about 2 seconds, or up to 6 on the first patch.
+Unplugging the computer leads to DISCONNECTED from every state. Plugging it back in returns to the same screen, awake. A
+measurement that was in progress doesn't count, and results print again.
+
+A hold counts only on the screen where it started. If the screen changes for another reason, such as waking up, the
+sensor coming back or the results opening, it does nothing more until the button is released.
 
 ## Screens
 
 | # | Screen | State | Button | Leaves when |
 |---|---|---|---|---|
 | **Startup** | | | | |
-| 1 | Startup | STARTUP | held until it closes → start over (only offered with progress saved) | after 2 s |
-| **Measuring** | | | | |
-| 2 | Ready | READY | press → 3 | press; 2 min → 22 |
-| 3 | Button held | PRESSED | release → 4; hold 1 s → 7, or 14 or 15 while redoing | release, or held 1 s |
-| 4 | Measuring | MEASURING | – | reading done |
-| 5 | Measured | READY | press → 3; hold → 7 | press; 2 min → 22 |
-| 6 | Wrong patch? | READY | hold → 7; press → 3 if the patch was right | press; 2 min → 22 |
-| 7 | Once more (went back, or redoing the worst patch) | READY | press → 3; hold → 7, or 14 or 15 while redoing | press; 2 min → 22 |
-| 8 | It moved | READY | press → 3; hold → 7 | press; 2 min → 22 |
-| 9 | No white found (first patch only) | READY | press → 3 | press; 2 min → 22 |
-| 10 | Too much light | READY | press → 3; hold → 7 | press; 2 min → 22 |
-| 11 | Was White right? | READY | press → 3; hold → 7 | press; 2 min → 22 |
-| 12 | Sensor not found | NO_SENSOR | – | sensor responds → 13 (retried every 2 s); 2 min → 22 |
-| 13 | Sensor found | READY | press → 3; hold → 7 | press; 2 min → 22 |
-| **Result** | | | | |
-| 14 | Calibrated | RESULT | press → 17; hold → redo the worst patch, 7 | press; 2 min → 22 |
-| 15 | Check it (worst patch over dE 15) | RESULT | press → 17; hold → redo the worst patch, 7 | press; 2 min → 22 |
-| 16 | No result (the greys don't step from white to black) | RESULT | press → 18; hold → start over | press; 2 min → 22 |
-| 17 | Button held on a result | RESULT_PRESSED | release → prints, 19 or 20; hold 1 s → 7, or 21 with no sensor | release, or held 1 s |
-| 18 | Button held on no result | RESULT_PRESSED | release → 16; hold 1 s → start over, 2, or 12 with no sensor | release, or held 1 s |
-| 19 | Printed | RESULT | same as 14 or 15 | press; 2 min → 22 |
-| 20 | Not printed (earlier printouts are still unread) | RESULT | same as 14 or 15 | press; 2 min → 22 |
-| 21 | No sensor to redo with | RESULT | same as 14 or 15 | press; 2 min → 22 |
-| **Idle** | | | | |
-| 22 | Idle | IDLE | first press only wakes | press |
+| 1 | Startup | STARTUP | held until it closes → start over (only offered with progress saved) | after 2 s → 2, 12, 13 or 14; no computer → 15 |
+| **Calibrating** | | | | |
+| 2 | Calibrating | READY | hold → 3; press → 8, or back to the results in a redo | button; 2 min → 7 |
+| 3 | Measuring | MEASURING | release → 8 | steady for 2 s → 4, 10 or 11; outside light → 9; sensor lost → 12 |
+| 4 | Measured: still holding | MEASURING | release → it counts, 5 or 6 | release; tip moves → 3 |
+| 5 | Measured | READY | press → next patch, 2; hold → 3 | button; 2 min → 7 |
+| 6 | Measured: all 24 | READY | press → results, 13 or 14; hold → 3 | button; 2 min → 7 |
+| 7 | Idle | IDLE | first press only wakes | press |
+| **Failed** | | | | |
+| 8 | Too early | READY | hold → 3 | button; 2 min → 7 |
+| 9 | Too bright | MEASURING, then READY once released | hold → 3 | light blocked → 3; 2 min → 7 |
+| 10 | Wrong patch | MEASURING, then READY once released (on the grey before it, if this one isn't darker) | hold → 3; press → counts it and moves on (colors only) | button; 2 min → 7 |
+| 11 | Wrong White | MEASURING, then READY on White once released | hold → 3 | button; 2 min → 7 |
+| 12 | Sensor not found | NO_SENSOR | only in a redo: press → back to the results | sensor responds → 2 (retried every 2 s); 2 min → 7 |
+| **Results** | | | | |
+| 13 | Calibrated | RESULT | press → redo, 2 | press; 2 min → 7 |
+| 14 | Failed (the worst patch is over dE 15) | RESULT | press → redo, 2 | press; 2 min → 7 |
+| **Disconnected** | | | | |
+| 15 | Disconnected | DISCONNECTED | hold → 16 | computer connected → the screen it came from; 10 s → 17 |
+| 16 | Disconnected: view | VIEW | release → 17 | release; computer connected → the screen it came from |
+| 17 | Disconnected: display off | DISCONNECTED | hold → 16 | computer connected → the screen it came from |
+
+**Redoing a patch** has no screens of its own. It takes the patch out of the set, so the count drops to 23/24, and the
+same screens follow.
+
+**Colors** mean the same as in the main firmware: yellow is in progress, green is done, and red is a problem.
+
+**The Jewel** lights up in a patch's own color once its reading counts, and in the worst patch's color on the results.
+It dims with the screen. Everywhere else it is off, so if it stays off when you let go, the reading didn't count.
 
 ## Robustness
 
 - Progress is saved after every patch, so a reset or a loose cable loses nothing. A saved session that is corrupt is
   discarded.
 - Starting over takes a button held until the startup screen closes, so a stray tap can't discard a session.
-- Measuring starts on release, so the press can't tilt the tip.
-- A reading is rejected if the tip moved or outside light reached the sensor.
-- White can't be checked by itself, because everything else is measured against it. If a later patch turns out brighter
-  than White, or Neutral 8 isn't darker, the sketch says so and going back leads to White.
-- The reading appears beside the card's color. "Wrong patch?" warns when another patch fits it much better, or when a grey
-  isn't darker than the one before it.
-- Redoing the worst patch replaces nothing until the new reading is in. Holding the button again, a reset or a lost sensor
-  all lead back to the finished set.
-- White sets the sensor's gain. Redoing it later keeps that gain, so the other 23 readings stay valid.
+- A reading counts once 6 in a row agree, which takes about 2 seconds. Holding longer keeps averaging the newest 6. If
+  the tip moves, the 2 seconds start again.
+- Letting go can nudge the tip, so the reading taken at that moment is skipped, and the last steady average counts if it
+  is under a second old.
+- White can't be checked by itself, because everything else is measured against it. If the grey after it doesn't fit, or
+  a later grey is brighter, White was measured on the wrong patch, and the sketch goes back to it.
+- A grey has to be darker than the one before it. If it isn't, either could be the wrong one, so the sketch goes back to
+  the earlier one. It can't be too dark either, which catches most readings with the tip off the chart. These checks
+  can't be skipped, so the readings can always be fitted. On the darkest greys, stray light can hide a mistake, and then
+  the results show it instead.
+- A color is "Wrong patch" when another patch fits it much better. Before there is a matrix, that can be a mistake, so a
+  press accepts it.
+- Only the results show dE. Before all 24 patches are in, even a perfect reading would show a large one.
+- Redoing starts with the worst patch, then offers the next worst, so one patch that can't get better doesn't block the
+  others. The newest reading always counts, not the best one: picking lucky readings would make the score meaningless.
+- Until a redone patch is measured, the finished set stays in flash. A press, a reset or a lost sensor all lead back to
+  it.
+- White sets the sensor's gain, which is saved together with its reading. Redoing it from the results keeps that gain,
+  so the other 23 readings stay valid.
 - If the sensor stops responding, the session waits and continues on the same patch.
 - Near-infrared is only displayed. If the LED gives too little of it to measure, the calibration does without it.
 - Moving between patches redraws only what changed, straight over the old, so nothing flickers.
-- Closing the Serial Monitor can't stall the sketch. A printout waits in memory until it is read, and the sketch says so
-  instead of printing one that would be cut short.
+- The results print by themselves, after every redo too. Closing the Serial Monitor can't stall the sketch: printouts
+  wait in memory until they are read, and a new one waits until there is room for all of it, so none is cut short.
 - A finished calibration clears the main firmware's saved color, which was measured with the previous one.
 
 ## Compromises
 
-- **The result has to be copied by hand.** The main firmware compiles it in, so it can't be lost or go missing on the
-  device. The cost is one copy and one more upload.
-- **Nothing protects the battery.** On battery power the screen dims but never sleeps, so don't leave it running
-  unplugged.
-- **"Wrong patch?" is only a warning.** Before there is a matrix, a correct reading can be some way off, so the sketch
-  never refuses one.
+- **Calibration is a separate sketch.** It is done once, so the main firmware stays as simple as possible: hold to
+  measure, and nothing else. Being on USB the whole time also spares the sketch every battery screen.
+- **The results have to be copied by hand.** The main firmware compiles them in, so they can't be lost or go missing on
+  the device. The cost is one copy and one more upload.
+- **Disconnected is not off.** The screen turns off, but the processor stays awake to notice the computer, so turn the
+  power switch off if you can't connect it soon.
+- **A wall charger counts as disconnected.** It can't receive the results.

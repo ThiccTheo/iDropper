@@ -14,12 +14,12 @@
 #define T_SPLASH_2          "Designed by Theo Lee"
 
 // Color screens
-#define T_CAPTURED          "CAPTURED"
+#define T_MEASURED          "MEASURED"
 #define T_MEASURING         "MEASURING"
 #define T_FAILED            "FAILED"
 #define T_MATCH_FMT         "Match dE %.1f"
-#define T_FOOT_CAPTURED     "Hold button to measure"
-#define T_FOOT_MEASURING    "Release button to capture"
+#define T_FOOT_MEASURED     "Hold button to measure"
+#define T_FOOT_MEASURING    "Release button to finish"
 #define T_FOOT_WAKE         "Press button to wake"
 #define T_WARN_BRIGHT       "Too bright: block outside light"
 #define T_WARN_NO_SURFACE   "No surface: set tip flush"

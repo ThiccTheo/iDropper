@@ -1,82 +1,63 @@
 // Every piece of text the calibration sketch shows, in one place.
 // tools/make_screens.py reads this file, so the screen renders always match the sketch.
 //
-// Same terms and layout as the main firmware: "button", "tip" (the sensor end). Header = screen name + progress. Footer = what the button does right now.
-// Limits: footer <= 33 chars. Header <= 13. Status title <= 16. Size-1 text wraps at 36 (32 in the status box).
+// Layout and style follow the main firmware: the header says what is happening, the footer what the
+// button does or what is wrong. Start with the action, one idea per line, no periods or commas, a colon
+// only for "problem: fix". Names are in title case.
+// Limits: titles <= 13 characters, footers <= 34, body lines <= 36 (18 at double size).
 #pragma once
 
 // Startup
 #define T_SPLASH_1          "iDropper"
-#define T_SPLASH_2          "ColorChecker calibration"
-#define T_FOOT_SPLASH       "Hold now to start over"         // only when there is progress to discard
+#define T_SPLASH_2          "ColorChecker Classic calibration"
+#define T_FOOT_SPLASH       "Hold button to start over"      // only when there is progress to discard
 
-// Measuring
-#define T_CAL_TITLE         "CALIBRATE"
+// Titles
+#define T_CALIBRATING       "CALIBRATING"
+#define T_MEASURING         "MEASURING"
+#define T_MEASURED          "MEASURED"
+#define T_CALIBRATED        "CALIBRATED"
+#define T_FAILED            "FAILED"
+
+// Patch
 #define T_COUNT_FMT         "%d/%d"
-#define T_CAL_POSITION_FMT  "Row %d, patch %d from the left"
-#define T_CAL_NOTE          "Lay the card with Dark skin at the top left. Set the tip flat inside the framed patch."
-#define T_CAL_CARD          "Card"
-#define T_CAL_READING       "Reading, so far"
-#define T_CHIP_READY_T      "Ready"
-#define T_CHIP_READY_S      "Waiting for the button."
-#define T_CHIP_PRESSED_T    "Release"
-#define T_CHIP_PRESSED_S    "Measuring starts on release."
-#define T_CHIP_MEAS_T       "Measuring"
-#define T_CHIP_MEAS_S       "Hold still for a moment."
-#define T_CHIP_DONE_T       "Measured"
-#define T_CHIP_DONE_S_FMT   "%s saved. Now do %s."
-#define T_CHIP_WRONG_T      "Wrong patch?"
-#define T_CHIP_WRONG_S_FMT  "That didn't look like %s."
-#define T_CHIP_AGAIN_T      "Once more"
-#define T_CHIP_AGAIN_S      "Measure this patch again."
-#define T_CHIP_MOVED_T      "It moved"
-#define T_CHIP_MOVED_S      "Hold the tip still and press again."
-#define T_CHIP_DARK_T       "No white found"
-#define T_CHIP_DARK_S       "Place the tip flat on the white patch and press again."
-#define T_CHIP_BRIGHT_T     "Too much light"
-#define T_CHIP_BRIGHT_S     "Shade the tip from bright light and press again."
-#define T_CHIP_OVER_T       "Was White right?"
-#define T_CHIP_OVER_S       "This is brighter than White was. Hold to go back to White."
-#define T_CHIP_OVER_REDO_S  "This is brighter than White was. Is it the framed patch?"
-#define T_CHIP_NOSENSOR_T   "Sensor not found"
-#define T_CHIP_NOSENSOR_S   "Check the sensor wiring. Retrying automatically."
-#define T_CHIP_FOUND_T      "Sensor found"
-#define T_CHIP_FOUND_S      "Ready to calibrate."
-#define T_FOOT_CAL_PRESS    "Press and release to measure"
-#define T_FOOT_CAL_BACK     "Press: measure. Hold: go back"
-#define T_FOOT_CAL_RELEASE  "Release to measure"
-#define T_FOOT_CAL_RELBACK  "Release: measure. Hold: go back"
-#define T_FOOT_CAL_WAIT     "Hold still"
-#define T_FOOT_CAL_NONE     "Waiting for the sensor"
+#define T_PATCH             "Patch"
+#define T_MEASUREMENT       "Measurement"
+#define T_POSITION_FMT      "Row %d Column %d"
+#define T_TOP_LEFT          " at chart top left"             // after the position, on the corner patches
+#define T_TOP_RIGHT         " at chart top right"
+#define T_BOTTOM_LEFT       " at chart bottom left"
+#define T_BOTTOM_RIGHT      " at chart bottom right"
 
-// Result
-#define T_RES_TITLE         "CALIBRATED"
-#define T_RES_BAD_TITLE     "CHECK IT"
-#define T_RES_NONE_TITLE    "NO RESULT"
-#define T_RES_ERROR_FMT     "Error: dE %.1f"
-#define T_RES_ERROR_NOTE    "Average over the 24 patches"
-#define T_RES_NONE          "Can't calibrate"
-#define T_RES_NONE_NOTE     "These readings don't fit the card"
-#define T_CHIP_GOOD_T       "Ready to copy"
-#define T_CHIP_GOOD_S_FMT   "Worst patch: %s, dE %.1f."
-#define T_CHIP_BAD_T        "Redo a patch"
-#define T_CHIP_BAD_S_FMT    "%s is far off: dE %.1f."
-#define T_CHIP_NONE_T       "Start over"
-#define T_CHIP_NONE_S       "The bottom row must step from white to black."
-#define T_CHIP_PRINT_T      "Release"
-#define T_CHIP_PRINT_S      "It prints on release."
-#define T_CHIP_KEEP_T       "Keep holding"
-#define T_CHIP_KEEP_S       "This discards all 24 readings."
-#define T_CHIP_PRINTED_T    "Printed"
-#define T_CHIP_PRINTED_S    "Copy it from the Serial Monitor."
-#define T_CHIP_UNREAD_T     "Not printed"
-#define T_CHIP_UNREAD_S     "Open the Serial Monitor, then press again."
-#define T_CHIP_REDO_S       "Can't redo it. Check the wiring, then hold again."
-#define T_RES_NOTE          "Open the Serial Monitor, press the button to print, and save it as firmware/idropper/calibration.h."
-#define T_RES_BAD_NOTE      "Hold the button to measure the framed patch again. If that doesn't help, start over: hold the button during startup."
-#define T_RES_NONE_HELP     "Lay the card with Dark skin at the top left and White at the bottom left."
-#define T_FOOT_RES          "Press: print. Hold: redo worst"
-#define T_FOOT_RES_RELEASE  "Release: print. Hold: redo worst"
-#define T_FOOT_RES_NONE     "Hold to start over"
+// Footers
+#define T_FOOT_HOLD         "Hold button to measure"
+#define T_FOOT_KEEP         "Keep holding until measured"
+#define T_FOOT_FINISH       "Release button to finish"
+#define T_FOOT_NEXT         "Press button for next patch"
+#define T_FOOT_RESULTS      "Press button for results"
+#define T_FOOT_WAKE         "Press button to wake"
 
-#define T_FOOT_WAKE         "Press to wake"
+// Footers that say what is wrong
+#define T_ERR_EARLY         "Too early: hold until measured"
+#define T_ERR_BRIGHT        "Too bright: block outside light"
+#define T_ERR_PATCH         "Wrong patch: measure again"
+#define T_ERR_WHITE         "Wrong White: measure White again"
+#define T_ERR_SENSOR        "Sensor not found: check wiring"
+
+// Results
+#define T_AVERAGE_FMT       "Average dE %.1f"
+#define T_WORST_FMT         "Worst patch: %s"
+#define T_WORST_DE_FMT      "dE %.1f"
+#define T_GOOD_1            "Copy results from USB Serial Monitor"
+#define T_GOOD_2            "Save as calibration.h"
+#define T_BAD_1             "Set tip flush on framed patch"
+#define T_BAD_2             "If still failing: restart and hold"
+#define T_FOOT_REDO_FMT     "Press button to redo %s"
+
+// No computer connected
+#define T_DISCONNECTED      "DISCONNECTED"
+#define T_USB_NOTE          "Connect USB to calibrate"
+#define T_USB_SAVED         "Calibration progress saved"
+#define T_USB_NEXT          "If no USB: turn power switch OFF"
+#define T_FOOT_OFF_FMT      "Display off in %d s"            // live countdown
+#define T_FOOT_PEEK         "Release button to sleep"        // while held

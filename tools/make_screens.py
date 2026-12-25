@@ -22,7 +22,7 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "docs")
 # All screen text comes from each program's ui_text.h, so the renders can't drift from it.
 def ui_text(program):
     with open(os.path.join(FIRMWARE, program, "ui_text.h"), encoding="utf-8") as fh:
-        return {m.group(1): m.group(2).replace('\\"', '"')
+        return {m.group(1): m.group(2).replace('\\"', '"').replace("\\n", "\n")
                 for m in re.finditer(r'#define\s+(T_\w+)\s+"((?:[^"\\]|\\.)*)"', fh.read())}
 
 
@@ -127,7 +127,7 @@ def color_of(refl):
 TEAL = color_of([0.10, 0.12, 0.20, 0.38, 0.55, 0.47, 0.44, 0.17, 0.08, 0.07, 0.12, 0.30])
 RED_SCAN = color_of([0.08, 0.03, 0.02, 0.02, 0.02, 0.02, 0.02, 0.24, 0.95, 0.95, 0.95, 0.95])   # a two-line name
 PURPLE = color_of([0.30, 0.34, 0.33, 0.24, 0.12, 0.10, 0.10, 0.16, 0.28, 0.38, 0.46, 0.55])
-YELLOW_SCAN = color_of([0.06, 0.06, 0.08, 0.16, 0.58, 0.74, 0.76, 0.80, 0.82, 0.83, 0.84, 0.85])
+YELLOW_SCAN = color_of([0.02, 0.02, 0.11, 0.48, 0.92, 1.00, 1.00, 1.00, 0.97, 0.96, 0.96, 0.96])   # one word, longer than a line
 SKY = color_of([0.45, 0.58, 0.70, 0.72, 0.60, 0.48, 0.46, 0.34, 0.30, 0.32, 0.38, 0.50])
 BROWN = color_of([0.05, 0.05, 0.05, 0.03, 0.02, 0.06, 0.11, 0.18, 0.20, 0.21, 0.21, 0.23])       # a name that has to break at its hyphen
 assert color_of([1.0] * 12)["rgb"] == (255, 255, 255)   # a perfect white must come out white
@@ -184,6 +184,9 @@ class Screen:
     def circle(self, cx, cy, r, fill=None, stroke=None):
         self.el.append(f'<circle cx="{cx + 0.5}" cy="{cy + 0.5}" r="{r}" fill="{fill or "none"}" stroke="{stroke or "none"}"/>')
 
+    def polygon(self, points, fill):
+        self.el.append(f'<polygon points="{" ".join(f"{x},{y}" for x, y in points)}" fill="{fill}"/>')
+
     @staticmethod
     def width(s, size):
         return len(s) * 6 * size - size
@@ -237,11 +240,11 @@ def header(s, label, color, v):
     s.rect(12, 28, 216, 1, LINE)
 
 
-def footer(s, t, color=LIGHT, x=18):   # the calibration sketch still has the button at 20
+def footer(s, t, color=LIGHT):
     s.rect(0, 292, 240, 28, FOOT_BG)
-    s.circle(x, 305, 6, stroke=color)
-    s.circle(x, 305, 2, fill=color)
-    s.text(x + 14, 302, t, 1, color)
+    s.circle(18, 305, 6, stroke=color)
+    s.circle(18, 305, 2, fill=color)
+    s.text(32, 302, t, 1, color)
 
 
 def spectrum(s, refl):
@@ -255,7 +258,7 @@ def spectrum(s, refl):
 
 def color_screen(c, live, v=3.94, foot=None, title=None, title_color=None):
     s = Screen()
-    header(s, title or (T["T_MEASURING"] if live else T["T_CAPTURED"]), title_color or (YELLOW if live else GREEN), v)
+    header(s, title or (T["T_MEASURING"] if live else T["T_MEASURED"]), title_color or (YELLOW if live else GREEN), v)
     r, g, b = c["rgb"]
     s.rect(12, 38, 216, 104, "#%02x%02x%02x" % (r, g, b), rx=8)
     s.frame(12, 38, 216, 104, LINE, rx=8)
@@ -265,7 +268,7 @@ def color_screen(c, live, v=3.94, foot=None, title=None, title_color=None):
     s.text(12, 212, "RGB %u %u %u" % (r, g, b), 1, LIGHT)
     s.right(228, 212, "L*a*b* %d %d %d" % (round(c["L"]), round(c["a"]), round(c["b"])), 1, LIGHT)
     spectrum(s, c["refl"])
-    footer(s, foot or (T["T_FOOT_MEASURING"] if live else T["T_FOOT_CAPTURED"]))
+    footer(s, foot or (T["T_FOOT_MEASURING"] if live else T["T_FOOT_MEASURED"]))
     return s
 
 
@@ -279,7 +282,7 @@ def splash(text, foot=None):
     for i in range(11):
         s.rect(44 + i * 14, 171, 12, 4, "#%02x%02x%02x" % wavelength_rgb(BANDS[i][0]))
     s.centered(187, text["T_SPLASH_2"], 1, GREY)
-    if foot: footer(s, foot, GREY, 20)
+    if foot: footer(s, foot)
     return s
 
 
@@ -300,7 +303,7 @@ def notes(s, what, switch, after):
 def charging(v, peek):
     s = Screen()
     pct, full = pct_of(v), v >= 4.15
-    header(s, T["T_CHG_FULL_TITLE"] if full else T["T_CHG_TITLE"], lerp_rg(pct), v)
+    header(s, T["T_CHG_FULL_TITLE"] if full else T["T_CHG_TITLE"], GREEN if full else YELLOW, v)
     big_battery(s, pct, lerp_rg(pct), battery_outline(pct))
     s.centered(154, f"{pct}%", 3, WHITE)
     notes(s, "T_CHG_FULL_NOTE" if full else "T_CHG_NOTE", "T_CHG_FULL_SWITCH" if full else "T_KEEP_ON", "T_CHG_NEXT")
@@ -325,17 +328,17 @@ def off():
 
 
 # ---------------- calibration screens ----------------
-# The card (names and published L*a*b*, D50) comes from fit.h.
+# The chart (names and published L*a*b*, D50) comes from fit.h.
 with open(os.path.join(FIRMWARE, "calibrate", "fit.h"), encoding="utf-8") as fh:
-    CARD = [(m[0], [float(v) for v in m[1:]]) for m in
+    CHART = [(m[0], [float(v) for v in m[1:]]) for m in
             re.findall(r'\{"([^"]+)", ([-\d.]+)f, ([-\d.]+)f, ([-\d.]+)f\}', fh.read())]
-assert len(CARD) == 24
+assert len(CHART) == 24
 WHITE_PATCH, ORDER = 18, list(range(18, 24)) + list(range(18))
 
 
-def card_rgb(patch):
+def chart_rgb(patch):
     """Same as fit.h's targetXYZ: D50 L*a*b* to XYZ, then to D65 with the Bradford transform."""
-    L, a, b = CARD[patch][1]
+    L, a, b = CHART[patch][1]
     fy = (L + 16) / 116
     x, y, z = (w * (t ** 3 if t ** 3 > 216 / 24389 else (116 * t - 16) * 27 / 24389)
                for w, t in zip((0.96422, 1.0, 0.82521), (fy + a / 500, fy, fy - b / 200)))
@@ -346,42 +349,60 @@ def card_rgb(patch):
 
 def reading_rgb(patch):
     """An example of an uncorrected reading: the patch's color, a little washed out."""
-    rgb = card_rgb(patch)
+    rgb = chart_rgb(patch)
     return [round(0.85 * c + 0.15 * sum(rgb) / 3) for c in rgb]
 
 
-def calibrate(chip, sub, color, foot, patch=None, done=0, last=None, read=None, title="T_CAL_TITLE",
-              title_color=YELLOW, error=None, note=None, framed=None):
-    """sub: the text itself, since some of it is formatted. patch: the patch being asked for, or None on the result screens. done: how many are measured."""
+CORNERS = {0: "T_TOP_LEFT", 5: "T_TOP_RIGHT", 18: "T_BOTTOM_LEFT", 23: "T_BOTTOM_RIGHT"}
+
+
+def chart(title, color, foot, done, framed):
+    """What every calibration screen shares: header, footer, and the chart. done: how many are measured."""
     s = Screen()
-    measured = ORDER[:done]
-    s.text(12, 7, C[title], 2, title_color)
+    s.text(12, 7, C[title], 2, color)
     s.right(228, 10, C["T_COUNT_FMT"] % (done, 24), 1, LIGHT)
     s.rect(12, 28, 216, 1, LINE)
     for p in range(24):
-        x, y, c = 12 + p % 6 * 36, 34 + p // 6 * 23, hex_of(card_rgb(p))
-        if p in measured: s.rect(x + 4, y + 4, 28, 15, c)
-        else: s.frame(x + 4, y + 4, 28, 15, c)
-        if p == (framed if patch is None else patch):
-            s.frame(x, y, 36, 23, WHITE)
-            s.frame(x + 1, y + 1, 34, 21, WHITE)
-    if patch is not None:
-        s.text(12, 132, CARD[patch][0], 2, WHITE)
-        s.text(12, 151, C["T_CAL_POSITION_FMT"] % (patch // 6 + 1, patch % 6 + 1), 1, GREY)
-    else:
-        s.text(12, 132, C["T_RES_NONE"] if error is None else C["T_RES_ERROR_FMT"] % error, 2, WHITE)
-        s.text(12, 151, C["T_RES_NONE_NOTE" if error is None else "T_RES_ERROR_NOTE"], 1, GREY)
-    if last is not None:
-        s.rect(12, 240, 106, 32, hex_of(card_rgb(last)))
-        s.rect(122, 240, 106, 32, hex_of(reading_rgb(last if read is None else read)))
-        s.text(12, 277, C["T_CAL_CARD"], 1, GREY)
-        s.text(122, 277, C["T_CAL_READING"], 1, GREY)
-    else:
-        s.wrapped(12, 244, 216, C[note or "T_CAL_NOTE"], 1, GREY, 4)
-    s.frame(12, 166, 216, 66, color, rx=8)
-    s.text(24, 178, C[chip], 2, color)
-    s.wrapped(24, 200, 192, sub, 1, LIGHT, 2)
-    footer(s, C[foot], x=20)
+        x, y, c = 12 + p % 6 * 37, 38 + p // 6 * 23, hex_of(chart_rgb(p))
+        if p in ORDER[:done]: s.rect(x, y, 31, 17, c)
+        else: s.frame(x, y, 31, 17, c)
+        if p == framed:
+            s.frame(x - 3, y - 3, 37, 23, WHITE)
+            s.frame(x - 2, y - 2, 35, 21, WHITE)
+    footer(s, foot)
+    return s
+
+
+def patch_screen(title, color, foot, n, read=None, counted=False):
+    """Asks for the patch after the first n. read: the patch whose color the measurement shows, if any."""
+    p = ORDER[n]
+    s = chart(title, color, C[foot], n + counted, p)
+    for x, square, shown in ((13, 113, p), (120, 120, read)):
+        if shown is None: continue
+        c = hex_of(chart_rgb(p) if x == 13 else reading_rgb(shown))
+        s.rect(x, 139, 107, 82, c, 7)
+        s.rect(square, 139, 7, 82, c)
+    s.frame(12, 138, 216, 84, LINE, 8)
+    for x, label in ((66, "T_PATCH"), (174, "T_MEASUREMENT")): s.text(x - len(C[label]) * 3, 228, C[label], 1, GREY)
+    s.text(12, 248, CHART[p][0], 2, WHITE)
+    s.text(12, 271, C["T_POSITION_FMT"] % (p // 6 + 1, p % 6 + 1) + C.get(CORNERS.get(p), ""), 1, GREY)
+    return s
+
+
+def results(errors):
+    """The results for these 24 errors (dE), in chart order."""
+    worst = errors.index(max(errors))
+    bad = errors[worst] > 15
+    s = chart("T_FAILED" if bad else "T_CALIBRATED", RED if bad else GREEN, C["T_FOOT_REDO_FMT"] % CHART[worst][0], 24, worst)
+    s.text(12, 134, C["T_AVERAGE_FMT"] % (sum(errors) / 24), 2, WHITE)
+    s.text(12, 155, C["T_WORST_FMT"] % CHART[worst][0], 1, GREY)
+    s.right(228, 155, C["T_WORST_DE_FMT"] % errors[worst], 1, GREY)
+    for p, e in enumerate(errors):
+        h = max(1, round(74 * e / errors[worst]))
+        s.rect(12 + 9 * p, 250 - h, 7, h, hex_of(chart_rgb(p)))
+    s.rect(12, 250, 216, 1, LINE)
+    s.text(12, 260, C["T_BAD_1" if bad else "T_GOOD_1"], 1, LIGHT)
+    s.text(12, 274, C["T_BAD_2" if bad else "T_GOOD_2"], 1, GREY)
     return s
 
 
@@ -406,12 +427,12 @@ groups = [
      ["Connected to a computer → 9.", "Battery empty → 13.", "Otherwise → 2."], OFF),
   ]),
   ("Color", [
-    ("2. Captured", color_screen(TEAL, False, volts(72)), 1.0, "The last color you measured.",
-     ["Hold the button → 3.", "No input for 2 min → 4.", "Kept when you switch off."], (dome_color(TEAL["rgb"]), "captured color")),
+    ("2. Measured", color_screen(TEAL, False, volts(72)), 1.0, "The last color you measured.",
+     ["Hold the button → 3.", "No input for 2 min → 4.", "Kept when you switch off."], (dome_color(TEAL["rgb"]), "measured color")),
     ("3. Measuring", color_screen(RED_SCAN, True, volts(91)), 1.0, "About 3 readings a second while you hold the button.",
-     ["Release → color captured → 2."], (dome_color(RED_SCAN["rgb"]), "color being measured")),
+     ["Release → keeps the color → 2."], (dome_color(RED_SCAN["rgb"]), "color being measured")),
     ("4. Idle", color_screen(PURPLE, False, volts(58), foot=T["T_FOOT_WAKE"]), DIM,
-     "Dims after 2 min without input.", ["The first press only wakes it → 2.", "No input for 10 min → 5."], (dome_color(PURPLE["rgb"], 0.35), "captured color, dimmed")),
+     "Dims after 2 min without input.", ["The first press only wakes it → 2.", "No input for 10 min → 5."], (dome_color(PURPLE["rgb"], 0.35), "measured color, dimmed")),
     ("5. Asleep", off(), 1.0,
      "After 10 min without input the screen turns off, so a " + SW + " left on lasts days.",
      ["Press → wakes to the same screen.", "Battery empty → 13."], OFF),
@@ -422,8 +443,8 @@ groups = [
      "Almost no light comes back: the tip is in the air, or the surface is nearly pure black. The last good color stays.",
      ["Set the tip flush on the object → 3.", "Release → keeps the color shown → 2."], (dome_color(SKY["rgb"]), "last good color")),
     ("8. Failed: no sensor", failed_screen("T_FOOT_NO_SENSOR", BROWN, 12), 1.0,
-     "The sensor isn't responding. The captured color stays, and it keeps retrying.",
-     ["Check the sensor wiring.", "Sensor responds → 2.", "No input for 2 min → 4."], (dome_color(BROWN["rgb"]), "captured color")),
+     "The sensor isn't responding. The measured color stays, and it keeps retrying.",
+     ["Check the sensor wiring.", "Sensor responds → 2.", "No input for 2 min → 4."], (dome_color(BROWN["rgb"]), "measured color")),
   ]),
   ("Charging (computer USB)", [
     ("9. Charging", charging(volts(35), False), DIM,
@@ -447,74 +468,91 @@ groups = [
   ]),
 ]
 
-PATCH, NEXT = 6 + 8, 6 + 9                # how many are done in the example, and after one more
-P0, P1 = ORDER[PATCH], ORDER[NEXT]
-mid = dict(patch=P0, done=PATCH)
-good = dict(done=24, error=1.9, title="T_RES_TITLE", title_color=GREEN, note="T_RES_NOTE", framed=12)
-bad = dict(done=24, error=9.4, title="T_RES_BAD_TITLE", note="T_RES_BAD_NOTE", framed=13)
-none = dict(done=24, title="T_RES_NONE_TITLE", title_color=RED, note="T_RES_NONE_HELP")
-RETRY = ["Press and release → 4.", "No input for 2 min → 22."]
+def disconnected(n, view=False):
+    s = Screen()
+    count = C["T_COUNT_FMT"] % (n, 24)
+    s.text(12, 7, C["T_DISCONNECTED"], 2, RED)
+    s.right(228, 10, count, 1, LIGHT)
+    s.rect(12, 28, 216, 1, LINE)
+    s.circle(66, 110, 9, fill=RED)                                       # the USB symbol
+    s.rect(66, 108, 97, 4, RED)
+    s.polygon([(162, 100), (162, 121), (183, 110.5)], RED)
+    s.polygon([(86, 108), (104, 90), (108, 90), (108, 94), (90, 112), (86, 112)], RED)
+    s.polygon([(102, 108), (106, 108), (124, 126), (124, 130), (120, 130), (102, 112)], RED)
+    s.rect(104, 90, 28, 4, RED)
+    s.circle(134, 92, 6, fill=RED)
+    s.rect(120, 126, 20, 4, RED)
+    s.rect(138, 121, 13, 13, RED)
+    s.centered(154, count, 3, WHITE)
+    s.centered(196, C["T_USB_NOTE"], 1, LIGHT)
+    s.centered(213, C["T_USB_SAVED"], 1, LIGHT)
+    s.centered(230, C["T_USB_NEXT"], 1, GREY)
+    footer(s, C["T_FOOT_PEEK"] if view else C["T_FOOT_OFF_FMT"].replace("%d", "10"))
+    return s
+
+
+def dome(n, level=1.0):
+    p = ORDER[n]
+    return dome_color(chart_rgb(p), level), CHART[p][0] + (", dimmed" if level < 1 else "")
+
+
+HOLD = "Hold the button → 3."
+IDLE = "No input for 2 min → 7."
+GOOD = [1.2, 1.6, 2.0, 1.1, 2.4, 3.0, 2.8, 2.2, 1.9, 3.4, 1.7, 2.1, 6.1, 2.9, 3.3, 1.8, 2.6, 3.7, 0.8, 0.6, 0.9, 1.1, 1.4, 1.9]
+BAD = [9.1, 7.2, 6.0, 8.4, 5.1, 6.6, 12.0, 4.9, 8.8, 5.2, 9.9, 11.1, 7.0, 10.2, 6.4, 38.6, 7.7, 8.1, 3.1, 2.2, 2.6, 3.3, 4.0, 5.1]
 calibrate_groups = [
   ("Startup", [
     ("1. Startup", splash(C, C["T_FOOT_SPLASH"]), 1.0, "Shown for 2 s. The footer appears only when there is saved progress.",
-     ["Hold the button until it closes → starts over → 2.", "Patches left → 2, or 12 with no sensor.", "All 24 already measured → 14."]),
+     ["Hold the button until it closes → starts over → 2.", "Patches left → 2, or 12 with no sensor.", "All 24 already measured → 13 or 14.", "No computer → 15."], OFF),
   ]),
-  ("Measuring", [
-    ("2. Ready", calibrate("T_CHIP_READY_T", C["T_CHIP_READY_S"], LIGHT, "T_FOOT_CAL_PRESS", patch=WHITE_PATCH), 1.0,
-     "The framed patch is next. White comes first, because it sets the sensor's gain.",
-     ["Press → 3.", "No input for 2 min → 22."]),
-    ("3. Button held", calibrate("T_CHIP_PRESSED_T", C["T_CHIP_PRESSED_S"], YELLOW, "T_FOOT_CAL_RELBACK", **mid), 1.0,
-     "Measuring starts when you let go, so the press can't tilt the tip.",
-     ["Release → 4.", "Hold for 1 s → goes back one patch → 7.", "Redoing a patch: hold → cancels → 14 or 15."]),
-    ("4. Measuring", calibrate("T_CHIP_MEAS_T", C["T_CHIP_MEAS_S"], YELLOW, "T_FOOT_CAL_WAIT", **mid), 1.0,
-     "About 2 s, or up to 6 s on White.", ["Reading accepted → 5 or 6.", "Rejected → 8 to 11. No sensor → 12.", "Last patch → 14, 15 or 16."]),
-    ("5. Measured", calibrate("T_CHIP_DONE_T", C["T_CHIP_DONE_S_FMT"] % (CARD[P0][0], CARD[P1][0]), GREEN, "T_FOOT_CAL_BACK",
-                              patch=P1, done=NEXT, last=P0), 1.0,
-     "The card's color beside the reading, which isn't fully corrected yet.", ["Press → 3.", "No input for 2 min → 22."]),
-    ("6. Wrong patch?", calibrate("T_CHIP_WRONG_T", C["T_CHIP_WRONG_S_FMT"] % CARD[P0][0], YELLOW, "T_FOOT_CAL_BACK",
-                                  patch=P1, done=NEXT, last=P0, read=P1), 1.0,
-     "The reading fits another patch much better.", ["Hold → goes back to it → 7.", "It was the right patch: press → 3."]),
-    ("7. Once more", calibrate("T_CHIP_AGAIN_T", C["T_CHIP_AGAIN_S"], LIGHT, "T_FOOT_CAL_BACK", **mid), 1.0,
-     "After going back, or when redoing the worst patch.", RETRY),
-    ("8. It moved", calibrate("T_CHIP_MOVED_T", C["T_CHIP_MOVED_S"], RED, "T_FOOT_CAL_BACK", **mid), 1.0,
-     "The readings of this patch didn't agree with each other.", RETRY),
-    ("9. No white found", calibrate("T_CHIP_DARK_T", C["T_CHIP_DARK_S"], RED, "T_FOOT_CAL_PRESS", patch=WHITE_PATCH), 1.0,
-     "First patch only: the tip wasn't flat on White.", RETRY),
-    ("10. Too much light", calibrate("T_CHIP_BRIGHT_T", C["T_CHIP_BRIGHT_S"], RED, "T_FOOT_CAL_BACK", **mid), 1.0,
-     "Sunlight or a lamp is too bright for the sensor.", RETRY),
-    ("11. Was White right?", calibrate("T_CHIP_OVER_T", C["T_CHIP_OVER_S"], RED, "T_FOOT_CAL_BACK", patch=ORDER[1], done=1,
-                                      last=WHITE_PATCH), 1.0,
-     "This patch reflects more than White did, so White was measured on the wrong patch.",
-     ["Hold → goes back one patch → 7.", "Press and release → 4."]),
-    ("12. Sensor not found", calibrate("T_CHIP_NOSENSOR_T", C["T_CHIP_NOSENSOR_S"], RED, "T_FOOT_CAL_NONE", **mid), 1.0,
-     "The sensor isn't responding. It retries every 2 s.", ["Check the sensor wiring.", "Sensor responds → 13.", "No input for 2 min → 22."]),
-    ("13. Sensor found", calibrate("T_CHIP_FOUND_T", C["T_CHIP_FOUND_S"], GREEN, "T_FOOT_CAL_BACK", **mid), 1.0,
-     "It continues on the same patch.", RETRY),
+  ("Calibrating", [
+    ("2. Calibrating", patch_screen("T_CALIBRATING", YELLOW, "T_FOOT_HOLD", 0), 1.0,
+     "The framed patch is next. White comes first, because every other patch is measured against it.",
+     [HOLD, "Press → 8, or keeps the old reading in a redo.", IDLE], OFF),
+    ("3. Measuring", patch_screen("T_MEASURING", YELLOW, "T_FOOT_KEEP", 8), 1.0,
+     "While you hold the button. The measurement stays empty until it is ready.",
+     ["Steady for 2 s → 4, 10 or 11.", "Outside light → 9. No sensor → 12.", "Release → too early → 8."], OFF),
+    ("4. Measured: still holding", patch_screen("T_MEASURED", GREEN, "T_FOOT_FINISH", 12, read=ORDER[12]), 1.0,
+     "Green means let go. The color stays live for as long as you hold.", ["Release → it counts → 5 or 6.", "Tip moves → 3."], OFF),
+    ("5. Measured", patch_screen("T_MEASURED", GREEN, "T_FOOT_NEXT", 14, read=ORDER[14], counted=True), 1.0,
+     "The patch's color beside your reading, which isn't fully corrected yet.",
+     ["Press the button → next patch → 2.", "Hold → measures it again → 3.", IDLE], dome(14)),
+    ("6. Measured: all 24", patch_screen("T_MEASURED", GREEN, "T_FOOT_RESULTS", 23, read=ORDER[23], counted=True), 1.0,
+     "After the last patch, and after redoing one.",
+     ["Press the button → results → 13 or 14.", "Hold → measures it again → 3.", IDLE], dome(23)),
+    ("7. Idle", patch_screen("T_MEASURED", GREEN, "T_FOOT_WAKE", 20, read=ORDER[20], counted=True), DIM,
+     "Dims after 2 min without input. The dome dims too, if it was on.", ["The first press only wakes it → the same screen."], dome(20, 0.35)),
   ]),
-  ("Result", [
-    ("14. Calibrated", calibrate("T_CHIP_GOOD_T", C["T_CHIP_GOOD_S_FMT"] % (CARD[12][0], 4.2), GREEN, "T_FOOT_RES", **good), 1.0,
-     "The average error, with each patch predicted from the other 23. The worst patch is framed.",
-     ["Press and release → prints → 19.", "Hold → redo the worst patch → 7.", "No input for 2 min → 22."]),
-    ("15. Check it", calibrate("T_CHIP_BAD_T", C["T_CHIP_BAD_S_FMT"] % (CARD[13][0], 38.6), RED, "T_FOOT_RES", **bad), 1.0,
+  ("Failed", [
+    ("8. Too early", patch_screen("T_FAILED", RED, "T_ERR_EARLY", 10), 1.0,
+     "The button was let go before the title turned green, or only pressed.", [HOLD, IDLE], OFF),
+    ("9. Too bright", patch_screen("T_FAILED", RED, "T_ERR_BRIGHT", 19), 1.0,
+     "Sunlight or a lamp is swamping the sensor.", ["Block the light while holding → 3.", "Released: hold the button → 3.", IDLE], OFF),
+    ("10. Wrong patch", patch_screen("T_FAILED", RED, "T_ERR_PATCH", 16, read=ORDER[9]), 1.0,
+     "It fits another patch better, or the tip is off the chart, so it doesn't count. If a grey isn't darker than the last one, that one is redone too.",
+     [HOLD, "A color, and it was the right patch: press → counts it and moves on.", IDLE], OFF),
+    ("11. Wrong White", patch_screen("T_FAILED", RED, "T_ERR_WHITE", 0), 1.0,
+     "The next grey doesn't fit, so White was measured on the wrong patch. It goes back to White by itself.", [HOLD, IDLE], OFF),
+    ("12. Sensor not found", patch_screen("T_FAILED", RED, "T_ERR_SENSOR", 17), 1.0,
+     "The sensor isn't responding. It retries every 2 s, and no other patch is lost.",
+     ["Check the sensor wiring.", "Sensor responds → 2.", "In a redo: press → keeps the old reading.", IDLE], OFF),
+  ]),
+  ("Results", [
+    ("13. Calibrated", results(GOOD), 1.0,
+     "The finish: the results have already printed. Each bar is how far off a patch is when predicted from the other 23.",
+     ["Done: copy them from the Serial Monitor.", "Press or hold → redo the framed patch → 2.", IDLE], (dome_color(chart_rgb(12)), "Blue, the worst patch")),
+    ("14. Failed", results(BAD), 1.0,
      "The worst patch is over dE 15, so it was probably mismeasured.",
-     ["Hold → redo the worst patch → 7.", "Press and release → prints anyway → 19."]),
-    ("16. No result", calibrate("T_CHIP_NONE_T", C["T_CHIP_NONE_S"], RED, "T_FOOT_RES_NONE", **none), 1.0,
-     "The greys don't get darker from left to right, so nothing can be fitted.", ["Hold → 18, then starts over.", "No input for 2 min → 22."]),
-    ("17. Button held", calibrate("T_CHIP_PRINT_T", C["T_CHIP_PRINT_S"], YELLOW, "T_FOOT_RES_RELEASE", **good), 1.0,
-     "On a result.", ["Release → prints → 19.", "Hold for 1 s → redo the worst patch → 7."]),
-    ("18. Button held, no result", calibrate("T_CHIP_KEEP_T", C["T_CHIP_KEEP_S"], YELLOW, "T_FOOT_RES_NONE", **none), 1.0,
-     "On a failed result.", ["Release → 16.", "Hold for 1 s → starts over → 2, or 12 with no sensor."]),
-    ("19. Printed", calibrate("T_CHIP_PRINTED_T", C["T_CHIP_PRINTED_S"], GREEN, "T_FOOT_RES", **good), 1.0,
-     "calibration.h is in the Serial Monitor.", ["Press and release → prints again.", "Hold → redo the worst patch → 7."]),
-    ("20. Not printed", calibrate("T_CHIP_UNREAD_T", C["T_CHIP_UNREAD_S"], YELLOW, "T_FOOT_RES", **good), 1.0,
-     "Earlier printouts are still waiting to be read, so another one would be cut short.",
-     ["Open the Serial Monitor, then press → 19.", "Hold → redo the worst patch → 7."]),
-    ("21. No sensor to redo with", calibrate("T_CHIP_NOSENSOR_T", C["T_CHIP_REDO_S"], RED, "T_FOOT_RES", **good), 1.0,
-     "Holding to redo a patch needs the sensor. The finished set is kept.", ["Check the sensor wiring, then hold again.", "Press and release → prints → 19."]),
+     ["Press or hold → redo the framed patch → 2.", IDLE], (dome_color(chart_rgb(15)), "Yellow, the worst patch")),
   ]),
-  ("Idle", [
-    ("22. Idle", calibrate("T_CHIP_READY_T", C["T_CHIP_READY_S"], LIGHT, "T_FOOT_WAKE", **mid), 0.45,
-     "Dims after 2 min without input.", ["The first press only wakes it → the same screen."]),
+  ("Disconnected (no computer)", [
+    ("15. Disconnected", disconnected(14), DIM,
+     "Dim. From any screen, as soon as the computer is unplugged. Counts down, then the screen turns off.",
+     ["Plug into a computer → continues where it was.", "After 10 s → 17.", "Hold the button → 16."], OFF),
+    ("16. Disconnected: view", disconnected(14, view=True), DIM, "Dim. While you hold the button.",
+     ["Release → 17.", "Plug into a computer → continues where it was."], OFF),
+    ("17. Disconnected: display off", off(), 1.0, "It still uses the battery, so switch it off if you can't connect it soon.",
+     ["Hold the button → 16.", "Plug into a computer → continues where it was."], OFF),
   ]),
 ]
 
@@ -585,7 +623,6 @@ write_sheet("screens.svg", "iDropper: every screen",
             "Grouped by mode; the numbers in the notes point to the screen that comes next. Dimmed screens are drawn darker. "
             "Turning the power switch OFF always shuts it down.", groups)
 write_sheet("calibrate-screens.svg", "iDropper calibration: every screen",
-            "Grouped by step; the numbers in the notes point to the screen that comes next. Keep the computer connected throughout. "
-            "The dome stays off.",
+            "Grouped by step; the numbers in the notes point to the screen that comes next. Keep the computer connected throughout.",
             calibrate_groups)
 print("examples:", ", ".join(c["name"] for c in (TEAL, RED_SCAN, PURPLE, YELLOW_SCAN, SKY, BROWN)))

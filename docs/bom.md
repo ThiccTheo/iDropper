@@ -24,7 +24,7 @@ capacitors and resistors include spares in case one gets damaged. The wire, scre
 
 ## Tools
 
-- **ColorChecker Classic**, full size, for [calibration](build.md#5-calibrate). One card can calibrate any number of
+- **ColorChecker Classic**, full size, for [calibration](build.md#5-calibrate). One chart can calibrate any number of
   units. The Mini and Nano won't work, because their patches are smaller than the tip. Sold by
   [B&H](https://www.bhphotovideo.com/c/product/1649331-REG/calibrite_ccc_colorchecker_classic.html), among others.
 - Soldering station: iron, solder, flux, wick

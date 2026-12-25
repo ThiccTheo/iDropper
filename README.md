@@ -10,7 +10,7 @@
 ![iDropper](images/hero.jpg)
 
 iDropper measures how a surface reflects light in 11 bands across the visible spectrum, corrects the result
-against a ColorChecker reference card, and shows the color's name, hex, RGB and CIELAB values. A dome on the end
+against a ColorChecker reference chart, and shows the color's name, hex, RGB and CIELAB values. A dome on the end
 glows to match. Everything runs on the device, with no phone, computer or network.
 
 The project covers the whole device: electronics, a 3D-printed case, firmware and color calibration.
@@ -18,12 +18,12 @@ The project covers the whole device: electronics, a 3D-printed case, firmware an
 <table>
   <tr>
     <td><img src="images/demo.gif" height="300" alt="Demo: with the tip on a blue panel, the screen and dome turn blue"></td>
-    <td><img src="images/scan.jpg" height="300" alt="A captured color on the screen, with its name, hex code and spectrum"></td>
+    <td><img src="images/scan.jpg" height="300" alt="A measured color on the screen, with its name, hex code and spectrum"></td>
     <td><img src="images/in-hand.jpg" height="300" alt="iDropper held in one hand like a remote"></td>
   </tr>
   <tr>
     <td>Hold the button to read live</td>
-    <td>Release it to capture the color</td>
+    <td>Release it to keep the color</td>
     <td>Sized like a TV remote</td>
   </tr>
 </table>
@@ -97,7 +97,7 @@ As a rule of thumb, a ΔE of about 2 is just noticeable when two colors are side
 | To | Do this |
 |---|---|
 | Measure a color | Set the tip flat on the surface and hold the button |
-| Capture it | Release the button. The last color is kept, even with the power off |
+| Keep it | Release the button. The last color is kept, even with the power off |
 | Wake the screen | Press once. It dims after 2 minutes and sleeps after 10 |
 | Charge | Connect USB-C with the power switch **on** |
 
@@ -124,9 +124,9 @@ stripboard (tan), power switch (red) and sensor (green).*
 - **Not a lab instrument.** Eleven broad bands can't resolve fine spectral detail, so two materials that differ
   only in detail can read the same.
 - **Daylight only.** Colors are computed for D65. A surface can look different under other lighting.
-- **Flat, matte surfaces read best.** The card is matte, so glossy, textured or translucent materials are less
+- **Flat, matte surfaces read best.** The chart is matte, so glossy, textured or translucent materials are less
   certain.
-- **No recalibration on the device.** It takes the card, a computer and two uploads.
+- **No recalibration on the device.** It takes the chart, a computer and two uploads.
 - **No measuring while connected to a computer.** It shows the charging screen instead. A wall charger charges it
   without that screen.
 - **Sleep isn't off.** It still draws a few milliamps, so use the power switch for storage.

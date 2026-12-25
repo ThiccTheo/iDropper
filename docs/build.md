@@ -111,29 +111,36 @@ how to correct this unit's readings. Do it with the case closed. The README expl
 > Every unit needs its own calibration. Sensors, LEDs and printed tips all vary, so another unit's file gives
 > wrong colors. The main firmware won't compile without one.
 
-Use the **full-size** card, made in November 2014 or later. The tip is 20.2 mm across and has to sit entirely
-inside one patch, which rules out the Mini and Nano. Keep the card clean and out of direct sun.
+Use the **full-size** chart, made in November 2014 or later. The tip is 20.2 mm across and has to sit entirely
+inside one patch, which rules out the Mini and Nano. Keep the chart clean and out of direct sun.
 
 1. Upload [`firmware/calibrate`](../firmware/calibrate) the same way as the self-test. **Keep the computer connected
-   until you finish:** it powers the session and receives the result.
-2. Lay the card on a table with **Dark skin** at the top left and **White** at the bottom left.
-3. The screen frames the next patch. Rest the tip flat inside it, pointing straight down, then press and release the
-   button. Hold still for about two seconds. White comes first, because it sets the sensor's gain.
-4. Compare the two swatches on the screen. The reading isn't fully corrected yet, so expect a similar color, not an
-   exact match. If they clearly differ, or the screen asks **Wrong patch?**, hold the button for a second to go back and
-   measure it again. If the warning comes back, or it asks **Was White right?**, keep going back until you reach the
-   patch that was wrong.
-5. After the last patch, the screen shows the average error and frames the worst patch. If it says **CHECK IT**, hold
-   the button to measure that patch again.
-6. Open the Serial Monitor at 115200 baud, then press and release the button. Save everything between the two dashed
+   until you finish:** it powers the session and receives the results. If it comes unplugged, calibration pauses and
+   continues once it is back.
+2. Lay the chart on a table with **Dark Skin** at the top left and **White** at the bottom left.
+3. The screen frames the next patch, starting with White. Rest the tip flat inside it, pointing straight down, then
+   **hold** the button. Keep still until the title turns green, about 2 seconds (up to 6 on White), and let go. The dome
+   lights up in the patch's color.
+4. Compare the two halves of the color on the screen. The reading isn't fully corrected yet, so expect a similar color,
+   not an exact match. To measure it again, hold the button again, as often as you like. When it looks right, **press**
+   the button for the next patch.
+5. After the last patch, press once more for the results. **CALIBRATED** means it worked. If it says **FAILED**, press
+   the button to redo the framed patch.
+6. Open the Serial Monitor at 115200 baud. The results have already printed. Save everything between the two dashed
    lines of the last printout as `firmware/idropper/calibration.h`.
+
+You can stop there. To improve the results, press the button to redo the worst patch, then the next worst, for as long
+as it helps. Each new set prints too, so use the last one.
+
+If the dome stays off when you let go, the reading didn't count, and the bottom of the screen says why. **Wrong White**
+means that White was measured on another patch, which only shows on the next one, so the sketch goes back to White.
 
 Progress is saved after every patch, so a reset or a loose cable doesn't lose it. To start over, hold the button during
 the startup screen until it closes. The [calibration screen sheet](calibrate-screens.png) shows every screen, and the
 [calibration states](calibrate-states.md) explain how it behaves.
 
 **When to repeat it:** after replacing the sensor or opening the case, or when the white patch no longer reads close to
-L\* 95. Hold the button during the startup screen, or it shows the previous session's result.
+L\* 95. Hold the button during the startup screen, or it shows the previous session's results.
 
 ## 6. Install the main firmware
 
@@ -145,4 +152,4 @@ arduino-cli upload --fqbn esp32:esp32:XIAO_ESP32S3 -p <port> firmware/idropper
 ```
 
 Turn the power switch on and unplug USB. While connected to a computer, iDropper shows its charging screen and
-doesn't measure. Check a few patches against the card, and it's ready to use.
+doesn't measure. Check a few patches against the chart, and it's ready to use.

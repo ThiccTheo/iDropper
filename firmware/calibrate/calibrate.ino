@@ -2,12 +2,13 @@
 // unit's correction, and prints it as a finished calibration.h for the main firmware.
 //
 // 1. Upload this sketch, and keep the computer connected from start to finish: it powers the
-//    session and receives the result, so there is no battery handling here.
-// 2. Measure each patch the screen asks for.
-// 3. Open the Serial Monitor (115200), press the button to print, and save the output as
-//    firmware/idropper/calibration.h. Then upload firmware/idropper.
+//    session and receives the results, so there is no battery handling here.
+// 2. For each patch the screen asks for: hold the button until the title turns green, let go, and
+//    press to move on.
+// 3. Open the Serial Monitor (115200) and save the last printout as firmware/idropper/calibration.h.
+//    Then upload firmware/idropper.
 //
-// Needs the full-size card: the tip is 20.2 mm across and has to sit inside one patch.
+// Needs the full-size chart: the tip is 20.2 mm across and has to sit inside one patch.
 // States, transitions and screens: docs/calibrate-states.md. The math: fit.h. Wiring: docs/wiring.png.
 // The screens and button follow the main firmware, so both look and act the same.
 // Board: XIAO_ESP32S3, Tools > USB CDC On Boot: Enabled.
@@ -41,11 +42,14 @@ const int PIN_SCL   = D10;  // sensor
 // The LED current, timing and band order must match firmware/idropper.
 const uint16_t SENSOR_LED_MA = 12;
 const uint16_t FULL_SCALE    = 18000;                   // AS7343 counts at the library's default timing
-const int      READINGS      = 6;                       // averaged per patch, about 2 s
+const int      READINGS      = 6;                       // averaged, about 2 s
+const int      NUDGED        = 2;                       // readings the hand may spoil while letting go
 const float    BAD_PATCH     = 15;                      // a worst patch over this dE was probably mismeasured
-const uint32_t HOLD_MS       = 1000;                    // a press this long is a hold
+const uint32_t HOLD_MS       = 500;                     // a press this long is a hold, and measures
 const uint32_t IDLE_MS       = 2UL * 60 * 1000;         // no input -> dim
-const uint8_t  BL_FULL = 255, BL_IDLE = 30;             // backlight PWM, of 255
+const uint32_t MESSAGE_MS    = 10000;                   // no computer: message shown, then the display goes off
+const uint8_t  BL_FULL = 255, BL_DIM = 45;              // backlight PWM, of 255
+const uint8_t  JEWEL_ON = 60, JEWEL_DIMMED = 12;        // NeoPixel brightness, of 255
 const size_t   PRINT_SIZE    = 4096;                    // room for one printout, about 3.7 KB
 const uint8_t  SCREEN_ROTATION = 2;                     // portrait, right side up in the case
 
@@ -77,24 +81,42 @@ struct Session { uint32_t magic, done; uint8_t gain; float counts[fit::PATCHES][
 Session session;                     // done has one bit per patch
 
 // ---------------- state ----------------
-enum State { S_READY, S_PRESSED, S_MEASURING, S_NO_SENSOR, S_RESULT, S_RESULT_PRESSED, S_IDLE };
+enum State { S_READY, S_MEASURING, S_NO_SENSOR, S_RESULT, S_IDLE, S_DISCONNECTED, S_VIEW };
 State state = S_READY;
 State wakeTo = S_READY;   // the state to return to from S_IDLE
+State pausedIn;           // the state to return to once a computer is connected. S_MEASURING = ask for the patch
 
-enum Outcome { MEASURED, LOST, TOO_BRIGHT, OVER_WHITE, NOT_WHITE, MOVED };   // of measuring one patch
-
-int current = 0;          // the patch being asked for, or -1 on the result screen
-int last = -1;            // the patch just measured, shown under the status box, or -1
-bool redoing = false;     // current is a patch of a finished set, being measured again
-bool fitOK = false;
+int current = 0;          // the patch being asked for, or -1 on the results screen
+bool rejected = false;    // the reading in live.steady looks wrong. It is shown, but doesn't count
 cm::Calibration result;
 fit::Score score;
+bool printDue = false;
 
-struct Chip { const char *title; char sub[80]; uint16_t color; const char *footer; };
-Chip chip;                // the status box and footer
+// Measuring patches of a finished set again, from the results screen: worst first.
+bool redoing = false;
+int target = 0;           // the patch the next press redoes
+uint32_t offered = 0;     // patches already offered, one bit each like Session.done
+
+// The measurement in progress. While the button is held, readings keep coming in and the newest
+// READINGS of them are averaged. An average counts once they all agree.
+enum Status { FILLING, TOO_BRIGHT, STEADY, WRONG_PATCH, WRONG_WHITE };
+struct Live {
+  Status status;
+  uint8_t gain;
+  float window[READINGS][cm::BANDS_ALL];
+  int count, next;                 // readings in the window, and where the next one goes
+  float steady[cm::BANDS_ALL];     // the last average that counted
+  uint8_t steadyGain;              // ... the gain it was read at
+  Status steadyAs;                 // ... and what it was: STEADY, WRONG_PATCH or WRONG_WHITE
+  int age;                         // ... and how many readings ago, or -1 if there was none
+} live;
+
+struct Face { const char *title; uint16_t color; char footer[36]; };
+Face face;                // the header's title and the footer
 
 bool sensorOK = false, ignoreUntilRelease = false, prevDown = false;
-uint32_t lastActivity = 0, pressedAt = 0, lastSensorRetry = 0;
+bool usbPresent = false, screenAwake = true;
+uint32_t lastActivity = 0, pressedAt = 0, lastSensorRetry = 0, usbSeenAt = 0, screenOffAt = 0, printAt = 0;
 
 // ---------------- button: sampled every 5 ms ----------------
 // A press counts once the pin has been LOW for 30 ms straight; it must be HIGH for
@@ -167,53 +189,6 @@ float visibleTotal(const float *counts) {
   return t;
 }
 
-// Picks the gain that puts the white patch at 25-85% of full scale.
-Outcome findGain() {
-  float counts[cm::BANDS_ALL];
-  uint16_t mx = 0, room = 0;
-  uint8_t g = session.gain;
-  for (int tries = 0; tries < 13; tries++) {
-    if (!sensor.setGain((as7343_gain_t)g) || !readBands(counts, mx, room)) return LOST;
-    session.gain = g;
-    if (mx >= FULL_SCALE * 0.85f) {
-      if (g == 0) return TOO_BRIGHT;
-      g--;
-    } else if (mx < FULL_SCALE * 0.25f && g < (uint8_t)AS7343_GAIN_2048X) {
-      g++;
-    } else break;
-  }
-  return MEASURED;
-}
-
-Outcome measurePatch(int patch) {
-  bool first = (session.done & ~(1UL << WHITE_PATCH)) == 0;
-  if (patch == WHITE_PATCH && first) {        // later re-measurements keep the gain the others were taken at
-    Outcome o = findGain();
-    if (o != MEASURED) return o;
-  }
-  float sum[cm::BANDS_ALL] = {}, lo = INFINITY, hi = -INFINITY;
-  for (int n = 0; n < READINGS; n++) {
-    float counts[cm::BANDS_ALL];
-    uint16_t mx = 0, room = 0;
-    if (!readBands(counts, mx, room)) return LOST;
-    // Too much light: from the room, or from a patch that reflects more than "White" did.
-    if (mx >= FULL_SCALE) return patch == WHITE_PATCH || room > FULL_SCALE / 4 ? TOO_BRIGHT : OVER_WHITE;
-    for (int i = 0; i < cm::BANDS_ALL; i++) sum[i] += counts[i] / READINGS;
-    float t = visibleTotal(counts);
-    lo = fminf(lo, t);
-    hi = fmaxf(hi, t);
-  }
-  if (patch == WHITE_PATCH)
-    for (int i = 0; i < cm::BANDS_VISIBLE; i++) if (sum[i] < 200) return NOT_WHITE;
-  float total = visibleTotal(sum);
-  float white = patch == WHITE_PATCH ? total : visibleTotal(session.counts[WHITE_PATCH]);
-  if (hi - lo > fmaxf(0.03f * total, 0.005f * white)) return MOVED;
-  memcpy(session.counts[patch], sum, sizeof(sum));
-  session.done |= 1UL << patch;
-  saveSession();
-  return MEASURED;
-}
-
 // ---------------- color of a patch ----------------
 void trueLab(int patch, double *lab) {
   double xyz[3];
@@ -229,17 +204,24 @@ uint16_t trueColor(int patch) {
   return tft.color565(r, g, b);
 }
 
-// A first look at a reading, before there is a matrix: good enough to spot a wrong patch. Uses
-// the white patch alone until all six greys are in, then the greys, which remove stray light too.
-uint16_t roughColor(int patch, double *lab) {
+bool measured() { return session.done >> current & 1; }
+
+// A first look at a reading of the current patch, before there is a matrix: good enough to spot a
+// wrong patch. Uses White alone until all six greys are in, then the greys, which remove stray light
+// too. A grey being redone is left out, so its old reading can't speak against the new one.
+bool greysDone() { return redoing || (session.done & GREYS) == GREYS; }
+
+uint16_t roughColor(const float *counts, double *lab) {
   cm::Calibration c = {};
-  if ((session.done & GREYS) != GREYS || !fit::fitGreys(session.counts, -1, c))
+  if (!greysDone() || !fit::fitGreys(session.counts, current, c)) {
+    const float *white = current == WHITE_PATCH ? counts : session.counts[WHITE_PATCH];
     for (int i = 0; i < cm::BANDS_ALL; i++) {
-      c.scale[i] = fit::GREY[0][i] / session.counts[WHITE_PATCH][i];
+      c.scale[i] = white[i] > 0 ? fit::GREY[0][i] / white[i] : 0;
       c.offset[i] = 0;
     }
+  }
   float refl[cm::BANDS_ALL], X, Y, Z;
-  cm::toReflectance(c, session.counts[patch], refl);
+  cm::toReflectance(c, counts, refl);
   cm::reflToXYZ(BAND_NM, refl, cm::BANDS_VISIBLE, X, Y, Z);
   double xyz[3] = {X, Y, Z};
   fit::toLab(xyz, lab);
@@ -248,30 +230,127 @@ uint16_t roughColor(int patch, double *lab) {
   return tft.color565(r, g, b);
 }
 
-// True when the reading doesn't fit the patch. Each grey must be clearly darker than the one before
-// it, and no other patch of the card may fit at least twice as well. While the greys are still being
-// measured, stray light makes dark ones look lighter, so there only their color is compared: a grey
-// should have almost none.
-bool looksWrong(int patch, const double *lab) {
-  if (patch > WHITE_PATCH && visibleTotal(session.counts[patch]) > 0.9f * visibleTotal(session.counts[patch - 1]))
-    return true;
-  bool greysDone = (session.done & GREYS) == GREYS;
-  double own = 0, best = INFINITY;
+// Each grey must be clearly darker than the one before it.
+bool notDarker(const float *counts) {
+  return current > WHITE_PATCH && visibleTotal(counts) > 0.9f * visibleTotal(session.counts[current - 1]);
+}
+
+// What a steady reading says: STEADY if it fits the current patch, otherwise WRONG_PATCH or WRONG_WHITE.
+Status judge(const float *counts) {
+  bool grey = current > WHITE_PATCH, wrong = false;
+  float total = visibleTotal(counts), white = visibleTotal(session.counts[WHITE_PATCH]);
+  if (grey) {
+    // Stray light can make a grey look lighter than it is, but never darker: too dark means the tip is
+    // off the chart, or on a dark patch.
+    float expected = 0;
+    for (int i = 0; i < cm::BANDS_VISIBLE; i++)
+      expected += session.counts[WHITE_PATCH][i] * fit::GREY[current - WHITE_PATCH][i] / fit::GREY[0][i];
+    if (total < 0.7f * expected) return WRONG_PATCH;
+    wrong = notDarker(counts);
+  }
+  // No other patch may fit at least twice as well. While the greys are still being measured, only their
+  // color is compared, because of the stray light: a grey should have almost none.
+  double lab[3], own = 0, best = INFINITY;
+  roughColor(counts, lab);
   for (int p = 0; p < fit::PATCHES; p++) {
     double t[3];
     trueLab(p, t);
-    double d = sqrt((greysDone ? sq(t[0] - lab[0]) : 0) + sq(t[1] - lab[1]) + sq(t[2] - lab[2]));
-    if (p == patch) own = d;
+    double d = sqrt((greysDone() ? sq(t[0] - lab[0]) : 0) + sq(t[1] - lab[1]) + sq(t[2] - lab[2]));
+    if (p == current) own = d;
     else if (d < best) best = d;
   }
-  return own > 15 && (!greysDone || best < 0.5 * own);
+  if (own > 15 && (!greysDone() || best < 0.5 * own)) wrong = true;
+  // White can't be checked by itself, because everything is measured against it. It must have been the
+  // wrong patch if the one right after it doesn't fit, or if a later grey is brighter.
+  if (grey && !redoing && ((wrong && current == ORDER[1]) || total > 1.1f * white)) return WRONG_WHITE;
+  return wrong ? WRONG_PATCH : STEADY;
+}
+
+// ---------------- measuring ----------------
+void restartWindow(Status s) { live.count = live.next = 0; live.status = s; }
+
+// Takes the current patch's reading out of the set and starts a new one. False = no answer from the sensor.
+bool startMeasuring() {
+  session.done &= ~(1UL << current);
+  rejected = false;
+  restartWindow(FILLING);
+  live.age = -1;
+  live.gain = session.gain;
+  return sensor.setGain((as7343_gain_t)live.gain);   // an attempt that didn't count may have changed it
+}
+
+// Adds one reading and works out where the measurement stands. False = the sensor didn't respond.
+bool takeReading() {
+  float counts[cm::BANDS_ALL];
+  uint16_t mx = 0, room = 0;
+  if (!readBands(counts, mx, room)) return false;
+  if (!buttonDown) return true;                      // letting go can nudge the tip: skip this one
+  if (live.age >= 0) live.age++;
+
+  // White sets the gain that puts it at 25-85% of full scale. Once other patches are in, it stays.
+  bool white = current == WHITE_PATCH, gainOpen = white && (session.done & ~(1UL << WHITE_PATCH)) == 0;
+  if (gainOpen) {
+    int step = mx >= FULL_SCALE * 0.85f ? -1 : mx < FULL_SCALE * 0.25f ? 1 : 0;
+    if (step < 0 && live.gain == 0) { restartWindow(TOO_BRIGHT); return true; }
+    if (step && live.gain + step <= (int)AS7343_GAIN_2048X) {
+      live.gain += step;
+      restartWindow(FILLING);
+      return sensor.setGain((as7343_gain_t)live.gain);
+    }
+  }
+  bool roomBright = room > FULL_SCALE / 4;
+  if (mx >= FULL_SCALE) {   // outside light or, if the room is dark, a sign that White was a darker patch
+    restartWindow(current > WHITE_PATCH && !redoing && !roomBright ? WRONG_WHITE : TOO_BRIGHT);
+    return true;
+  }
+  if (white)                // no White there, or outside light has turned the gain too far down to see it
+    for (int i = 0; i < cm::BANDS_VISIBLE; i++)
+      if (counts[i] < 200) { restartWindow(roomBright ? TOO_BRIGHT : WRONG_PATCH); return true; }
+
+  // The newest readings have to agree with each other. If this one doesn't, start again from it.
+  float total = visibleTotal(counts), lo = total, hi = total;
+  for (int n = 0; n < live.count; n++) {
+    float t = visibleTotal(live.window[n]);
+    lo = fminf(lo, t);
+    hi = fmaxf(hi, t);
+  }
+  float reference = white ? total : visibleTotal(session.counts[WHITE_PATCH]);
+  if (hi - lo > fmaxf(0.03f * total, 0.005f * reference)) restartWindow(FILLING);
+  memcpy(live.window[live.next], counts, sizeof(counts));
+  live.next = (live.next + 1) % READINGS;
+  if (live.count < READINGS) live.count++;
+  if (live.count < READINGS) { live.status = FILLING; return true; }
+
+  for (int i = 0; i < cm::BANDS_ALL; i++) {
+    live.steady[i] = 0;
+    for (int n = 0; n < READINGS; n++) live.steady[i] += live.window[n][i] / READINGS;
+  }
+  live.status = live.steadyAs = judge(live.steady);
+  live.steadyGain = live.gain;
+  live.age = 0;
+  return true;
 }
 
 void backlight(uint8_t v) { ledcWrite(PIN_BL, v); }
 
+void screenOn() {
+  if (!screenAwake) { tft.enableSleep(false); delay(120); screenAwake = true; }
+}
+void screenOff() {
+  backlight(0);
+  if (screenAwake) { tft.enableSleep(true); screenAwake = false; }
+}
+
+// Whether a computer is connected. A wall charger doesn't count: it can't receive the results. The
+// link check can flap for a few ms, so "gone" means not seen for 1.5 s.
+void updateUsb() {
+  if (HWCDC::isPlugged()) usbSeenAt = millis();
+  usbPresent = usbSeenAt != 0 && millis() - usbSeenAt < 1500;
+}
+
 // ---------------- drawing ----------------
-// The main firmware's layout: header (screen name, progress), body, and a footer that always says
-// what the button does. The body is the card, the patch, the status box, then the last reading.
+// The main firmware's layout: the header says what is happening, the footer what the button does or what
+// is wrong. Between them are the chart, then the patch's color beside its reading, or the results.
 //
 // Nothing that changes in place is erased first, or it would flicker. Text is drawn with its
 // background, straight over the old text, in a slot of fixed width.
@@ -280,36 +359,6 @@ bool footerDrawn = false;
 void clearScreen() {
   tft.fillScreen(BLACK);
   footerDrawn = false;
-}
-
-// Word-wraps text into width w at text size 'size', at most maxLines lines. Returns the next free y.
-// over = true draws it over what was there: every line is filled out to width w, unused ones too.
-int drawWrapped(int x, int y, int w, const char *text, uint8_t size, uint16_t color, int maxLines, bool over = false) {
-  int perLine = w / (6 * size), lineH = 8 * size + 3, lines = 0;
-  tft.setTextSize(size);
-  if (over) tft.setTextColor(color, BLACK);
-  else tft.setTextColor(color);
-  String rest = text;
-  while ((rest.length() || over) && lines < maxLines) {
-    String line;
-    if ((int)rest.length() <= perLine) { line = rest; rest = ""; }
-    else {
-      int cut = rest.lastIndexOf(' ', perLine);
-      if (cut <= 0) cut = perLine;
-      line = rest.substring(0, cut);
-      rest = rest.substring(cut);
-      rest.trim();
-    }
-    if (lines == maxLines - 1 && rest.length()) {           // out of room: end with "..."
-      if ((int)line.length() > perLine - 3) line = line.substring(0, perLine - 3);
-      line += "...";
-    }
-    while (over && (int)line.length() < perLine) line += " ";
-    tft.setCursor(x, y + lines * lineH);
-    tft.print(line);
-    lines++;
-  }
-  return y + lines * lineH;
 }
 
 int textWidth(const char *s, uint8_t size) {
@@ -347,12 +396,12 @@ void drawHeader(const char *label, uint16_t color) {
   tft.drawFastHLine(12, 28, 216, LINE);
 }
 
-void drawFooter(const char *text, uint16_t color = LIGHT) {
+void drawFooter(const char *text) {
   if (!footerDrawn) tft.fillRect(0, 292, tft.width(), 28, FOOT_BG);
   footerDrawn = true;
-  tft.drawCircle(20, 305, 6, color);   // the button
-  tft.fillCircle(20, 305, 2, color);
-  textOver(34, 302, 204, text, 1, color, FOOT_BG);
+  tft.drawCircle(18, 305, 6, LIGHT);   // the button
+  tft.fillCircle(18, 305, 2, LIGHT);
+  textOver(32, 302, 204, text, 1, LIGHT, FOOT_BG);
 }
 
 void drawSplash(bool progress) {
@@ -364,48 +413,127 @@ void drawSplash(bool progress) {
     tft.fillRect(44 + i * 14, 171, 12, 4, tft.color565(r, g, b));
   }
   centered(187, T_SPLASH_2, 1, GREY);
-  if (progress) drawFooter(T_FOOT_SPLASH, GREY);
+  if (progress) drawFooter(T_FOOT_SPLASH);
 }
 
 // What the screen shows now, so moving on redraws only what changed.
-struct Drawn { bool asking; int framed, last; uint32_t done; } drawn;
+struct Drawn { bool asking, reading; int framed; uint32_t done; } drawn;
 
-// The card as it lies in front of you: filled = measured, outlined = to do, white frame = this one.
+// The chart as it lies in front of you: filled = measured, outlined = to do, white frame = this one.
+// The patches span the margins, and the frame goes around them.
 void drawPatch(int p, bool framed) {
-  int x = 12 + (p % 6) * 36, y = 34 + (p / 6) * 23;
+  int x = 12 + (p % 6) * 37, y = 38 + (p / 6) * 23;
   uint16_t c = trueColor(p), frame = framed ? WHITE : BLACK;
-  tft.drawRect(x, y, 36, 23, frame);
-  tft.drawRect(x + 1, y + 1, 34, 21, frame);
-  tft.drawRect(x + 4, y + 4, 28, 15, c);
-  tft.fillRect(x + 5, y + 5, 26, 13, session.done & (1UL << p) ? c : BLACK);
+  tft.drawRect(x - 3, y - 3, 37, 23, frame);
+  tft.drawRect(x - 2, y - 2, 35, 21, frame);
+  tft.drawRect(x, y, 31, 17, c);
+  tft.fillRect(x + 1, y + 1, 29, 15, session.done & (1UL << p) ? c : BLACK);
 }
 
-void setChip(const char *title, const char *sub, uint16_t color, const char *footer) {
-  chip.title = title;
-  snprintf(chip.sub, sizeof(chip.sub), "%s", sub);
-  chip.color = color;
-  chip.footer = footer;
+// The USB symbol, in the place and size of the battery on the main firmware's screens.
+void drawUsbSymbol(uint16_t c) {
+  tft.fillCircle(66, 110, 9, c);
+  tft.fillRect(66, 108, 97, 4, c);
+  tft.fillTriangle(162, 100, 162, 120, 182, 110, c);
+  for (int i = 0; i <= 18; i++) {
+    tft.fillRect(86 + i, 108 - i, 4, 4, c);
+    tft.fillRect(102 + i, 108 + i, 4, 4, c);
+  }
+  tft.fillRect(104, 90, 28, 4, c);
+  tft.fillCircle(134, 92, 6, c);
+  tft.fillRect(120, 126, 20, 4, c);
+  tft.fillRect(138, 121, 13, 13, c);
 }
 
-void drawChip() {
-  tft.drawRoundRect(12, 166, 216, 66, 8, chip.color);
-  textOver(24, 178, 192, chip.title, 2, chip.color);
-  drawWrapped(24, 200, 192, chip.sub, 1, LIGHT, 2, true);
-  drawFooter(chip.footer);
+int countdownShown = -1;
+void drawCountdown() {
+  int32_t left = (int32_t)(screenOffAt - millis());
+  int secs = left <= 0 ? 0 : (int)((left + 999) / 1000);
+  if (secs == countdownShown) return;
+  countdownShown = secs;
+  char buf[36];
+  snprintf(buf, sizeof(buf), T_FOOT_OFF_FMT, secs);
+  drawFooter(buf);
 }
 
-// Draws the screen for the current patch, or the result. Between two patches only the differences are
+// Same layout as the main firmware's battery screens, with the progress in place of the charge.
+void drawDisconnected() {
+  char buf[12];
+  snprintf(buf, sizeof(buf), T_COUNT_FMT, __builtin_popcount(session.done), fit::PATCHES);
+  clearScreen();
+  drawHeader(T_DISCONNECTED, RED);
+  rightOver(228, 10, 30, buf, 1, LIGHT);
+  drawUsbSymbol(RED);
+  centered(154, buf, 3, WHITE);
+  centered(196, T_USB_NOTE, 1, LIGHT);
+  centered(213, T_USB_SAVED, 1, LIGHT);
+  centered(230, T_USB_NEXT, 1, GREY);
+}
+
+void setFace(const char *title, uint16_t color, const char *footer) {
+  face.title = title;
+  face.color = color;
+  snprintf(face.footer, sizeof(face.footer), "%s", footer);
+}
+
+void drawFace() {
+  drawHeader(face.title, face.color);
+  drawFooter(face.footer);
+}
+
+// The patch's color and its reading share one swatch, touching, so a difference is easy to see. The
+// reading's half stays empty until there is a finished one.
+void drawHalf(bool right, uint16_t color) {
+  tft.fillRoundRect(right ? 120 : 13, 139, 107, 82, 7, color);   // inside the border
+  tft.fillRect(right ? 120 : 113, 139, 7, 82, color);            // square where they meet
+}
+
+void drawReading() {
+  double lab[3];
+  const float *counts = measured() ? session.counts[current]
+                      : rejected || (state == S_MEASURING && live.age == 0) ? live.steady : nullptr;
+  if (counts) drawHalf(true, roughColor(counts, lab));
+  else if (drawn.reading) drawHalf(true, BLACK);
+  drawn.reading = counts;
+}
+
+void drawPatchText() {
+  char buf[40];
+  const char *corner = current == 0 ? T_TOP_LEFT : current == 5 ? T_TOP_RIGHT : current == 18 ? T_BOTTOM_LEFT
+                     : current == 23 ? T_BOTTOM_RIGHT : "";
+  textOver(12, 248, 216, fit::CHART[current].name, 2, WHITE);
+  snprintf(buf, sizeof(buf), T_POSITION_FMT "%s", current / 6 + 1, current % 6 + 1, corner);
+  textOver(12, 271, 216, buf, 1, GREY);
+}
+
+bool resultBad() { return score.worst > BAD_PATCH; }
+
+// The average, the worst patch, and one bar per patch in its own color: the taller, the further off.
+void drawResults() {
+  char buf[40];
+  snprintf(buf, sizeof(buf), T_AVERAGE_FMT, score.mean);
+  textAt(12, 134, buf, 2, WHITE);
+  snprintf(buf, sizeof(buf), T_WORST_FMT, fit::CHART[score.worstPatch].name);
+  textAt(12, 155, buf, 1, GREY);
+  snprintf(buf, sizeof(buf), T_WORST_DE_FMT, score.worst);
+  textAt(228 - textWidth(buf, 1), 155, buf, 1, GREY);
+  for (int p = 0; p < fit::PATCHES; p++) {
+    int h = score.worst > 0 ? max(1, (int)lroundf(74 * score.each[p] / score.worst)) : 1;
+    tft.fillRect(12 + 9 * p, 250 - h, 7, h, trueColor(p));
+  }
+  tft.drawFastHLine(12, 250, 216, LINE);
+  textAt(12, 260, resultBad() ? T_BAD_1 : T_GOOD_1, 1, LIGHT);
+  textAt(12, 274, resultBad() ? T_BAD_2 : T_GOOD_2, 1, GREY);
+}
+
+// Draws the screen for the current patch, or the results. Between two patches only the differences are
 // drawn. fresh = true starts from an empty screen.
 void drawScreen(bool fresh = false) {
-  char buf[40];
+  char buf[12];
   bool asking = current >= 0, all = fresh || !asking || !drawn.asking;
-  bool bad = fitOK && score.worst > BAD_PATCH;
-  int framed = asking ? current : fitOK ? score.worstPatch : -1;
-  if (all) {
-    clearScreen();
-    if (asking) drawHeader(T_CAL_TITLE, YELLOW);
-    else drawHeader(!fitOK ? T_RES_NONE_TITLE : bad ? T_RES_BAD_TITLE : T_RES_TITLE, !fitOK ? RED : bad ? YELLOW : GREEN);
-  }
+  int framed = asking ? current : target;
+  if (all) clearScreen();
+  drawFace();
   if (all || session.done != drawn.done) {
     snprintf(buf, sizeof(buf), T_COUNT_FMT, __builtin_popcount(session.done), fit::PATCHES);
     rightOver(228, 10, 30, buf, 1, LIGHT);
@@ -413,35 +541,26 @@ void drawScreen(bool fresh = false) {
   for (int p = 0; p < fit::PATCHES; p++)
     if (all || ((session.done ^ drawn.done) & (1UL << p)) || (p == framed) != (p == drawn.framed)) drawPatch(p, p == framed);
 
-  if (asking && (all || framed != drawn.framed)) {
-    textOver(12, 132, 216, fit::CARD[current].name, 2, WHITE);
-    snprintf(buf, sizeof(buf), T_CAL_POSITION_FMT, current / 6 + 1, current % 6 + 1);
-    textOver(12, 151, 216, buf, 1, GREY);
-  }
-  if (asking && (all || last != drawn.last)) {
-    if (last >= 0) {                                   // what the card says, and what was read
-      double lab[3];
-      if (!all && drawn.last < 0) tft.fillRect(12, 238, 216, 50, BLACK);   // the note was here
-      tft.fillRect(12, 240, 106, 32, trueColor(last));
-      tft.fillRect(122, 240, 106, 32, roughColor(last, lab));
-      textAt(12, 277, T_CAL_CARD, 1, GREY);
-      textAt(122, 277, T_CAL_READING, 1, GREY);
-    } else {
-      if (!all) tft.fillRect(12, 238, 216, 50, BLACK);
-      drawWrapped(12, 244, 216, T_CAL_NOTE, 1, GREY, 4);
+  if (!asking) drawResults();
+  else {
+    if (all) {
+      tft.drawRoundRect(12, 138, 216, 84, 8, LINE);
+      textAt(66 - textWidth(T_PATCH, 1) / 2, 228, T_PATCH, 1, GREY);                // under each half
+      textAt(174 - textWidth(T_MEASUREMENT, 1) / 2, 228, T_MEASUREMENT, 1, GREY);
+      drawn.reading = false;
     }
+    if (all || framed != drawn.framed) {
+      drawHalf(false, trueColor(current));
+      drawPatchText();
+    }
+    drawReading();
   }
-  if (!asking) {
-    snprintf(buf, sizeof(buf), T_RES_ERROR_FMT, score.mean);
-    textAt(12, 132, fitOK ? buf : T_RES_NONE, 2, WHITE);
-    textAt(12, 151, fitOK ? T_RES_ERROR_NOTE : T_RES_NONE_NOTE, 1, GREY);
-    drawWrapped(12, 244, 216, !fitOK ? T_RES_NONE_HELP : bad ? T_RES_BAD_NOTE : T_RES_NOTE, 1, GREY, 4);
-  }
-  drawn = {asking, framed, last, session.done};
-  drawChip();
+  drawn.asking = asking;
+  drawn.framed = framed;
+  drawn.done = session.done;
 }
 
-// ---------------- result ----------------
+// ---------------- printout ----------------
 void printRow(const char *before, const float *v, int n, const char *fmt, const char *after) {
   Serial.print(before);
   for (int i = 0; i < n; i++) {
@@ -456,7 +575,8 @@ void printCalibration() {
   Serial.println("// One iDropper's calibration, printed by firmware/calibrate. It only fits the unit it was");
   Serial.println("// measured on: another sensor, LED or tip needs its own.");
   Serial.printf("// Leave-one-out error on the ColorChecker: mean dE %.2f, worst dE %.2f (%s).\n", score.mean, score.worst,
-                fit::CARD[score.worstPatch].name);
+                fit::CHART[score.worstPatch].name);
+  if (resultBad()) Serial.println("// FAILED: the worst patch was probably mismeasured. Redo it before using this.");
   Serial.println("#pragma once\n#include \"color_math.h\"\n\nconst cm::Calibration CAL = {");
   Serial.printf("  %u,  // sensor gain (as7343_gain_t)\n", session.gain);
   printRow("  {", result.scale, cm::BANDS_ALL, "%.6ef", "},\n");
@@ -464,71 +584,67 @@ void printCalibration() {
   for (int i = 0; i < 3; i++) printRow(i ? "   {" : "  {{", result.matrix[i], 3, "%.6ff", i < 2 ? "},\n" : "}},\n");
   Serial.println("};\n\n// Raw readings (counts, LED on minus LED off), 405 nm to near-infrared, and each patch's error:");
   for (int p = 0; p < fit::PATCHES; p++) {
-    Serial.printf("// %-13s ", fit::CARD[p].name);
+    Serial.printf("// %-13s ", fit::CHART[p].name);
     printRow("", session.counts[p], cm::BANDS_ALL, "%.1f", "");
     Serial.printf("  dE %.1f\n", score.each[p]);
   }
   Serial.println("---------------- to the line above ----------------");
 }
 
-// ---------------- state entry ----------------
-// Holding the button goes back one patch, or back to the result when redoing a patch of a finished set.
-bool canGoBack() { return redoing || current != ORDER[0]; }
-
-void showState(State s) {
-  state = s;
-  drawScreen();
-  backlight(BL_FULL);
+// ---------------- dome ----------------
+// The dome lights up in a patch's color once its reading counts, and in the worst patch's color on the
+// results. Same rule as the main firmware: the hue at full strength, and lightness sets how strongly it
+// glows (35% for black up to 100% for white). Everywhere else it is off.
+void showDome() {
+  int p = state == S_DISCONNECTED || state == S_VIEW ? -1 : current < 0 ? score.worstPatch : measured() ? current : -1;
+  if (p < 0) jewel.clear();
+  else {
+    double xyz[3];
+    uint8_t r, g, b;
+    fit::targetXYZ(p, xyz);
+    cm::xyzToSrgb(xyz[0], xyz[1], xyz[2], r, g, b);
+    uint32_t lin = jewel.gamma32(jewel.Color(r, g, b));
+    r = lin >> 16; g = lin >> 8; b = lin;
+    float k = 255.0f / max(1, (int)max(r, max(g, b))), level = 0.35f + 0.65f * fit::CHART[p].L / 100;
+    jewel.setBrightness((uint8_t)lroundf((state == S_IDLE ? JEWEL_DIMMED : JEWEL_ON) * level));
+    jewel.fill(jewel.Color((uint8_t)lroundf(r * k), (uint8_t)lroundf(g * k), (uint8_t)lroundf(b * k)));
+  }
+  jewel.show();
 }
+
+// ---------------- state entry ----------------
+// Every new screen comes through here. A press counts only on the screen where it started, so one
+// that is still down when the screen changes does nothing until it is released.
+void enter(State s) {
+  state = s;
+  showDome();
+  screenOn();
+  if (s == S_DISCONNECTED) drawDisconnected();
+  else drawScreen();
+  backlight(s == S_DISCONNECTED ? BL_DIM : BL_FULL);
+  lastActivity = millis();
+  prevDown = ignoreUntilRelease = buttonDown;
+}
+
+void showState(State s, const char *title, uint16_t color, const char *footer) {
+  setFace(title, color, footer);
+  enter(s);
+}
+
+void fail(const char *reason) { showState(S_READY, T_FAILED, RED, reason); }
 
 void enterNoSensor() {
-  setChip(T_CHIP_NOSENSOR_T, T_CHIP_NOSENSOR_S, RED, T_FOOT_CAL_NONE);
+  sensorOK = false;
   lastSensorRetry = millis();
-  showState(S_NO_SENSOR);
+  showState(S_NO_SENSOR, T_FAILED, RED, T_ERR_SENSOR);
 }
 
-void enterReady(const char *title, const char *sub, uint16_t color) {
-  if (!sensorOK) { enterNoSensor(); return; }
-  setChip(title, sub, color, canGoBack() ? T_FOOT_CAL_BACK : T_FOOT_CAL_PRESS);
-  showState(S_READY);
-}
-
-void setResultChip() {
-  char sub[80];
-  if (!fitOK) { setChip(T_CHIP_NONE_T, T_CHIP_NONE_S, RED, T_FOOT_RES_NONE); return; }
-  bool bad = score.worst > BAD_PATCH;
-  snprintf(sub, sizeof(sub), bad ? T_CHIP_BAD_S_FMT : T_CHIP_GOOD_S_FMT, fit::CARD[score.worstPatch].name, score.worst);
-  setChip(bad ? T_CHIP_BAD_T : T_CHIP_GOOD_T, sub, bad ? RED : GREEN, T_FOOT_RES);
-}
-
-void enterResult() {
-  fitOK = fit::fitAll(session.counts, BAND_NM, -1, result) && fit::score(session.counts, BAND_NM, score);
-  last = -1;
-  redoing = false;
-  if (fitOK) {                             // the main firmware's saved color used the previous calibration: drop it
-    Preferences saved;
-    if (saved.begin("idropper", false)) { saved.clear(); saved.end(); }
-  }
-  setResultChip();
-  showState(S_RESULT);
-}
-
-// Moves to the first patch still to do, or to the result when all 24 are in.
-void findNext() {
-  current = -1;
-  for (int p : ORDER)
-    if (!(session.done & (1UL << p))) { current = p; return; }
-}
-void enterNext(const char *title, const char *sub, uint16_t color) {
-  findNext();
-  if (current < 0) enterResult();
-  else enterReady(title, sub, color);
-}
-
-// The screen the session is at, after startup and after starting over.
-void resumeSession() {
-  last = -1;
-  enterNext(T_CHIP_READY_T, T_CHIP_READY_S, LIGHT);
+// Asks for a patch.
+void ask(int patch) {
+  current = patch;
+  rejected = false;
+  if (sensorOK) showState(S_READY, T_CALIBRATING, YELLOW, T_FOOT_HOLD);
+  else enterNoSensor();
 }
 
 void startOver() {
@@ -536,82 +652,139 @@ void startOver() {
   session.magic = MAGIC;
   session.gain = AS7343_GAIN_16X;
   prefs.remove("session");
-  redoing = false;
+  redoing = rejected = false;
+  offered = 0;
 }
 
-// Asks for a patch again. While redoing one of a finished set, flash keeps the finished set until the
-// new reading replaces it, so a reset or a lost sensor can't undo it.
-void askAgain(int patch) {
-  session.done &= ~(1UL << patch);
-  if (!redoing) saveSession();
-  last = -1;
-  enterNext(T_CHIP_AGAIN_T, T_CHIP_AGAIN_S, LIGHT);
+// Back to White. The readings after it, only greys at this point, were taken at the wrong gain.
+void redoWhite() {
+  startOver();
+  current = WHITE_PATCH;
+  fail(T_ERR_WHITE);
 }
 
+// The finish: works out the calibration from the 24 readings and prints it.
+void enterResults() {
+  // The checks on the greys leave nothing that can't be fitted, short of a damaged session.
+  if (!fit::fitAll(session.counts, BAND_NM, -1, result) || !fit::score(session.counts, BAND_NM, score)) { redoWhite(); return; }
+  Preferences saved;                       // the main firmware's saved color used the previous calibration: drop it
+  if (saved.begin("idropper", false)) { saved.clear(); saved.end(); }
+
+  if (offered == ALL_DONE) offered = 0;    // the next press redoes the worst patch not offered yet
+  target = -1;
+  for (int p = 0; p < fit::PATCHES; p++)
+    if (!(offered >> p & 1) && (target < 0 || score.each[p] > score.each[target])) target = p;
+
+  char footer[36];
+  snprintf(footer, sizeof(footer), T_FOOT_REDO_FMT, fit::CHART[target].name);
+  current = -1;
+  redoing = rejected = false;
+  printDue = true;
+  showState(S_RESULT, resultBad() ? T_FAILED : T_CALIBRATED, resultBad() ? RED : GREEN, footer);
+}
+
+// On to the first patch still to do, or to the results when all 24 are in.
+void moveOn() {
+  for (int p : ORDER)
+    if (!(session.done >> p & 1)) { ask(p); return; }
+  enterResults();
+}
+
+// Takes the target patch out of the set. Flash keeps the finished set until there is a new reading.
+void redo() {
+  redoing = true;
+  offered |= 1UL << target;
+  session.done &= ~(1UL << target);
+  sensorOK = startSensor();                // nothing checked it on the results screen
+  ask(target);
+}
+
+// Puts back the reading that redo() took out.
 void cancelRedo() {
   session.done = ALL_DONE;
-  findNext();
-  enterResult();
+  enterResults();
 }
 
-void goBack() {
-  if (redoing) { cancelRedo(); return; }
-  int prev = ORDER[0];
-  for (int p : ORDER) {
-    if (p == current) break;
-    prev = p;
+// Where the measurement stands, while the button is held.
+void setLiveFace() {
+  switch (live.status) {
+    case FILLING:     setFace(T_MEASURING, YELLOW, T_FOOT_KEEP); break;
+    case TOO_BRIGHT:  setFace(T_FAILED, RED, T_ERR_BRIGHT); break;
+    case STEADY:      setFace(T_MEASURED, GREEN, T_FOOT_FINISH); break;
+    case WRONG_PATCH: setFace(T_FAILED, RED, T_ERR_PATCH); break;
+    case WRONG_WHITE: setFace(T_FAILED, RED, T_ERR_WHITE); break;
   }
-  askAgain(prev);
 }
 
-void cantRedo() {
-  setChip(T_CHIP_NOSENSOR_T, T_CHIP_REDO_S, RED, T_FOOT_RES);
-  drawChip();
+// The steady reading becomes the current patch's.
+void accept() {
+  memcpy(session.counts[current], live.steady, sizeof(live.steady));
+  session.done |= 1UL << current;
+  session.gain = live.steadyGain;
+  rejected = false;
+  saveSession();
+  Serial.printf("%2d/24  %s\n", __builtin_popcount(session.done), fit::CHART[current].name);
 }
 
-void measure() {
-  setChip(T_CHIP_MEAS_T, T_CHIP_MEAS_S, YELLOW, T_FOOT_CAL_WAIT);
-  state = S_MEASURING;
-  drawChip();
-  delay(300);                              // let the hand settle after the press
-  Outcome o = measurePatch(current);
-  if (o == MEASURED) {
-    Serial.printf("%2d/24  %s\n", __builtin_popcount(session.done), fit::CARD[current].name);
-    last = current;
-    redoing = false;
-    findNext();
-    double lab[3];
-    char sub[80];
-    roughColor(last, lab);
-    bool wrong = looksWrong(last, lab);
-    if (wrong) snprintf(sub, sizeof(sub), T_CHIP_WRONG_S_FMT, fit::CARD[last].name);
-    else snprintf(sub, sizeof(sub), T_CHIP_DONE_S_FMT, fit::CARD[last].name, current < 0 ? "" : fit::CARD[current].name);
-    enterNext(wrong ? T_CHIP_WRONG_T : T_CHIP_DONE_T, sub, wrong ? YELLOW : GREEN);
+// The button was let go. The last steady reading counts, even if the hand nudged the tip right after it.
+void endMeasuring() {
+  bool steady = live.age >= 0 && live.age <= NUDGED;
+  Status s = steady ? live.steadyAs : live.status;
+  if (s == WRONG_WHITE) redoWhite();
+  else if (s == TOO_BRIGHT) fail(T_ERR_BRIGHT);
+  else if (s == WRONG_PATCH && steady && notDarker(live.steady) && !redoing) {
+    session.done &= ~(1UL << --current);   // either grey can be the wrong one, so do the earlier one again too
+    fail(T_ERR_PATCH);
   }
-  else if (o == LOST) {
-    sensorOK = false;
-    if (redoing) { cancelRedo(); cantRedo(); }
-    else enterNoSensor();
+  else if (s == WRONG_PATCH) { rejected = steady; fail(T_ERR_PATCH); }
+  else if (s == STEADY && steady) {
+    accept();
+    showState(S_READY, T_MEASURED, GREEN, session.done == ALL_DONE ? T_FOOT_RESULTS : T_FOOT_NEXT);
   }
-  else if (o == MOVED) enterReady(T_CHIP_MOVED_T, T_CHIP_MOVED_S, RED);
-  else if (o == NOT_WHITE) enterReady(T_CHIP_DARK_T, T_CHIP_DARK_S, RED);
-  else if (o == OVER_WHITE) enterReady(T_CHIP_OVER_T, redoing ? T_CHIP_OVER_REDO_S : T_CHIP_OVER_S, RED);
-  else enterReady(T_CHIP_BRIGHT_T, T_CHIP_BRIGHT_S, RED);
-  lastActivity = millis();
-  prevDown = ignoreUntilRelease = buttonDown;   // a press made while measuring doesn't count
+  else fail(T_ERR_EARLY);
+}
+
+// A press moves on once the patch has a reading. One that only looks wrong can be accepted that way,
+// because without a matrix the check can be mistaken about a color. About a grey it can't.
+void press() {
+  if (rejected && current < WHITE_PATCH) accept();
+  if (measured()) moveOn();
+  else if (redoing) cancelRedo();
+  else if (!rejected) fail(T_ERR_EARLY);
+}
+
+// No computer: the mirror image of the main firmware's charging screen. It pauses everything, and a
+// measurement in progress doesn't count.
+void enterDisconnected(State from) {
+  pausedIn = from;
+  screenOffAt = millis() + MESSAGE_MS;
+  countdownShown = -1;
+  enter(S_DISCONNECTED);
+}
+
+void reconnect() {
+  drawn.asking = false;                    // draw everything
+  if (pausedIn == S_MEASURING) { moveOn(); return; }
+  if (pausedIn == S_RESULT) {              // print again: the Serial Monitor may have missed them
+    printDue = true;
+    printAt = millis() + 1000;             // the computer may still be setting up the connection
+  }
+  enter(pausedIn);
 }
 
 void enterIdle() {
   wakeTo = state;
   state = S_IDLE;
-  backlight(BL_IDLE);
+  showDome();
+  backlight(BL_DIM);
   drawFooter(T_FOOT_WAKE);
 }
 
 void wake() {
   state = wakeTo;
+  showDome();
   backlight(BL_FULL);
-  drawFooter(chip.footer);
+  drawFooter(face.footer);
   ignoreUntilRelease = true;               // the first press only wakes it
 }
 
@@ -636,23 +809,28 @@ void setup() {
   tft.init(240, 320);
   tft.setSPISpeed(20000000);
   tft.setRotation(SCREEN_ROTATION);
-  jewel.begin();                          // off throughout: its light would reach the card
+  jewel.begin();
   jewel.clear();
   jewel.show();
   drawSplash(progress);
   backlight(BL_FULL);
 
   sensorOK = startSensor();
-  delay(2000);                            // long enough to read, and to press for starting over
+  // Startup screen for 2 s: long enough to read, to press for starting over, and for the USB link to show up.
+  for (uint32_t t0 = millis(); millis() - t0 < 2000; delay(20)) updateUsb();
   if (progress && buttonDown) startOver();   // still held at the end, so a stray tap can't discard anything
-  prevDown = ignoreUntilRelease = buttonDown;
-  lastActivity = millis();
   drawn.asking = false;                    // the startup screen is showing: draw everything
-  resumeSession();
+  if (usbPresent) moveOn();
+  else enterDisconnected(S_MEASURING);
 }
 
 // ---------------- loop ----------------
 void loop() {
+  updateUsb();
+  bool paused = state == S_DISCONNECTED || state == S_VIEW;
+  if (!usbPresent && !paused) { enterDisconnected(state == S_IDLE ? wakeTo : state); return; }
+  if (usbPresent && paused) { reconnect(); return; }
+
   uint32_t now = millis();
   bool down = buttonDown;
   bool pressed = down && !prevDown, released = !down && prevDown;
@@ -668,69 +846,72 @@ void loop() {
   if (waiting && now - lastSensorRetry > 2000) {
     lastSensorRetry = now;
     sensorOK = startSensor();
-    if (sensorOK && state == S_NO_SENSOR) { enterReady(T_CHIP_FOUND_T, T_CHIP_FOUND_S, GREEN); return; }
+    if (sensorOK && state == S_NO_SENSOR) { ask(current); return; }
     if (sensorOK) {                        // stays dimmed: the next press only wakes it
       wakeTo = S_READY;
-      setChip(T_CHIP_FOUND_T, T_CHIP_FOUND_S, GREEN, canGoBack() ? T_FOOT_CAL_BACK : T_FOOT_CAL_PRESS);
-      drawChip();
-      drawFooter(T_FOOT_WAKE);
+      setFace(T_CALIBRATING, YELLOW, T_FOOT_HOLD);
+      drawHeader(face.title, face.color);
     }
   }
 
-  bool held = down && now - pressedAt > HOLD_MS;
+  // The newest results print as soon as there is room for all of it. Printouts wait in memory until the
+  // Serial Monitor is open, so earlier ones can fill it.
+  bool atResult = state == S_RESULT || (state == S_IDLE && wakeTo == S_RESULT);
+  if (printDue && atResult && (int32_t)(now - printAt) >= 0 && Serial.availableForWrite() >= (int)PRINT_SIZE) {
+    printCalibration();
+    printDue = false;
+  }
+
+  bool held = down && !ignoreUntilRelease && now - pressedAt >= HOLD_MS;
   switch (state) {
     case S_READY:
-      if (pressed) {
-        setChip(T_CHIP_PRESSED_T, T_CHIP_PRESSED_S, YELLOW, canGoBack() ? T_FOOT_CAL_RELBACK : T_FOOT_CAL_RELEASE);
-        drawChip();
-        state = S_PRESSED;
-      } else if (now - lastActivity > IDLE_MS) enterIdle();
+      if (held) {
+        if (!startMeasuring()) { enterNoSensor(); break; }
+        state = S_MEASURING;
+        setLiveFace();
+        showDome();
+        drawScreen();
+      } else if (released) press();
+      else if (now - lastActivity > IDLE_MS) enterIdle();
       break;
 
-    case S_PRESSED:
-      if (released) measure();             // on release, so the press can't tilt the tip
-      else if (held && canGoBack()) { ignoreUntilRelease = true; goBack(); }
+    case S_MEASURING: {
+      if (!down) { endMeasuring(); break; }
+      Status was = live.status;
+      if (!takeReading()) { enterNoSensor(); break; }
+      if (live.status != was) { setLiveFace(); drawFace(); }
+      drawReading();
       break;
-
-    case S_MEASURING:                      // measure() leaves it before returning
-      break;
+    }
 
     case S_NO_SENSOR:
-      if (now - lastActivity > IDLE_MS) enterIdle();
+      if (released && redoing) cancelRedo();
+      else if (now - lastActivity > IDLE_MS) enterIdle();
       break;
 
     case S_RESULT:
-      if (pressed) {
-        if (fitOK) setChip(T_CHIP_PRINT_T, T_CHIP_PRINT_S, YELLOW, T_FOOT_RES_RELEASE);
-        else setChip(T_CHIP_KEEP_T, T_CHIP_KEEP_S, YELLOW, T_FOOT_RES_NONE);
-        drawChip();
-        state = S_RESULT_PRESSED;
-      } else if (now - lastActivity > IDLE_MS) enterIdle();
-      break;
-
-    case S_RESULT_PRESSED:
-      if (released) {
-        if (fitOK) {
-          if (Serial.availableForWrite() >= PRINT_SIZE) {
-            printCalibration();
-            setChip(T_CHIP_PRINTED_T, T_CHIP_PRINTED_S, GREEN, T_FOOT_RES);
-          } else setChip(T_CHIP_UNREAD_T, T_CHIP_UNREAD_S, YELLOW, T_FOOT_RES);   // it would be cut short
-        } else setResultChip();
-        drawChip();
-        state = S_RESULT;
-      } else if (held) {
-        ignoreUntilRelease = true;
-        if (!fitOK) { startOver(); resumeSession(); }
-        else if ((sensorOK = startSensor())) { redoing = true; askAgain(score.worstPatch); }
-        else {                             // nothing to redo it with: keep the finished set
-          state = S_RESULT;
-          cantRedo();
-        }
-      }
+      if (pressed) redo();
+      else if (now - lastActivity > IDLE_MS) enterIdle();
       break;
 
     case S_IDLE:
       if (pressed) wake();
+      break;
+
+    case S_DISCONNECTED:                   // a countdown, then the display is off
+      if (pressed) {
+        state = S_VIEW;
+        if (!screenAwake) { screenOn(); drawDisconnected(); }
+        drawFooter(T_FOOT_PEEK);
+        backlight(BL_DIM);
+      } else if (screenAwake) {
+        drawCountdown();
+        if ((int32_t)(now - screenOffAt) > 0) screenOff();
+      }
+      break;
+
+    case S_VIEW:                           // while held
+      if (!down) { state = S_DISCONNECTED; screenOff(); }
       break;
   }
   delay(5);

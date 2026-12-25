@@ -17,16 +17,16 @@ namespace fit {
 
 const int PATCHES = 24, FIRST_GREY = 18;
 
-// In card order: dark skin at the top left, rows of six, white to black along the bottom.
-// L*a*b* (D50, 2 degree) as published by X-Rite for cards made from November 2014 on.
+// In chart order: Dark Skin at the top left, rows of six, white to black along the bottom.
+// L*a*b* (D50, 2 degree) as published by X-Rite for charts made from November 2014 on.
 struct Patch { const char *name; float L, a, b; };
-const Patch CARD[PATCHES] = {
-  {"Dark skin", 37.54f, 14.37f, 14.92f},      {"Light skin", 64.66f, 19.27f, 17.50f},
-  {"Blue sky", 49.32f, -3.82f, -22.54f},      {"Foliage", 43.46f, -12.74f, 22.72f},
-  {"Blue flower", 54.94f, 9.61f, -24.79f},    {"Bluish green", 70.48f, -32.26f, -0.37f},
-  {"Orange", 62.73f, 35.83f, 56.50f},         {"Purplish blue", 39.43f, 10.75f, -45.17f},
-  {"Moderate red", 50.57f, 48.64f, 16.67f},   {"Purple", 30.10f, 22.54f, -20.87f},
-  {"Yellow green", 71.77f, -24.13f, 58.19f},  {"Orange yellow", 71.51f, 18.24f, 67.37f},
+const Patch CHART[PATCHES] = {
+  {"Dark Skin", 37.54f, 14.37f, 14.92f},      {"Light Skin", 64.66f, 19.27f, 17.50f},
+  {"Blue Sky", 49.32f, -3.82f, -22.54f},      {"Foliage", 43.46f, -12.74f, 22.72f},
+  {"Blue Flower", 54.94f, 9.61f, -24.79f},    {"Bluish Green", 70.48f, -32.26f, -0.37f},
+  {"Orange", 62.73f, 35.83f, 56.50f},         {"Purplish Blue", 39.43f, 10.75f, -45.17f},
+  {"Moderate Red", 50.57f, 48.64f, 16.67f},   {"Purple", 30.10f, 22.54f, -20.87f},
+  {"Yellow Green", 71.77f, -24.13f, 58.19f},  {"Orange Yellow", 71.51f, 18.24f, 67.37f},
   {"Blue", 28.37f, 15.42f, -49.80f},          {"Green", 54.38f, -39.72f, 32.27f},
   {"Red", 42.43f, 51.05f, 28.62f},            {"Yellow", 81.80f, 2.67f, 80.41f},
   {"Magenta", 50.63f, 51.28f, -14.12f},       {"Cyan", 49.57f, -29.71f, -28.32f},
@@ -50,7 +50,7 @@ const float GREY[PATCHES - FIRST_GREY][cm::BANDS_ALL] = {
 // A patch's true XYZ in daylight (D65): the published D50 value moved over with the Bradford
 // transform, then scaled to the white that color_math.h uses.
 inline void targetXYZ(int p, double *out) {
-  const double fy = (CARD[p].L + 16) / 116, f[3] = {fy + CARD[p].a / 500, fy, fy - CARD[p].b / 200};
+  const double fy = (CHART[p].L + 16) / 116, f[3] = {fy + CHART[p].a / 500, fy, fy - CHART[p].b / 200};
   const double white50[3] = {0.96422, 1.0, 0.82521}, white65[3] = {0.95047, 1.0, 1.08883};
   const double bradford[3][3] = {{ 0.9555766, -0.0230393, 0.0631636},
                                  {-0.0282895,  1.0099416, 0.0210077},

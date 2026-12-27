@@ -44,7 +44,7 @@ const uint16_t SENSOR_LED_MA = 12;
 const uint16_t FULL_SCALE    = 18000;                   // AS7343 counts at the library's default timing
 const int      READINGS      = 6;                       // averaged, about 2 s
 const int      NUDGED        = 2;                       // readings the hand may spoil while letting go
-const float    BAD_PATCH     = 15;                      // a worst patch over this dE was probably mismeasured
+const float    BAD_PATCH     = 15;                      // over this dE, a patch was probably mismeasured
 const uint32_t HOLD_MS       = 500;                     // a press this long is a hold, and measures
 const uint32_t IDLE_MS       = 2UL * 60 * 1000;         // no input -> dim
 const uint32_t MESSAGE_MS    = 10000;                   // no computer: message shown, then the display goes off
@@ -92,10 +92,10 @@ cm::Calibration result;
 fit::Score score;
 bool printDue = false;
 
-// Measuring patches of a finished set again, from the results screen: worst first.
+// Measuring patches of a finished set again, from the results screen.
 bool redoing = false;
 int target = 0;           // the patch the next press redoes
-uint32_t offered = 0;     // patches already offered, one bit each like Session.done
+uint32_t ruledOut = 0;    // patches redone while it FAILED, one bit each like Session.done
 
 // The measurement in progress. While the button is held, readings keep coming in and the newest
 // READINGS of them are averaged. An average counts once they all agree.
@@ -508,17 +508,17 @@ void drawPatchText() {
 
 bool resultBad() { return score.worst > BAD_PATCH; }
 
-// The average, the worst patch, and one bar per patch in its own color: the taller, the further off.
+// The average, the patch to redo, and one bar per patch in its own color: the taller, the further off.
 void drawResults() {
   char buf[40];
   snprintf(buf, sizeof(buf), T_AVERAGE_FMT, score.mean);
-  textAt(12, 134, buf, 2, WHITE);
-  snprintf(buf, sizeof(buf), T_WORST_FMT, fit::CHART[score.worstPatch].name);
-  textAt(12, 155, buf, 1, GRAY);
-  snprintf(buf, sizeof(buf), T_WORST_DE_FMT, score.worst);
-  textAt(228 - textWidth(buf, 1), 155, buf, 1, GRAY);
+  textAt(12, 138, buf, 2, WHITE);
+  snprintf(buf, sizeof(buf), resultBad() ? T_SUSPECT_FMT : T_WORST_FMT, fit::CHART[target].name);
+  textAt(12, 161, buf, 1, GRAY);
+  snprintf(buf, sizeof(buf), T_PATCH_DE_FMT, score.each[target]);
+  textAt(228 - textWidth(buf, 1), 161, buf, 1, GRAY);
   for (int p = 0; p < fit::PATCHES; p++) {
-    int h = score.worst > 0 ? max(1, (int)lroundf(74 * score.each[p] / score.worst)) : 1;
+    int h = score.worst > 0 ? max(1, (int)lroundf(72 * score.each[p] / score.worst)) : 1;
     tft.fillRect(12 + 9 * p, 250 - h, 7, h, trueColor(p));
   }
   tft.drawFastHLine(12, 250, 216, LINE);
@@ -576,7 +576,7 @@ void printCalibration() {
   Serial.println("// measured on: another sensor, LED or tip needs its own.");
   Serial.printf("// Leave-one-out error on the ColorChecker: mean dE %.2f, worst dE %.2f (%s).\n", score.mean, score.worst,
                 fit::CHART[score.worstPatch].name);
-  if (resultBad()) Serial.println("// FAILED: the worst patch was probably mismeasured. Redo it before using this.");
+  if (resultBad()) Serial.println("// FAILED: at least one patch was probably mismeasured. Redo it before using this.");
   Serial.println("#pragma once\n#include \"color_math.h\"\n\nconst cm::Calibration CAL = {");
   Serial.printf("  %u,  // sensor gain (as7343_gain_t)\n", session.gain);
   printRow("  {", result.scale, cm::BANDS_ALL, "%.6ef", "},\n");
@@ -592,11 +592,11 @@ void printCalibration() {
 }
 
 // ---------------- dome ----------------
-// The dome lights up in a patch's color once its reading counts, and in the worst patch's color on the
-// results. Same rule as the main firmware: the hue at full strength, and lightness sets how strongly it
+// The dome lights up in a patch's color once its reading counts, and in the framed patch's color on
+// the results. Same rule as the main firmware: the hue at full strength, and lightness sets how strongly it
 // glows (35% for black up to 100% for white). Everywhere else it is off.
 void showDome() {
-  int p = state == S_DISCONNECTED || state == S_VIEW ? -1 : current < 0 ? score.worstPatch : measured() ? current : -1;
+  int p = state == S_DISCONNECTED || state == S_VIEW ? -1 : current < 0 ? target : measured() ? current : -1;
   if (p < 0) jewel.clear();
   else {
     double xyz[3];
@@ -653,7 +653,7 @@ void startOver() {
   session.gain = AS7343_GAIN_16X;
   prefs.remove("session");
   redoing = rejected = false;
-  offered = 0;
+  ruledOut = 0;
 }
 
 // Back to White. The readings after it, only grays at this point, were taken at the wrong gain.
@@ -670,10 +670,12 @@ void enterResults() {
   Preferences saved;                       // the main firmware's saved color used the previous calibration: drop it
   if (saved.begin("idropper", false)) { saved.clear(); saved.end(); }
 
-  if (offered == ALL_DONE) offered = 0;    // the next press redoes the worst patch not offered yet
+  // The next press redoes the worst patch. While it FAILED, one that was redone already is ruled out: a
+  // wrong reading also throws off the patches near its color, and one of those can look worse than it.
+  if (!resultBad() || ruledOut == ALL_DONE) ruledOut = 0;
   target = -1;
   for (int p = 0; p < fit::PATCHES; p++)
-    if (!(offered >> p & 1) && (target < 0 || score.each[p] > score.each[target])) target = p;
+    if (!(ruledOut >> p & 1) && (target < 0 || score.each[p] > score.each[target])) target = p;
 
   char footer[36];
   snprintf(footer, sizeof(footer), T_FOOT_REDO_FMT, fit::CHART[target].name);
@@ -694,7 +696,6 @@ void moveOn() {
 // Takes the target patch out of the set. Flash keeps the finished set until there is a new reading.
 void redo() {
   redoing = true;
-  offered |= 1UL << target;
   session.done &= ~(1UL << target);
   sensorOK = startSensor();                // nothing checked it on the results screen
   ask(target);
@@ -722,6 +723,7 @@ void accept() {
   memcpy(session.counts[current], live.steady, sizeof(live.steady));
   session.done |= 1UL << current;
   session.gain = live.steadyGain;
+  if (redoing) ruledOut |= 1UL << current;
   rejected = false;
   saveSession();
   Serial.printf("%2d/24  %s\n", __builtin_popcount(session.done), fit::CHART[current].name);

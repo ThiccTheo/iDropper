@@ -9,7 +9,7 @@ happening and how many patches are done. The footer says what the button does, o
 chart, then the patch's color with your measurement beside it.
 
 **The button does two things.** On a patch, holding it measures, as often as you like, and a press (under half a second)
-moves on. On the results, which are the finish, any press redoes the worst patch.
+moves on. On the results, which are the finish, any press redoes the framed patch.
 
 **The count is what is done.** It goes up when a reading counts and down when that patch is measured again, so it always
 matches the filled patches. At 24/24, the results are one press away.
@@ -33,7 +33,7 @@ stateDiagram-v2
     READY --> MEASURING: held
     MEASURING --> READY: released
     READY --> RESULT: pressed, all 24 done or a redo cancelled
-    RESULT --> READY: pressed, redo the worst patch
+    RESULT --> READY: pressed, redo the framed patch
 
     MEASURING --> NO_SENSOR: sensor lost
     READY --> NO_SENSOR: held, no sensor
@@ -103,7 +103,7 @@ sensor coming back or the results opening, it does nothing more until the button
 | 12 | Sensor not found | NO_SENSOR | only in a redo: press → back to the results | sensor responds → 2 (retried every 2 s); 2 min → 7 |
 | **Results** | | | | |
 | 13 | Calibrated | RESULT | press → redo, 2 | press; 2 min → 7 |
-| 14 | Failed (the worst patch is over dE 15) | RESULT | press → redo, 2 | press; 2 min → 7 |
+| 14 | Failed (a patch is over dE 15) | RESULT | press → redo, 2 | press; 2 min → 7 |
 | **Disconnected** | | | | |
 | 15 | Disconnected | DISCONNECTED | hold → 16 | computer connected → the screen it came from; 10 s → 17 |
 | 16 | Disconnected: view | VIEW | release → 17 | release; computer connected → the screen it came from |
@@ -114,7 +114,7 @@ same screens follow.
 
 **Colors** mean the same as in the main firmware: yellow is in progress, green is done, and red is a problem.
 
-**The Jewel** lights up in a patch's own color once its reading counts, and in the worst patch's color on the results.
+**The Jewel** lights up in a patch's own color once its reading counts, and in the framed patch's color on the results.
 It dims with the screen. Everywhere else it is off, so if it stays off when you let go, the reading didn't count.
 
 ## Robustness
@@ -135,8 +135,10 @@ It dims with the screen. Everywhere else it is off, so if it stays off when you 
 - A color is "Wrong patch" when another patch fits it much better. Before there is a matrix, that can be a mistake, so a
   press accepts it.
 - Only the results show dE. Before all 24 patches are in, even a perfect reading would show a large one.
-- Redoing starts with the worst patch, then offers the next worst, so one patch that can't get better doesn't block the
-  others. The newest reading always counts, not the best one: picking lucky readings would make the score meaningless.
+- On the results, the frame, the name, the dome and the footer are always about the same patch: the worst one, even if it
+  was just redone. When it FAILED, it is the worst one not redone yet, called the suspect. A wrong reading also throws
+  off patches of a similar color, and one of those can look worse than the mistake itself, so redoing it rules it out.
+- The newest reading always counts, not the best one: picking lucky readings would make the score meaningless.
 - Until a redone patch is measured, the finished set stays in flash. A press, a reset or a lost sensor all lead back to
   it.
 - White sets the sensor's gain, which is saved together with its reading. Redoing it from the results keeps that gain,

@@ -125,12 +125,12 @@ inside one patch, which rules out the Mini and Nano. Keep the chart clean and ou
    not an exact match. To measure it again, hold the button again, as often as you like. When it looks right, **press**
    the button for the next patch.
 5. After the last patch, press once more for the results. **CALIBRATED** means it worked. If it says **FAILED**, press
-   the button to redo the framed patch.
+   the button to redo the suspect. If it still fails after that, it moves on to the next one.
 6. Open the Serial Monitor at 115200 baud. The results have already printed. Save everything between the two dashed
    lines of the last printout as `firmware/idropper/calibration.h`.
 
-You can stop there. To improve the results, press the button to redo the worst patch, then the next worst, for as long
-as it helps. Each new set prints too, so use the last one.
+You can stop there. To improve the results, press the button to redo the worst patch, for as long as it helps. Each new
+set prints too, so use the last one.
 
 If the dome stays off when you let go, the reading didn't count, and the bottom of the screen says why. **Wrong White**
 means that White was measured on another patch, which only shows on the next one, so the sketch goes back to White.

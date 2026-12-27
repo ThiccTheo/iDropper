@@ -394,11 +394,11 @@ def results(errors):
     worst = errors.index(max(errors))
     bad = errors[worst] > 15
     s = chart("T_FAILED" if bad else "T_CALIBRATED", RED if bad else GREEN, C["T_FOOT_REDO_FMT"] % CHART[worst][0], 24, worst)
-    s.text(12, 134, C["T_AVERAGE_FMT"] % (sum(errors) / 24), 2, WHITE)
-    s.text(12, 155, C["T_WORST_FMT"] % CHART[worst][0], 1, GRAY)
-    s.right(228, 155, C["T_WORST_DE_FMT"] % errors[worst], 1, GRAY)
+    s.text(12, 138, C["T_AVERAGE_FMT"] % (sum(errors) / 24), 2, WHITE)
+    s.text(12, 161, C["T_SUSPECT_FMT" if bad else "T_WORST_FMT"] % CHART[worst][0], 1, GRAY)
+    s.right(228, 161, C["T_PATCH_DE_FMT"] % errors[worst], 1, GRAY)
     for p, e in enumerate(errors):
-        h = max(1, round(74 * e / errors[worst]))
+        h = max(1, round(72 * e / errors[worst]))
         s.rect(12 + 9 * p, 250 - h, 7, h, hex_of(chart_rgb(p)))
     s.rect(12, 250, 216, 1, LINE)
     s.text(12, 260, C["T_BAD_1" if bad else "T_GOOD_1"], 1, LIGHT)
@@ -540,10 +540,10 @@ calibrate_groups = [
   ("Results", [
     ("13. Calibrated", results(GOOD), 1.0,
      "The finish: the results have already printed. Each bar is how far off a patch is when predicted from the other 23.",
-     ["Done: copy them from the Serial Monitor.", "Press or hold → redo the framed patch → 2.", IDLE], (dome_color(chart_rgb(12)), "Blue, the worst patch")),
+     ["Done: copy them from the Serial Monitor.", "Press or hold → redo the worst patch → 2.", IDLE], (dome_color(chart_rgb(12)), "Blue, the worst patch")),
     ("14. Failed", results(BAD), 1.0,
-     "The worst patch is over dE 15, so it was probably mismeasured.",
-     ["Press or hold → redo the framed patch → 2.", IDLE], (dome_color(chart_rgb(15)), "Yellow, the worst patch")),
+     "A patch is over dE 15, so one was probably mismeasured. The suspect is the worst one you haven't redone yet.",
+     ["Press or hold → redo the framed patch → 2.", IDLE], (dome_color(chart_rgb(15)), "Yellow, the suspect")),
   ]),
   ("Disconnected (no computer)", [
     ("15. Disconnected", disconnected(14), DIM,

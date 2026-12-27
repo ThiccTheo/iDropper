@@ -646,33 +646,33 @@
 <circle cx="18.5" cy="305.5" r="6" fill="none" stroke="#c6c3c6"/>
 <circle cx="18.5" cy="305.5" r="2" fill="#c6c3c6" stroke="none"/>
 <text x="32" y="309" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="149" lengthAdjust="spacingAndGlyphs">Press button to redo Blue</text>
-<text x="12" y="148" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="166" lengthAdjust="spacingAndGlyphs">Average dE 2.2</text>
-<text x="12" y="162" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="101" lengthAdjust="spacingAndGlyphs">Worst patch: Blue</text>
-<text x="193" y="162" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="35" lengthAdjust="spacingAndGlyphs">dE 6.1</text>
-<rect x="12" y="235" width="7" height="15" rx="0" fill="#744f41"/>
+<text x="12" y="152" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="166" lengthAdjust="spacingAndGlyphs">Average dE 2.2</text>
+<text x="12" y="168" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="65" lengthAdjust="spacingAndGlyphs">Worst: Blue</text>
+<text x="193" y="168" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="35" lengthAdjust="spacingAndGlyphs">dE 6.1</text>
+<rect x="12" y="236" width="7" height="14" rx="0" fill="#744f41"/>
 <rect x="21" y="231" width="7" height="19" rx="0" fill="#c5907f"/>
 <rect x="30" y="226" width="7" height="24" rx="0" fill="#5b789b"/>
 <rect x="39" y="237" width="7" height="13" rx="0" fill="#5b6c40"/>
-<rect x="48" y="221" width="7" height="29" rx="0" fill="#837faf"/>
-<rect x="57" y="214" width="7" height="36" rx="0" fill="#5fbdac"/>
-<rect x="66" y="216" width="7" height="34" rx="0" fill="#e07c30"/>
-<rect x="75" y="223" width="7" height="27" rx="0" fill="#455aa7"/>
-<rect x="84" y="227" width="7" height="23" rx="0" fill="#c5505f"/>
-<rect x="93" y="209" width="7" height="41" rx="0" fill="#5d3a68"/>
-<rect x="102" y="229" width="7" height="21" rx="0" fill="#9cbb3a"/>
+<rect x="48" y="222" width="7" height="28" rx="0" fill="#837faf"/>
+<rect x="57" y="215" width="7" height="35" rx="0" fill="#5fbdac"/>
+<rect x="66" y="217" width="7" height="33" rx="0" fill="#e07c30"/>
+<rect x="75" y="224" width="7" height="26" rx="0" fill="#455aa7"/>
+<rect x="84" y="228" width="7" height="22" rx="0" fill="#c5505f"/>
+<rect x="93" y="210" width="7" height="40" rx="0" fill="#5d3a68"/>
+<rect x="102" y="230" width="7" height="20" rx="0" fill="#9cbb3a"/>
 <rect x="111" y="225" width="7" height="25" rx="0" fill="#e3a127"/>
-<rect x="120" y="176" width="7" height="74" rx="0" fill="#283e91"/>
-<rect x="129" y="215" width="7" height="35" rx="0" fill="#3d9346"/>
-<rect x="138" y="210" width="7" height="40" rx="0" fill="#b23639"/>
-<rect x="147" y="228" width="7" height="22" rx="0" fill="#ecc70f"/>
-<rect x="156" y="218" width="7" height="32" rx="0" fill="#bf4f92"/>
-<rect x="165" y="205" width="7" height="45" rx="0" fill="#0085a5"/>
-<rect x="174" y="240" width="7" height="10" rx="0" fill="#f1f2eb"/>
+<rect x="120" y="178" width="7" height="72" rx="0" fill="#283e91"/>
+<rect x="129" y="216" width="7" height="34" rx="0" fill="#3d9346"/>
+<rect x="138" y="211" width="7" height="39" rx="0" fill="#b23639"/>
+<rect x="147" y="229" width="7" height="21" rx="0" fill="#ecc70f"/>
+<rect x="156" y="219" width="7" height="31" rx="0" fill="#bf4f92"/>
+<rect x="165" y="206" width="7" height="44" rx="0" fill="#0085a5"/>
+<rect x="174" y="241" width="7" height="9" rx="0" fill="#f1f2eb"/>
 <rect x="183" y="243" width="7" height="7" rx="0" fill="#c9cac9"/>
 <rect x="192" y="239" width="7" height="11" rx="0" fill="#a1a3a3"/>
 <rect x="201" y="237" width="7" height="13" rx="0" fill="#797979"/>
 <rect x="210" y="233" width="7" height="17" rx="0" fill="#535455"/>
-<rect x="219" y="227" width="7" height="23" rx="0" fill="#323232"/>
+<rect x="219" y="228" width="7" height="22" rx="0" fill="#323232"/>
 <rect x="12" y="250" width="216" height="1" rx="0" fill="#393c39"/>
 <text x="12" y="267" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="215" lengthAdjust="spacingAndGlyphs">Copy results from USB Serial Monitor</text>
 <text x="12" y="281" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="125" lengthAdjust="spacingAndGlyphs">Save as calibration.h</text></g>
@@ -680,7 +680,7 @@
 <text x="34" y="3965.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">bar is how far off a patch is when predicted from</text>
 <text x="34" y="3982.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">the other 23.</text>
 <text x="34" y="4007.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Done: copy them from the Serial Monitor.</text>
-<text x="34" y="4024.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Press or hold → redo the framed patch → 2.</text>
+<text x="34" y="4024.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Press or hold → redo the worst patch → 2.</text>
 <text x="34" y="4041.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ No input for 2 min → 7.</text>
 <circle cx="47" cy="4078" r="11" fill="#466dff" stroke="#8c8c84" stroke-width="1.5"/>
 <text x="66" y="4083" font-size="13" font-family="Segoe UI, Arial" fill="#555">Dome: Blue, the worst patch</text>
@@ -721,42 +721,43 @@
 <circle cx="18.5" cy="305.5" r="6" fill="none" stroke="#c6c3c6"/>
 <circle cx="18.5" cy="305.5" r="2" fill="#c6c3c6" stroke="none"/>
 <text x="32" y="309" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="161" lengthAdjust="spacingAndGlyphs">Press button to redo Yellow</text>
-<text x="12" y="148" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="166" lengthAdjust="spacingAndGlyphs">Average dE 8.0</text>
-<text x="12" y="162" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="113" lengthAdjust="spacingAndGlyphs">Worst patch: Yellow</text>
-<text x="187" y="162" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="41" lengthAdjust="spacingAndGlyphs">dE 38.6</text>
+<text x="12" y="152" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="166" lengthAdjust="spacingAndGlyphs">Average dE 8.0</text>
+<text x="12" y="168" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="89" lengthAdjust="spacingAndGlyphs">Suspect: Yellow</text>
+<text x="187" y="168" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="41" lengthAdjust="spacingAndGlyphs">dE 38.6</text>
 <rect x="12" y="233" width="7" height="17" rx="0" fill="#744f41"/>
-<rect x="21" y="236" width="7" height="14" rx="0" fill="#c5907f"/>
-<rect x="30" y="238" width="7" height="12" rx="0" fill="#5b789b"/>
+<rect x="21" y="237" width="7" height="13" rx="0" fill="#c5907f"/>
+<rect x="30" y="239" width="7" height="11" rx="0" fill="#5b789b"/>
 <rect x="39" y="234" width="7" height="16" rx="0" fill="#5b6c40"/>
 <rect x="48" y="240" width="7" height="10" rx="0" fill="#837faf"/>
-<rect x="57" y="237" width="7" height="13" rx="0" fill="#5fbdac"/>
-<rect x="66" y="227" width="7" height="23" rx="0" fill="#e07c30"/>
+<rect x="57" y="238" width="7" height="12" rx="0" fill="#5fbdac"/>
+<rect x="66" y="228" width="7" height="22" rx="0" fill="#e07c30"/>
 <rect x="75" y="241" width="7" height="9" rx="0" fill="#455aa7"/>
-<rect x="84" y="233" width="7" height="17" rx="0" fill="#c5505f"/>
+<rect x="84" y="234" width="7" height="16" rx="0" fill="#c5505f"/>
 <rect x="93" y="240" width="7" height="10" rx="0" fill="#5d3a68"/>
-<rect x="102" y="231" width="7" height="19" rx="0" fill="#9cbb3a"/>
+<rect x="102" y="232" width="7" height="18" rx="0" fill="#9cbb3a"/>
 <rect x="111" y="229" width="7" height="21" rx="0" fill="#e3a127"/>
 <rect x="120" y="237" width="7" height="13" rx="0" fill="#283e91"/>
-<rect x="129" y="230" width="7" height="20" rx="0" fill="#3d9346"/>
+<rect x="129" y="231" width="7" height="19" rx="0" fill="#3d9346"/>
 <rect x="138" y="238" width="7" height="12" rx="0" fill="#b23639"/>
-<rect x="147" y="176" width="7" height="74" rx="0" fill="#ecc70f"/>
-<rect x="156" y="235" width="7" height="15" rx="0" fill="#bf4f92"/>
-<rect x="165" y="234" width="7" height="16" rx="0" fill="#0085a5"/>
+<rect x="147" y="178" width="7" height="72" rx="0" fill="#ecc70f"/>
+<rect x="156" y="236" width="7" height="14" rx="0" fill="#bf4f92"/>
+<rect x="165" y="235" width="7" height="15" rx="0" fill="#0085a5"/>
 <rect x="174" y="244" width="7" height="6" rx="0" fill="#f1f2eb"/>
 <rect x="183" y="246" width="7" height="4" rx="0" fill="#c9cac9"/>
 <rect x="192" y="245" width="7" height="5" rx="0" fill="#a1a3a3"/>
 <rect x="201" y="244" width="7" height="6" rx="0" fill="#797979"/>
-<rect x="210" y="242" width="7" height="8" rx="0" fill="#535455"/>
+<rect x="210" y="243" width="7" height="7" rx="0" fill="#535455"/>
 <rect x="219" y="240" width="7" height="10" rx="0" fill="#323232"/>
 <rect x="12" y="250" width="216" height="1" rx="0" fill="#393c39"/>
 <text x="12" y="267" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="173" lengthAdjust="spacingAndGlyphs">Set tip flush on framed patch</text>
 <text x="12" y="281" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="203" lengthAdjust="spacingAndGlyphs">If still failing: restart and hold</text></g>
-<text x="394" y="3948.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">The worst patch is over dE 15, so it was probably</text>
-<text x="394" y="3965.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">mismeasured.</text>
-<text x="394" y="3990.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Press or hold → redo the framed patch → 2.</text>
-<text x="394" y="4007.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ No input for 2 min → 7.</text>
+<text x="394" y="3948.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">A patch is over dE 15, so one was probably</text>
+<text x="394" y="3965.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">mismeasured. The suspect is the worst one you</text>
+<text x="394" y="3982.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">haven't redone yet.</text>
+<text x="394" y="4007.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Press or hold → redo the framed patch → 2.</text>
+<text x="394" y="4024.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ No input for 2 min → 7.</text>
 <circle cx="407" cy="4078" r="11" fill="#ffd710" stroke="#8c8c84" stroke-width="1.5"/>
-<text x="426" y="4083" font-size="13" font-family="Segoe UI, Arial" fill="#555">Dome: Yellow, the worst patch</text>
+<text x="426" y="4083" font-size="13" font-family="Segoe UI, Arial" fill="#555">Dome: Yellow, the suspect</text>
 <text x="24" y="4150" font-size="20" font-weight="bold" font-family="Segoe UI, Arial" fill="#333">Disconnected (no computer)</text>
 <rect x="24" y="4158" width="1432" height="1" fill="#cfcfc6"/>
 <rect x="20" y="4166" width="344" height="624" rx="10" fill="#fff" stroke="#d4d4cc"/>

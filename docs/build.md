@@ -42,6 +42,23 @@ Cut a 5 × 10-hole piece of stripboard and file its edges until it fits the pock
 > [!WARNING]
 > Solder the battery last, one lead at a time. Its side of the power switch is live even when the switch is off.
 
+Start with the small parts, before any wires:
+
+<table>
+  <tr>
+    <td><img src="../images/stripboard-parts.jpg" width="250" alt="Stripboard from the side, with two standing resistors and a small capacitor"></td>
+    <td><img src="../images/jewel-capacitor.jpg" width="250" alt="Capacitor lying on the back of the Jewel, soldered to GND and 5V DC Power"></td>
+    <td><img src="../images/jewel-resistor.jpg" width="250" alt="Resistor standing in the Jewel's Data Input hole, beside the capacitor"></td>
+  </tr>
+  <tr>
+    <td>Stripboard: R2 and R3 stand up, with C2 beside them</td>
+    <td>Jewel: C1 lies flat, with its stripe on the GND side</td>
+    <td>Jewel: R1 stands in Data Input, with its top lead left long</td>
+  </tr>
+</table>
+
+Then add the wires and fit everything into the case:
+
 <table>
   <tr>
     <td><img src="../images/stripboard.jpg" width="190" alt="Stripboard with its parts and wires"></td>

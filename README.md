@@ -7,7 +7,7 @@
 
 **A handheld spectral color picker. Touch it to a surface, and it tells you the color.**
 
-![iDropper](images/hero.jpg)
+<img src="images/hero.jpg" width="640" alt="iDropper on a desk, showing its startup screen">
 
 iDropper measures how a surface reflects light in 11 bands across the visible spectrum, corrects the result
 against a ColorChecker reference chart, and shows the color's name, hex, RGB and CIELAB values. A dome on the end
@@ -17,8 +17,8 @@ The project covers the whole device: electronics, a 3D-printed case, firmware an
 
 <table>
   <tr>
-    <td><img src="images/demo.gif" height="300" alt="Demo: with the tip on a blue panel, the screen and dome turn blue"></td>
-    <td><img src="images/scan.jpg" height="300" alt="A measured color on the screen, with its name, hex code and spectrum"></td>
+    <td><img src="images/demo.gif" height="300" alt="Demo: with the tip on a blue-gray chair, the screen and dome change from red to blue, and the screen names the color"></td>
+    <td><img src="images/scan.jpg" height="300" alt="A measured red on the screen, with its name, hex code and spectrum, and the dome glowing red"></td>
     <td><img src="images/in-hand.jpg" height="300" alt="iDropper held in one hand like a remote"></td>
   </tr>
   <tr>

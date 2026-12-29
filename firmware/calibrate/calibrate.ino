@@ -75,7 +75,7 @@ Preferences prefs;
 
 // ---------------- saved data (flash) ----------------
 // Written after every patch, so a reset or a loose cable doesn't lose the session.
-const uint32_t MAGIC = 0x43433234;   // "CC24"
+const uint32_t MAGIC = 0x43433235;   // "CC25": sessions from before the gain was chosen this way are dropped
 const uint32_t ALL_DONE = (1UL << fit::PATCHES) - 1;
 struct Session { uint32_t magic, done; uint8_t gain; float counts[fit::PATCHES][cm::BANDS_ALL]; };
 Session session;                     // done has one bit per patch
@@ -102,7 +102,7 @@ uint32_t ruledOut = 0;    // patches redone while it FAILED, one bit each like S
 enum Status { FILLING, TOO_BRIGHT, STEADY, WRONG_PATCH, WRONG_WHITE };
 struct Live {
   Status status;
-  uint8_t gain;
+  uint8_t gain, gainLimit;         // gainLimit: the highest one that isn't too much for White
   float window[READINGS][cm::BANDS_ALL];
   int count, next;                 // readings in the window, and where the next one goes
   float steady[cm::BANDS_ALL];     // the last average that counted
@@ -207,8 +207,8 @@ uint16_t trueColor(int patch) {
 bool measured() { return session.done >> current & 1; }
 
 // A first look at a reading of the current patch, before there is a matrix: good enough to spot a
-// wrong patch. Uses White alone until all six grays are in, then the grays, which remove stray light
-// too. A gray being redone is left out, so its old reading can't speak against the new one.
+// wrong patch. Uses White alone until all six grays are in, then the grays, which correct it
+// better. A gray being redone is left out, so its old reading can't speak against the new one.
 bool graysDone() { return redoing || (session.done & GRAYS) == GRAYS; }
 
 uint16_t roughColor(const float *counts, double *lab) {
@@ -217,7 +217,7 @@ uint16_t roughColor(const float *counts, double *lab) {
     const float *white = current == WHITE_PATCH ? counts : session.counts[WHITE_PATCH];
     for (int i = 0; i < cm::BANDS_ALL; i++) {
       c.scale[i] = white[i] > 0 ? fit::GRAY[0][i] / white[i] : 0;
-      c.offset[i] = 0;
+      c.spill[i] = 0;
     }
   }
   float refl[cm::BANDS_ALL], X, Y, Z;
@@ -240,16 +240,16 @@ Status judge(const float *counts) {
   bool gray = current > WHITE_PATCH, wrong = false;
   float total = visibleTotal(counts), white = visibleTotal(session.counts[WHITE_PATCH]);
   if (gray) {
-    // Stray light can make a gray look lighter than it is, but never darker: too dark means the tip is
-    // off the chart, or on a dark patch.
+    // Far too dark means the tip is off the chart, or on a dark patch. A good reading can be 40% low here,
+    // because White has more spill in it than the darker grays.
     float expected = 0;
     for (int i = 0; i < cm::BANDS_VISIBLE; i++)
       expected += session.counts[WHITE_PATCH][i] * fit::GRAY[current - WHITE_PATCH][i] / fit::GRAY[0][i];
-    if (total < 0.7f * expected) return WRONG_PATCH;
+    if (total < 0.4f * expected) return WRONG_PATCH;
     wrong = notDarker(counts);
   }
   // No other patch may fit at least twice as well. While the grays are still being measured, only their
-  // color is compared, because of the stray light: a gray should have almost none.
+  // color is compared, because the spill makes their brightness uncertain: a gray should have almost none.
   double lab[3], own = 0, best = INFINITY;
   roughColor(counts, lab);
   for (int p = 0; p < fit::PATCHES; p++) {
@@ -276,6 +276,7 @@ bool startMeasuring() {
   restartWindow(FILLING);
   live.age = -1;
   live.gain = session.gain;
+  live.gainLimit = AS7343_GAIN_2048X;
   return sensor.setGain((as7343_gain_t)live.gain);   // an attempt that didn't count may have changed it
 }
 
@@ -287,13 +288,15 @@ bool takeReading() {
   if (!buttonDown) return true;                      // letting go can nudge the tip: skip this one
   if (live.age >= 0) live.age++;
 
-  // White sets the gain that puts it at 25-85% of full scale. Once other patches are in, it stays.
+  // White sets the gain: the highest one that keeps it under 90% of full scale, because the sensor responds
+  // less to weak signals. Each step doubles it, more or less. Once other patches are in, it stays.
   bool white = current == WHITE_PATCH, gainOpen = white && (session.done & ~(1UL << WHITE_PATCH)) == 0;
   if (gainOpen) {
-    int step = mx >= FULL_SCALE * 0.85f ? -1 : mx < FULL_SCALE * 0.25f ? 1 : 0;
+    int step = mx >= FULL_SCALE * 0.90f ? -1 : mx < FULL_SCALE * 0.43f && live.gain < live.gainLimit ? 1 : 0;
     if (step < 0 && live.gain == 0) { restartWindow(TOO_BRIGHT); return true; }
-    if (step && live.gain + step <= (int)AS7343_GAIN_2048X) {
+    if (step) {
       live.gain += step;
+      if (step < 0) live.gainLimit = live.gain;
       restartWindow(FILLING);
       return sensor.setGain((as7343_gain_t)live.gain);
     }
@@ -580,7 +583,7 @@ void printCalibration() {
   Serial.println("#pragma once\n#include \"color_math.h\"\n\nconst cm::Calibration CAL = {");
   Serial.printf("  %u,  // sensor gain (as7343_gain_t)\n", session.gain);
   printRow("  {", result.scale, cm::BANDS_ALL, "%.6ef", "},\n");
-  printRow("  {", result.offset, cm::BANDS_ALL, "%.6ff", "},\n");
+  printRow("  {", result.spill, cm::BANDS_ALL, "%.6ef", "},\n");
   for (int i = 0; i < 3; i++) printRow(i ? "   {" : "  {{", result.matrix[i], 3, "%.6ff", i < 2 ? "},\n" : "}},\n");
   Serial.println("};\n\n// Raw readings (counts, LED on minus LED off), 405 nm to near-infrared, and each patch's error:");
   for (int p = 0; p < fit::PATCHES; p++) {

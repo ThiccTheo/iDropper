@@ -66,11 +66,12 @@ flowchart LR
 ### Calibration
 
 The sensor's bands are 22 to 100 nm wide, so they blur sharp edges in a spectrum and shift saturated colors in a
-repeatable way. Units also differ in LED brightness, filter response and stray light inside the tip. The
-[calibration sketch](firmware/calibrate) corrects for both:
+repeatable way. Bright surfaces also spill light into every band, and units differ in LED brightness and filter
+response. The [calibration sketch](firmware/calibrate) corrects for all of it:
 
-1. **Gray patches set the scale.** A line fitted through the six grays gives each band a gain, and an offset that
-   removes the LED light reflected inside the tip.
+1. **Gray patches set the scale.** The six grays reflect a known share of every wavelength, which gives each band its
+   gain. They also show how much light spills into it. The LED emits almost no violet, so the 405 nm band sees little
+   but that spill, and a share of it is subtracted from the others.
 2. **All 24 patches set the matrix.** A least-squares fit finds the 3 × 3 matrix that brings the measured colors
    closest to the published ones. It is weighted to minimize visible difference in CIELAB, not raw XYZ error.
 3. **Leave-one-out scores it.** Each patch is predicted by a calibration fitted to the other 23, which estimates
@@ -79,16 +80,30 @@ repeatable way. Units also differ in LED brightness, filter response and stray l
 The sketch does the math on the ESP32 and prints a finished `calibration.h`, which is compiled into the main
 firmware.
 
-### Accuracy
+<table>
+  <tr>
+    <td><img src="images/calibration.gif" height="270" alt="Calibrating: the tip is held on the cyan patch until the title turns green, the dome lights up cyan, and the results appear"></td>
+    <td><img src="images/calibrated.jpg" height="270" alt="iDropper on a ColorChecker Classic, showing CALIBRATED, an average dE of 2.5 and one error bar per patch"></td>
+  </tr>
+  <tr>
+    <td>Hold on a patch, let go when it turns green</td>
+    <td>After all 24, the results on the device</td>
+  </tr>
+</table>
 
-<!-- TODO after calibrating: replace each TBD with the numbers at the top of calibration.h. -->
+### Accuracy
 
 | ColorChecker Classic, leave-one-out | ΔE (CIE76) |
 |---|--:|
-| Mean of 24 patches | TBD |
-| Worst patch | TBD |
+| Mean of 24 patches | 2.5 |
+| Worst patch (Cyan) | 5.7 |
 
 As a rule of thumb, a ΔE of about 2 is just noticeable when two colors are side by side.
+
+![The 24 ColorChecker patches, each split into its true color and iDropper's reading, with the ΔE below](docs/accuracy.svg)
+
+*Left half: the patch's published color. Right half: iDropper's reading of it, corrected by a calibration that has never
+seen that patch.*
 
 ## Using it
 
@@ -139,8 +154,8 @@ firmware/
   calibrate/    ColorChecker calibration, which writes calibration.h
   selftest/     self-test for the screen, lights, sensor, button and battery
 hardware/       OpenSCAD source and printable STLs
-docs/           build guide, bill of materials, wiring sheet, screen sheets and state notes
-tools/          Python scripts that generate the color-name table and the sheets
+docs/           build guide, bill of materials, wiring sheet, screen sheets, state notes and accuracy chart
+tools/          Python scripts that generate the color-name table, the sheets and the accuracy chart
 images/         photos
 ```
 

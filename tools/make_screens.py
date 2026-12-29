@@ -619,10 +619,11 @@ def write_sheet(name, title, subtitle, groups):
     print("wrote", os.path.normpath(path), f"{W}x{H}")
 
 
-write_sheet("screens.svg", "iDropper: every screen",
-            "Grouped by mode; the numbers in the notes point to the screen that comes next. Dimmed screens are drawn darker. "
-            "Turning the power switch OFF always shuts it down.", groups)
-write_sheet("calibrate-screens.svg", "iDropper calibration: every screen",
-            "Grouped by step; the numbers in the notes point to the screen that comes next. Keep the computer connected throughout.",
-            calibrate_groups)
-print("examples:", ", ".join(c["name"] for c in (TEAL, RED_SCAN, PURPLE, YELLOW_SCAN, SKY, BROWN)))
+if __name__ == "__main__":
+    write_sheet("screens.svg", "iDropper: every screen",
+                "Grouped by mode; the numbers in the notes point to the screen that comes next. Dimmed screens are drawn darker. "
+                "Turning the power switch OFF always shuts it down.", groups)
+    write_sheet("calibrate-screens.svg", "iDropper calibration: every screen",
+                "Grouped by step; the numbers in the notes point to the screen that comes next. Keep the computer connected throughout.",
+                calibrate_groups)
+    print("examples:", ", ".join(c["name"] for c in (TEAL, RED_SCAN, PURPLE, YELLOW_SCAN, SKY, BROWN)))

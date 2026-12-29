@@ -129,9 +129,8 @@ It dims with the screen. Everywhere else it is off, so if it stays off when you 
 - White can't be checked by itself, because everything else is measured against it. If the gray after it doesn't fit, or
   a later gray is brighter, White was measured on the wrong patch, and the sketch goes back to it.
 - A gray has to be darker than the one before it. If it isn't, either could be the wrong one, so the sketch goes back to
-  the earlier one. It can't be too dark either, which catches most readings with the tip off the chart. These checks
-  can't be skipped, so the readings can always be fitted. On the darkest grays, stray light can hide a mistake, and then
-  the results show it instead.
+  the earlier one. It can't be far too dark either, which catches a tip off the chart. These checks can't be
+  skipped, so the readings can always be fitted.
 - A color is "Wrong patch" when another patch fits it much better. Before there is a matrix, that can be a mistake, so a
   press accepts it.
 - Only the results show dE. Before all 24 patches are in, even a perfect reading would show a large one.
@@ -141,8 +140,8 @@ It dims with the screen. Everywhere else it is off, so if it stays off when you 
 - The newest reading always counts, not the best one: picking lucky readings would make the score meaningless.
 - Until a redone patch is measured, the finished set stays in flash. A press, a reset or a lost sensor all lead back to
   it.
-- White sets the sensor's gain, which is saved together with its reading. Redoing it from the results keeps that gain,
-  so the other 23 readings stay valid.
+- White sets the sensor's gain, the highest one that fits, which is saved together with its reading. Redoing it from the
+  results keeps that gain, so the other 23 readings stay valid.
 - If the sensor stops responding, the session waits and continues on the same patch.
 - Near-infrared is only displayed. If the LED gives too little of it to measure, the calibration does without it.
 - Moving between patches redraws only what changed, straight over the old, so nothing flickers.

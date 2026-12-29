@@ -103,6 +103,8 @@ Seat the dome's lip in its slot, bring the halves together, and drive six M2.5 Ã
 
 ## 5. Calibrate
 
+<img src="../images/calibration-hero.jpg" width="640" alt="iDropper lying on a ColorChecker Classic, showing the calibration sketch's startup screen">
+
 Calibration measures the 24 patches of a ColorChecker Classic, whose true colors are published, and works out
 how to correct this unit's readings. Do it with the case closed. The README explains
 [how it works](../README.md#calibration).

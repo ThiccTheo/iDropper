@@ -1,8 +1,9 @@
 // Turns 24 ColorChecker readings into a calibration, and scores it.
 //
-// 1. The six gray patches reflect every wavelength about equally, by a known amount. A line
-//    fitted through them gives each band its scale, and an offset that removes the LED
-//    light bouncing around inside the tip.
+// 1. The six gray patches reflect every wavelength about equally, by a known amount, which gives each
+//    band its scale. They also show the sensor's own flaw: the more light reaches it, the more of it
+//    spills into every band. The LED emits next to no violet, so the 405 nm band shows little else,
+//    and a share of it is taken out of the others.
 // 2. All 24 patches then give the 3x3 matrix that brings the measured XYZ closest to the
 //    published values. It's a least-squares fit, weighted so that it minimizes visible
 //    color difference (CIELAB) rather than raw XYZ.
@@ -94,24 +95,27 @@ inline bool solve9(double A[9][9], double *b, double *x) {
   return true;
 }
 
-// Each band's line through the grays, counts -> reflectance. Weighted toward relative error,
-// so the dark patches (which set the offset) count as much as the bright ones.
+// Each band's scale and spill from the grays: reflectance = counts * scale + 405 nm counts * spill.
+// Weighted toward relative error, so the dark patches count as much as the bright ones.
 inline bool fitGrays(const float counts[][cm::BANDS_ALL], int skip, cm::Calibration &c) {
   for (int b = 0; b < cm::BANDS_ALL; b++) {
-    double s = 0, sx = 0, sy = 0, sxx = 0, sxy = 0;
+    double xx = 0, xz = 0, zz = 0, xy = 0, zy = 0;
     for (int g = 0; g < PATCHES - FIRST_GRAY; g++) {
       if (FIRST_GRAY + g == skip) continue;
-      double x = counts[FIRST_GRAY + g][b], y = GRAY[g][b], w = 1 / ((y + 0.03) * (y + 0.03));
-      s += w; sx += w * x; sy += w * y; sxx += w * x * x; sxy += w * x * y;
+      const float *n = counts[FIRST_GRAY + g];
+      double x = n[b], z = b ? n[0] : 0, y = GRAY[g][b], w = 1 / ((y + 0.03) * (y + 0.03));
+      xx += w * x * x; xz += w * x * z; zz += w * z * z; xy += w * x * y; zy += w * z * y;
     }
-    double det = s * sxx - sx * sx, slope = det > 0 ? (s * sxy - sx * sy) / det : 0;
-    if (slope <= 0) {
+    zz *= 1.005;                           // prefers little spill where the grays can't tell the two apart
+    double det = xx * zz - xz * xz;
+    double scale = det > 0 ? (xy * zz - zy * xz) / det : xx > 0 ? xy / xx : 0;
+    if (scale <= 0) {
       if (b < cm::BANDS_VISIBLE) return false;
-      c.scale[b] = c.offset[b] = 0;        // near-infrared is only displayed: go without it
+      c.scale[b] = c.spill[b] = 0;         // near-infrared is only displayed: go without it
       continue;
     }
-    c.scale[b] = (float)slope;
-    c.offset[b] = (float)((sy - slope * sx) / s);
+    c.scale[b] = (float)scale;
+    c.spill[b] = det > 0 ? (float)((zy * xx - xy * xz) / det) : 0;
   }
   return true;
 }
@@ -122,7 +126,7 @@ inline void patchXYZ(const cm::Calibration &c, const float *nm, const float *cou
   cm::reflToXYZ(nm, refl, cm::BANDS_VISIBLE, xyz[0], xyz[1], xyz[2]);
 }
 
-// Fits c.scale, c.offset and c.matrix to every patch except 'skip' (-1 uses all 24).
+// Fits c.scale, c.spill and c.matrix to every patch except 'skip' (-1 uses all 24).
 inline bool fitAll(const float counts[][cm::BANDS_ALL], const float *nm, int skip, cm::Calibration &c) {
   if (!fitGrays(counts, skip, c)) return false;
   double A[9][9] = {}, b[9] = {}, x[9];

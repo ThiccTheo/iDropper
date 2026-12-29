@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="930" height="644" viewBox="0 0 930 644">
+<rect width="930" height="644" rx="10" fill="#ffffff"/>
+<rect x="24" y="20" width="66" height="96" fill="#744f41"/>
+<rect x="90" y="20" width="66" height="96" fill="#714f42"/>
+<rect x="24.5" y="20.5" width="131" height="95" fill="none" stroke="#000000" stroke-opacity="0.15"/>
+<text x="90" y="136" font-size="14" fill="#59636e" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">Dark Skin</text>
+<text x="90" y="155" font-size="15" fill="#1f2328" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">ΔE 1.7</text>
+<rect x="174" y="20" width="66" height="96" fill="#c5907f"/>
+<rect x="240" y="20" width="66" height="96" fill="#c79281"/>
+<rect x="174.5" y="20.5" width="131" height="95" fill="none" stroke="#000000" stroke-opacity="0.15"/>
+<text x="240" y="136" font-size="14" fill="#59636e" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">Light Skin</text>
+<text x="240" y="155" font-size="15" fill="#1f2328" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">ΔE 1.0</text>
+<rect x="324" y="20" width="66" height="96" fill="#5b789b"/>
+<rect x="390" y="20" width="66" height="96" fill="#5b7b9d"/>
+<rect x="324.5" y="20.5" width="131" height="95" fill="none" stroke="#000000" stroke-opacity="0.15"/>
+<text x="390" y="136" font-size="14" fill="#59636e" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">Blue Sky</text>
+<text x="390" y="155" font-size="15" fill="#1f2328" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">ΔE 1.4</text>
+<rect x="474" y="20" width="66" height="96" fill="#5b6c40"/>
+<rect x="540" y="20" width="66" height="96" fill="#58693e"/>
+<rect x="474.5" y="20.5" width="131" height="95" fill="none" stroke="#000000" stroke-opacity="0.15"/>
+<text x="540" y="136" font-size="14" fill="#59636e" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">Foliage</text>
+<text x="540" y="155" font-size="15" fill="#1f2328" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">ΔE 1.5</text>
+<rect x="624" y="20" width="66" height="96" fill="#837faf"/>
+<rect x="690" y="20" width="66" height="96" fill="#8780ab"/>
+<rect x="624.5" y="20.5" width="131" height="95" fill="none" stroke="#000000" stroke-opacity="0.15"/>
+<text x="690" y="136" font-size="14" fill="#59636e" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">Blue Flower</text>
+<text x="690" y="155" font-size="15" fill="#1f2328" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">ΔE 2.7</text>
+<rect x="774" y="20" width="66" height="96" fill="#5fbdac"/>
+<rect x="840" y="20" width="66" height="96" fill="#5abcaa"/>
+<rect x="774.5" y="20.5" width="131" height="95" fill="none" stroke="#000000" stroke-opacity="0.15"/>
+<text x="840" y="136" font-size="14" fill="#59636e" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">Bluish Green</text>
+<text x="840" y="155" font-size="15" fill="#1f2328" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">ΔE 1.4</text>
+<rect x="24" y="176" width="66" height="96" fill="#e07c30"/>
+<rect x="90" y="176" width="66" height="96" fill="#d7752f"/>
+<rect x="24.5" y="176.5" width="131" height="95" fill="none" stroke="#000000" stroke-opacity="0.15"/>
+<text x="90" y="292" font-size="14" fill="#59636e" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">Orange</text>
+<text x="90" y="311" font-size="15" fill="#1f2328" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">ΔE 3.8</text>
+<rect x="174" y="176" width="66" height="96" fill="#455aa7"/>
+<rect x="240" y="176" width="66" height="96" fill="#3c5aa7"/>
+<rect x="174.5" y="176.5" width="131" height="95" fill="none" stroke="#000000" stroke-opacity="0.15"/>
+<text x="240" y="292" font-size="14" fill="#59636e" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">Purplish Blue</text>
+<text x="240" y="311" font-size="15" fill="#1f2328" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">ΔE 2.0</text>
+<rect x="324" y="176" width="66" height="96" fill="#c5505f"/>
+<rect x="390" y="176" width="66" height="96" fill="#c65460"/>
+<rect x="324.5" y="176.5" width="131" height="95" fill="none" stroke="#000000" stroke-opacity="0.15"/>
+<text x="390" y="292" font-size="14" fill="#59636e" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">Moderate Red</text>
+<text x="390" y="311" font-size="15" fill="#1f2328" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">ΔE 1.6</text>
+<rect x="474" y="176" width="66" height="96" fill="#5d3a68"/>
+<rect x="540" y="176" width="66" height="96" fill="#643666"/>
+<rect x="474.5" y="176.5" width="131" height="95" fill="none" stroke="#000000" stroke-opacity="0.15"/>
+<text x="540" y="292" font-size="14" fill="#59636e" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">Purple</text>
+<text x="540" y="311" font-size="15" fill="#1f2328" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">ΔE 4.3</text>
+<rect x="624" y="176" width="66" height="96" fill="#9cbb3a"/>
+<rect x="690" y="176" width="66" height="96" fill="#9cbc3e"/>
+<rect x="624.5" y="176.5" width="131" height="95" fill="none" stroke="#000000" stroke-opacity="0.15"/>
+<text x="690" y="292" font-size="14" fill="#59636e" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">Yellow Green</text>
+<text x="690" y="311" font-size="15" fill="#1f2328" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">ΔE 1.2</text>
+<rect x="774" y="176" width="66" height="96" fill="#e3a127"/>
+<rect x="840" y="176" width="66" height="96" fill="#e29d28"/>
+<rect x="774.5" y="176.5" width="131" height="95" fill="none" stroke="#000000" stroke-opacity="0.15"/>
+<text x="840" y="292" font-size="14" fill="#59636e" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">Orange Yellow</text>
+<text x="840" y="311" font-size="15" fill="#1f2328" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">ΔE 2.6</text>
+<rect x="24" y="332" width="66" height="96" fill="#283e91"/>
+<rect x="90" y="332" width="66" height="96" fill="#043c96"/>
+<rect x="24.5" y="332.5" width="131" height="95" fill="none" stroke="#000000" stroke-opacity="0.15"/>
+<text x="90" y="448" font-size="14" fill="#59636e" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">Blue</text>
+<text x="90" y="467" font-size="15" fill="#1f2328" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">ΔE 5.3</text>
+<rect x="174" y="332" width="66" height="96" fill="#3d9346"/>
+<rect x="240" y="332" width="66" height="96" fill="#489746"/>
+<rect x="174.5" y="332.5" width="131" height="95" fill="none" stroke="#000000" stroke-opacity="0.15"/>
+<text x="240" y="448" font-size="14" fill="#59636e" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">Green</text>
+<text x="240" y="467" font-size="15" fill="#1f2328" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">ΔE 3.0</text>
+<rect x="324" y="332" width="66" height="96" fill="#b23639"/>
+<rect x="390" y="332" width="66" height="96" fill="#b83539"/>
+<rect x="324.5" y="332.5" width="131" height="95" fill="none" stroke="#000000" stroke-opacity="0.15"/>
+<text x="390" y="448" font-size="14" fill="#59636e" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">Red</text>
+<text x="390" y="467" font-size="15" fill="#1f2328" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">ΔE 2.7</text>
+<rect x="474" y="332" width="66" height="96" fill="#ecc70f"/>
+<rect x="540" y="332" width="66" height="96" fill="#e9c300"/>
+<rect x="474.5" y="332.5" width="131" height="95" fill="none" stroke="#000000" stroke-opacity="0.15"/>
+<text x="540" y="448" font-size="14" fill="#59636e" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">Yellow</text>
+<text x="540" y="467" font-size="15" fill="#1f2328" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">ΔE 3.3</text>
+<rect x="624" y="332" width="66" height="96" fill="#bf4f92"/>
+<rect x="690" y="332" width="66" height="96" fill="#c45490"/>
+<rect x="624.5" y="332.5" width="131" height="95" fill="none" stroke="#000000" stroke-opacity="0.15"/>
+<text x="690" y="448" font-size="14" fill="#59636e" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">Magenta</text>
+<text x="690" y="467" font-size="15" fill="#1f2328" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">ΔE 4.3</text>
+<rect x="774" y="332" width="66" height="96" fill="#0085a5"/>
+<rect x="840" y="332" width="66" height="96" fill="#008bad"/>
+<rect x="774.5" y="332.5" width="131" height="95" fill="none" stroke="#000000" stroke-opacity="0.15"/>
+<text x="840" y="448" font-size="14" fill="#59636e" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">Cyan</text>
+<text x="840" y="467" font-size="15" fill="#1f2328" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">ΔE 5.7</text>
+<rect x="24" y="488" width="66" height="96" fill="#f1f2eb"/>
+<rect x="90" y="488" width="66" height="96" fill="#f0f0f0"/>
+<rect x="24.5" y="488.5" width="131" height="95" fill="none" stroke="#000000" stroke-opacity="0.15"/>
+<text x="90" y="604" font-size="14" fill="#59636e" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">White</text>
+<text x="90" y="623" font-size="15" fill="#1f2328" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">ΔE 2.9</text>
+<rect x="174" y="488" width="66" height="96" fill="#c9cac9"/>
+<rect x="240" y="488" width="66" height="96" fill="#c2c7c5"/>
+<rect x="174.5" y="488.5" width="131" height="95" fill="none" stroke="#000000" stroke-opacity="0.15"/>
+<text x="240" y="604" font-size="14" fill="#59636e" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">Neutral 8</text>
+<text x="240" y="623" font-size="15" fill="#1f2328" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">ΔE 2.0</text>
+<rect x="324" y="488" width="66" height="96" fill="#a1a3a3"/>
+<rect x="390" y="488" width="66" height="96" fill="#9ca1a1"/>
+<rect x="324.5" y="488.5" width="131" height="95" fill="none" stroke="#000000" stroke-opacity="0.15"/>
+<text x="390" y="604" font-size="14" fill="#59636e" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">Neutral 6.5</text>
+<text x="390" y="623" font-size="15" fill="#1f2328" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">ΔE 1.6</text>
+<rect x="474" y="488" width="66" height="96" fill="#797979"/>
+<rect x="540" y="488" width="66" height="96" fill="#747777"/>
+<rect x="474.5" y="488.5" width="131" height="95" fill="none" stroke="#000000" stroke-opacity="0.15"/>
+<text x="540" y="604" font-size="14" fill="#59636e" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">Neutral 5</text>
+<text x="540" y="623" font-size="15" fill="#1f2328" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">ΔE 1.5</text>
+<rect x="624" y="488" width="66" height="96" fill="#535455"/>
+<rect x="690" y="488" width="66" height="96" fill="#515454"/>
+<rect x="624.5" y="488.5" width="131" height="95" fill="none" stroke="#000000" stroke-opacity="0.15"/>
+<text x="690" y="604" font-size="14" fill="#59636e" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">Neutral 3.5</text>
+<text x="690" y="623" font-size="15" fill="#1f2328" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">ΔE 0.8</text>
+<rect x="774" y="488" width="66" height="96" fill="#323232"/>
+<rect x="840" y="488" width="66" height="96" fill="#2f302f"/>
+<rect x="774.5" y="488.5" width="131" height="95" fill="none" stroke="#000000" stroke-opacity="0.15"/>
+<text x="840" y="604" font-size="14" fill="#59636e" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">Black</text>
+<text x="840" y="623" font-size="15" fill="#1f2328" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">ΔE 1.5</text>
+</svg>

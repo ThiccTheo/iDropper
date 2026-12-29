@@ -21,13 +21,13 @@ const int BANDS_VISIBLE = 11;
 // One unit's calibration, written to calibration.h by firmware/calibrate.
 struct Calibration {
   uint8_t gain;                 // as7343_gain_t the readings were taken at
-  float scale[BANDS_ALL];       // reflectance = counts * scale + offset
-  float offset[BANDS_ALL];      // negative: the LED light that never leaves the tip
+  float scale[BANDS_ALL];       // reflectance = counts * scale + counts of the 405 nm band * spill
+  float spill[BANDS_ALL];       // negative: takes out the light that bright surfaces spill into every band
   float matrix[3][3];           // corrected XYZ = matrix * XYZ
 };
 
 inline void toReflectance(const Calibration &c, const float *counts, float *refl) {
-  for (int i = 0; i < BANDS_ALL; i++) refl[i] = fminf(fmaxf(counts[i] * c.scale[i] + c.offset[i], 0.0f), 2.0f);
+  for (int i = 0; i < BANDS_ALL; i++) refl[i] = fminf(fmaxf(counts[i] * c.scale[i] + counts[0] * c.spill[i], 0.0f), 2.0f);
 }
 
 inline void correctXYZ(const Calibration &c, float &X, float &Y, float &Z) {

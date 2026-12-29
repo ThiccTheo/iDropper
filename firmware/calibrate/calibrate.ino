@@ -97,7 +97,7 @@ bool printDue = false;
 // Measuring patches of a finished set again, from the results screen.
 bool redoing = false;
 int target = 0;           // the patch the next press redoes
-uint32_t ruledOut = 0;    // patches redone while it FAILED, one bit each like Session.done
+uint32_t ruledOut = 0;    // patches redone from the results, one bit each like Session.done
 
 // The measurement in progress. While the button is held, readings keep coming in and the newest
 // READINGS of them are averaged. An average counts once they all agree.
@@ -536,9 +536,11 @@ void drawResults() {
   char buf[40];
   snprintf(buf, sizeof(buf), T_AVERAGE_FMT, score.mean);
   textAt(12, 138, buf, 2, WHITE);
-  snprintf(buf, sizeof(buf), resultBad() ? T_SUSPECT_FMT : T_WORST_FMT, fit::CHART[target].name);
+  bool next = target != score.worstPatch;
+  snprintf(buf, sizeof(buf), resultBad() ? (next ? T_NEXT_SUSPECT_FMT : T_SUSPECT_FMT) : (next ? T_NEXT_WORST_FMT : T_WORST_FMT),
+           fit::CHART[target].name);
   textAt(12, 161, buf, 1, GRAY);
-  snprintf(buf, sizeof(buf), T_PATCH_DE_FMT, score.each[target]);
+  snprintf(buf, sizeof(buf), score.each[target] < 99.95f ? T_PATCH_DE_FMT : T_PATCH_DE_BIG_FMT, score.each[target]);
   textAt(228 - textWidth(buf, 1), 161, buf, 1, GRAY);
   for (int p = 0; p < fit::PATCHES; p++) {
     int h = score.worst > 0 ? max(1, (int)lroundf(72 * score.each[p] / score.worst)) : 1;
@@ -688,14 +690,16 @@ void redoWhite() {
 
 // The finish: works out the calibration from the 24 readings and prints it.
 void enterResults() {
+  bool wasGood = redoing && !resultBad();  // before this redo
   // The checks on the grays leave nothing that can't be fitted, short of a damaged session.
   if (!fit::fitAll(session.counts, BAND_NM, -1, result) || !fit::score(session.counts, BAND_NM, score)) { redoWhite(); return; }
   Preferences saved;                       // the main firmware's saved color used the previous calibration: drop it
   if (saved.begin("idropper", false)) { saved.clear(); saved.end(); }
 
-  // The next press redoes the worst patch. While it FAILED, one that was redone already is ruled out: a
-  // wrong reading also throws off the patches near its color, and one of those can look worse than it.
-  if (!resultBad() || ruledOut == ALL_DONE) ruledOut = 0;
+  // The next press redoes the worst patch that hasn't been redone yet. One may stay the worst however well it is
+  // measured, and a wrong reading also throws off the patches near its color, which can then look worse than it.
+  // When a redo turned CALIBRATED into FAILED, that redo is the likely mistake, so it isn't ruled out.
+  if ((wasGood && resultBad()) || ruledOut == ALL_DONE) ruledOut = 0;
   target = -1;
   for (int p = 0; p < fit::PATCHES; p++)
     if (!(ruledOut >> p & 1) && (target < 0 || score.each[p] > score.each[target])) target = p;

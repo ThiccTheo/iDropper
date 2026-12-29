@@ -47,9 +47,12 @@
 
 // Results
 #define T_AVERAGE_FMT       "Average dE %.1f"
-#define T_WORST_FMT         "Worst: %s"
-#define T_SUSPECT_FMT       "Suspect: %s"                    // in its place when it FAILED
+#define T_WORST_FMT         "Worst patch: %s"
+#define T_NEXT_WORST_FMT    "Next worst: %s"                 // the worst one was redone already
+#define T_SUSPECT_FMT       "Suspect patch: %s"              // in their place when it FAILED
+#define T_NEXT_SUSPECT_FMT  "Next suspect: %s"
 #define T_PATCH_DE_FMT      "dE %.1f"
+#define T_PATCH_DE_BIG_FMT  "dE %.0f"                        // from 100 up, to leave room for the longest name
 #define T_GOOD_1            "Copy results from USB Serial Monitor"
 #define T_GOOD_2            "Save as calibration.h"
 #define T_BAD_1             "Set tip flush on framed patch"

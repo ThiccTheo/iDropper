@@ -647,7 +647,7 @@
 <circle cx="18.5" cy="305.5" r="2" fill="#c6c3c6" stroke="none"/>
 <text x="32" y="309" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="149" lengthAdjust="spacingAndGlyphs">Press button to redo Blue</text>
 <text x="12" y="152" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="166" lengthAdjust="spacingAndGlyphs">Average dE 2.2</text>
-<text x="12" y="168" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="65" lengthAdjust="spacingAndGlyphs">Worst: Blue</text>
+<text x="12" y="168" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="101" lengthAdjust="spacingAndGlyphs">Worst patch: Blue</text>
 <text x="193" y="168" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="35" lengthAdjust="spacingAndGlyphs">dE 6.1</text>
 <rect x="12" y="236" width="7" height="14" rx="0" fill="#744f41"/>
 <rect x="21" y="231" width="7" height="19" rx="0" fill="#c5907f"/>
@@ -678,10 +678,11 @@
 <text x="12" y="281" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="125" lengthAdjust="spacingAndGlyphs">Save as calibration.h</text></g>
 <text x="34" y="3948.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">The finish: the results have already printed. Each</text>
 <text x="34" y="3965.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">bar is how far off a patch is when predicted from</text>
-<text x="34" y="3982.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">the other 23.</text>
-<text x="34" y="4007.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Done: copy them from the Serial Monitor.</text>
-<text x="34" y="4024.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Press or hold → redo the worst patch → 2.</text>
-<text x="34" y="4041.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ No input for 2 min → 7.</text>
+<text x="34" y="3982.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">the other 23. After a redo, the frame moves on to</text>
+<text x="34" y="3999.0" font-size="13" font-family="Segoe UI, Arial" fill="#555" font-weight="normal">the next worst.</text>
+<text x="34" y="4024.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Done: copy them from the Serial Monitor.</text>
+<text x="34" y="4041.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ Press or hold → redo the framed patch → 2.</text>
+<text x="34" y="4058.0" font-size="13" font-family="Segoe UI, Arial" fill="#1b5e20">▸ No input for 2 min → 7.</text>
 <circle cx="47" cy="4078" r="11" fill="#466dff" stroke="#8c8c84" stroke-width="1.5"/>
 <text x="66" y="4083" font-size="13" font-family="Segoe UI, Arial" fill="#555">Dome: Blue, the worst patch</text>
 <rect x="380" y="3480" width="344" height="624" rx="10" fill="#fff" stroke="#d4d4cc"/>
@@ -722,7 +723,7 @@
 <circle cx="18.5" cy="305.5" r="2" fill="#c6c3c6" stroke="none"/>
 <text x="32" y="309" font-size="10.91" fill="#c6c3c6" font-family="Consolas, Menlo, monospace" textLength="161" lengthAdjust="spacingAndGlyphs">Press button to redo Yellow</text>
 <text x="12" y="152" font-size="21.82" fill="#ffffff" font-family="Consolas, Menlo, monospace" textLength="166" lengthAdjust="spacingAndGlyphs">Average dE 8.0</text>
-<text x="12" y="168" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="89" lengthAdjust="spacingAndGlyphs">Suspect: Yellow</text>
+<text x="12" y="168" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="125" lengthAdjust="spacingAndGlyphs">Suspect patch: Yellow</text>
 <text x="187" y="168" font-size="10.91" fill="#848284" font-family="Consolas, Menlo, monospace" textLength="41" lengthAdjust="spacingAndGlyphs">dE 38.6</text>
 <rect x="12" y="233" width="7" height="17" rx="0" fill="#744f41"/>
 <rect x="21" y="237" width="7" height="13" rx="0" fill="#c5907f"/>

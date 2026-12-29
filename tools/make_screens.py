@@ -541,8 +541,8 @@ calibrate_groups = [
   ]),
   ("Results", [
     ("13. Calibrated", results(GOOD), 1.0,
-     "The finish: the results have already printed. Each bar is how far off a patch is when predicted from the other 23.",
-     ["Done: copy them from the Serial Monitor.", "Press or hold → redo the worst patch → 2.", IDLE], (dome_color(chart_rgb(12)), "Blue, the worst patch")),
+     "The finish: the results have already printed. Each bar is how far off a patch is when predicted from the other 23. After a redo, the frame moves on to the next worst.",
+     ["Done: copy them from the Serial Monitor.", "Press or hold → redo the framed patch → 2.", IDLE], (dome_color(chart_rgb(12)), "Blue, the worst patch")),
     ("14. Failed", results(BAD), 1.0,
      "A patch is over dE 15, so one was probably mismeasured. The suspect is the worst one you haven't redone yet.",
      ["Press or hold → redo the framed patch → 2.", IDLE], (dome_color(chart_rgb(15)), "Yellow, the suspect")),

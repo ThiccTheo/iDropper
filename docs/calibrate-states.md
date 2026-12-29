@@ -136,9 +136,13 @@ It dims with the screen. Everywhere else it is off, so if it stays off when you 
 - A color is "Wrong patch" when another patch fits it much better. Before there is a matrix, that can be a mistake, so a
   press accepts it.
 - Only the results show dE. Before all 24 patches are in, even a perfect reading would show a large one.
-- On the results, the frame, the name, the dome and the footer are always about the same patch: the worst one, even if it
-  was just redone. When it FAILED, it is the worst one not redone yet, called the suspect. A wrong reading also throws
-  off patches of a similar color, and one of those can look worse than the mistake itself, so redoing it rules it out.
+- On the results, the frame, the name, the dome and the footer are always about the same patch: the worst one not redone
+  yet, called the suspect when it FAILED. One patch may stay the worst however well it is measured, and it shouldn't keep
+  the others from their turn. A wrong reading also throws off patches of a similar color, and one of those can look worse
+  than the mistake itself. The name says "Next" while a patch that was already redone is still worse. After all 24, it
+  starts from the worst again.
+- When a redo turns CALIBRATED into FAILED, the suspect is the worst patch overall, even if it was just redone: that redo
+  is the likely mistake.
 - The newest reading always counts, not the best one: picking lucky readings would make the score meaningless.
 - Until a redone patch is measured, the finished set stays in flash. A press, a reset or a lost sensor all lead back to
   it.

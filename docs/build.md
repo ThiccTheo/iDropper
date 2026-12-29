@@ -179,8 +179,9 @@ inside one patch, which rules out the Mini and Nano. Keep the chart clean and ou
 6. Open the Serial Monitor at 115200 baud. The results have already printed. Save everything between the two dashed
    lines of the last printout as `firmware/idropper/calibration.h`.
 
-You can stop there. If one patch stands out, press the button to redo it, in case the tip moved or tilted. Don't keep
-redoing patches just to lower the score. Each new set of results prints too, so use the last one.
+You can stop there. If one patch stands out, press the button to redo it, in case the tip moved or tilted. After that,
+the screen moves on to the next worst. Don't keep redoing patches just to lower the score. Each new set of results prints
+too, so use the last one.
 
 If the dome stays off when you let go, the reading didn't count, and the bottom of the screen says why. **Wrong White**
 means that White was measured on another patch, which only shows on the next one, so the sketch goes back to White.

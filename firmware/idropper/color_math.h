@@ -18,7 +18,7 @@ namespace cm {
 const int BANDS_ALL = 12;       // in wavelength order: 11 visible bands, then near-infrared
 const int BANDS_VISIBLE = 11;
 
-// One unit's calibration, written to calibration.h by firmware/calibrate.
+// One unit's calibration, printed as calibration.h by firmware/calibrate.
 struct Calibration {
   uint8_t gain;                 // as7343_gain_t the readings were taken at
   float scale[BANDS_ALL];       // reflectance = counts * scale + counts of the 405 nm band * spill
@@ -125,7 +125,8 @@ inline void xyzToSrgb(float X, float Y, float Z, uint8_t &R, uint8_t &G, uint8_t
   R = toSrgb8(r); G = toSrgb8(g); B = toSrgb8(b);
 }
 
-// Rough on-screen color for a wavelength (for the spectrum bars only).
+// Rough on-screen color for a wavelength (for the spectrum bars only), adapted from Dan Bruton's
+// approximation.
 inline void wavelengthRGB(float nm, uint8_t &R, uint8_t &G, uint8_t &B) {
   float r = 0, g = 0, b = 0;
   if (nm < 440) { r = -(nm - 440) / 60.0f; b = 1; }

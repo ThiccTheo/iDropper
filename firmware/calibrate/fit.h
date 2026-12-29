@@ -1,14 +1,14 @@
 // Turns 24 ColorChecker readings into a calibration, and scores it.
 //
 // 1. The six gray patches reflect every wavelength about equally, by a known amount, which gives each
-//    band its scale. They also show the sensor's own flaw: the more light reaches it, the more of it
-//    spills into every band. The LED emits next to no violet, so the 405 nm band shows little else,
-//    and a share of it is taken out of the others.
+//    band its scale. They also show the sensor's own flaw: the more light reaches it, the larger the
+//    share that spills into every band. The LED emits next to no violet, so the 405 nm band shows
+//    little else, and a share of it is taken out of the others.
 // 2. All 24 patches then give the 3x3 matrix that brings the measured XYZ closest to the
 //    published values. It's a least-squares fit, weighted so that it minimizes visible
 //    color difference (CIELAB) rather than raw XYZ.
 // 3. The score is leave-one-out: each patch is predicted by a calibration fitted without
-//    it, so it estimates the error on colors the calibration has never seen.
+//    it, so it estimates the error on similar colors the calibration has never seen.
 //
 // Plain C++ with no Arduino calls, so it can also be compiled and tested on a computer.
 #pragma once
@@ -36,8 +36,9 @@ const Patch CHART[PATCHES] = {
   {"Neutral 3.5", 35.63f, -0.46f, -0.48f},    {"Black", 20.64f, 0.07f, -0.46f},
 };
 
-// What each band should read on the grays. From BabelColor's average ColorChecker spectra,
-// seen through the band widths in the AS7343 datasheet and scaled to the brightness above.
+// What each band should read on the grays. From BabelColor's average ColorChecker spectra
+// (charts made before November 2014), seen through the band widths in the AS7343 datasheet
+// and scaled to the brightness above.
 // There is no published near-infrared value, so that band repeats 745 nm (display only).
 const float GRAY[PATCHES - FIRST_GRAY][cm::BANDS_ALL] = {
   {0.5258f, 0.7823f, 0.8268f, 0.8656f, 0.8768f, 0.8807f, 0.8798f, 0.8842f, 0.8881f, 0.8931f, 0.8992f, 0.8992f},

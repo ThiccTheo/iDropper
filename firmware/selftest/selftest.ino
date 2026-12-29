@@ -4,8 +4,8 @@
 // Wiring: docs/wiring.png. Board: XIAO_ESP32S3, Tools > USB CDC On Boot: Enabled.
 // Libraries: Adafruit ST7789 (pulls in Adafruit GFX), Adafruit AS7343, Adafruit NeoPixel.
 //
-// Safe on USB with the rocker OFF: the Jewel stays at low brightness, which the
-// XIAO's charger can supply on its own. With the rocker OFF the battery row shows
+// Safe on USB with the power switch OFF, even with no battery: the Jewel stays at low
+// brightness, which the XIAO's charger can supply on its own. The battery row then shows
 // the charger's output, not the battery.
 //
 // What you should see:
@@ -40,7 +40,7 @@ const int PIN_SCL   = D10;  // sensor
 
 // ---- settings ----
 const uint8_t SCREEN_ROTATION  = 2;   // portrait, right side up in the case
-const uint8_t JEWEL_BRIGHTNESS = 20;  // of 255. Keep low on USB with the rocker off.
+const uint8_t JEWEL_BRIGHTNESS = 20;  // of 255. Keep low on USB with the power switch off.
 const uint16_t SENSOR_LED_MA   = 12;
 const as7343_gain_t SENSOR_GAIN = AS7343_GAIN_16X;
 const uint16_t FULL_SCALE      = 18000;
@@ -132,6 +132,7 @@ float batteryVolts() {
 
 void setup() {
   Serial.begin(115200);
+  Serial.setTxTimeoutMs(0);   // never wait for a Serial Monitor that was closed
   delay(1500);
   Serial.println("\n=== iDropper self-test ===");
 

@@ -296,7 +296,8 @@ bool takeReading() {
     if (step < 0 && live.gain == 0) { restartWindow(TOO_BRIGHT); return true; }
     if (step) {
       live.gain += step;
-      if (step < 0) live.gainLimit = live.gain;
+      // White alone sets the limit: outside light can pass.
+      if (step < 0 && mx - room >= FULL_SCALE * 0.90f) live.gainLimit = live.gain;
       restartWindow(FILLING);
       return sensor.setGain((as7343_gain_t)live.gain);
     }
@@ -379,7 +380,7 @@ void textAt(int x, int y, const char *s, uint8_t size, uint16_t color) {
 }
 void centered(int y, const char *s, uint8_t size, uint16_t color) { textAt((tft.width() - textWidth(s, size)) / 2, y, s, size, color); }
 
-// Text over what was there, in a slot w wide: from x, or ending at xr. The rest of the slot is cleared.
+// Text over what was there, in a slot w wide that starts at x. The rest of the slot is cleared.
 void textOver(int x, int y, int w, const char *s, uint8_t size, uint16_t color, uint16_t bg = BLACK) {
   int used = strlen(s) * 6 * size;
   tft.setTextSize(size);
@@ -388,6 +389,7 @@ void textOver(int x, int y, int w, const char *s, uint8_t size, uint16_t color, 
   tft.print(s);
   if (used < w) tft.fillRect(x + used, y, w - used, 8 * size, bg);
 }
+// The same, in a slot that ends at xr.
 void rightOver(int xr, int y, int w, const char *s, uint8_t size, uint16_t color) {
   int used = strlen(s) * 6 * size;
   if (used < w) tft.fillRect(xr - w, y, w - used, 8 * size, BLACK);

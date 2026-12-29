@@ -1,5 +1,5 @@
 // Every piece of text the device shows, in one place.
-// tools/make_screens.py reads this file, so the screen renders always match the firmware.
+// tools/make_screens.py reads this file, so the text in the screen sheets always matches the firmware.
 //
 // Terms, used consistently: "power switch" (the rocker), "button", "tip" (the sensor end).
 // Layout: header = screen name + battery. Footer = what the button does, what is wrong, or when the

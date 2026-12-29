@@ -1,5 +1,5 @@
 // Every piece of text the calibration sketch shows, in one place.
-// tools/make_screens.py reads this file, so the screen renders always match the sketch.
+// tools/make_screens.py reads this file, so the text in the screen sheets always matches the sketch.
 //
 // Layout and style follow the main firmware: the header says what is happening, the footer what the
 // button does or what is wrong. Start with the action, one idea per line, no periods or commas, a colon

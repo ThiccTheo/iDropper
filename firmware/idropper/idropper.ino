@@ -43,7 +43,7 @@ const uint32_t IDLE_MS            = 2UL * 60 * 1000;    // no input -> dim
 const uint32_t NAP_MS             = 10UL * 60 * 1000;   // no input -> display and Jewel off, light sleep
 const uint8_t  BL_FULL = 255, BL_DIM = 45;                    // backlight PWM, of 255
 const uint8_t  JEWEL_ON = 60, JEWEL_DIMMED = 12;              // NeoPixel brightness, of 255
-const float    V_EMPTY = 3.50f;     // 0%. Below this the Jewel is out of spec: "charge me"
+const float    V_EMPTY = 3.50f;     // 0%. Below this the Jewel is out of spec: DRAINED
 const float    V_FULL  = 4.15f;     // charging screen: "charged" (or the power switch is OFF; see docs/states.md)
 const float    V_NOT_FULL = 4.10f;  // ... until it drops below this: the brighter CHARGED screen pulls the voltage down a little
 const float    V_RECOVER = 3.70f;   // LOW_SLEEP restarts above this (or on a clear rise after it settles)
@@ -267,13 +267,12 @@ uint16_t lerpRedGreen(int pct) {
 // Layout system, the same on every screen:
 //   header (y 0-28):    screen name on the left, battery on the right
 //   body   (y 30-290):  one main element (swatch or big battery), then a headline, then gray detail
-//   footer (y 292-320): a shaded bar that always says what the button does right now
+//   footer (y 292-320): a shaded bar: what the button does, what is wrong, or when the display turns off
 // Color screens are left-aligned. Battery screens are centered, across and between header and footer.
 // Margins are 12 px. Size-3 text for the main number, size 2 for headlines, size 1 gray for detail.
 //
 // Nothing that changes in place is erased first, or it would flicker. Text is drawn with its
 // background, straight over the old text, in a slot of fixed width.
-
 
 bool footerDrawn = false;
 void clearScreen() {
@@ -281,15 +280,14 @@ void clearScreen() {
   footerDrawn = false;
 }
 
-// Word-wraps text into width w at text size 'size', at most maxLines lines. Returns the next free y.
-// over = true draws it over what was there: every line is filled out to width w, unused ones too.
-int drawWrapped(int x, int y, int w, const char *text, uint8_t size, uint16_t color, int maxLines, bool over = false) {
-  int perLine = w / (6 * size), lineH = 8 * size + 3, lines = 0;
+// Word-wraps text into width w at text size 'size', on exactly 'lines' lines. It's drawn over what was
+// there, so every line is filled out to width w, unused ones too.
+void drawWrapped(int x, int y, int w, const char *text, uint8_t size, uint16_t color, int lines) {
+  int perLine = w / (6 * size), lineH = 8 * size + 3;
   tft.setTextSize(size);
-  if (over) tft.setTextColor(color, BLACK);
-  else tft.setTextColor(color);
+  tft.setTextColor(color, BLACK);
   String rest = text;
-  while ((rest.length() || over) && lines < maxLines) {
+  for (int n = 0; n < lines; n++) {
     String line;
     if ((int)rest.length() <= perLine) { line = rest; rest = ""; }
     else {
@@ -301,16 +299,14 @@ int drawWrapped(int x, int y, int w, const char *text, uint8_t size, uint16_t co
       rest = rest.substring(cut);
       rest.trim();
     }
-    if (lines == maxLines - 1 && rest.length()) {           // out of room: end with "..."
+    if (n == lines - 1 && rest.length()) {                  // out of room: end with "..."
       if ((int)line.length() > perLine - 3) line = line.substring(0, perLine - 3);
       line += "...";
     }
-    while (over && (int)line.length() < perLine) line += " ";
-    tft.setCursor(x, y + lines * lineH);
+    while ((int)line.length() < perLine) line += " ";
+    tft.setCursor(x, y + n * lineH);
     tft.print(line);
-    lines++;
   }
-  return y + lines * lineH;
 }
 
 int textWidth(const char *s, uint8_t size) {
@@ -328,7 +324,7 @@ void textAt(int x, int y, const char *s, uint8_t size, uint16_t color) {
 }
 void centered(int y, const char *s, uint8_t size, uint16_t color) { textAt((tft.width() - textWidth(s, size)) / 2, y, s, size, color); }
 
-// Text over what was there, in a slot w wide: from x, or ending at xr. The rest of the slot is cleared.
+// Text over what was there, in a slot w wide that starts at x. The rest of the slot is cleared.
 void textOver(int x, int y, int w, const char *s, uint8_t size, uint16_t color, uint16_t bg = BLACK) {
   int used = strlen(s) * 6 * size;
   tft.setTextSize(size);
@@ -337,6 +333,7 @@ void textOver(int x, int y, int w, const char *s, uint8_t size, uint16_t color, 
   tft.print(s);
   if (used < w) tft.fillRect(x + used, y, w - used, 8 * size, bg);
 }
+// The same, in a slot that ends at xr.
 void rightOver(int xr, int y, int w, const char *s, uint8_t size, uint16_t color) {
   int used = strlen(s) * 6 * size;
   if (used < w) tft.fillRect(xr - w, y, w - used, 8 * size, BLACK);
@@ -414,10 +411,10 @@ void drawSpectrum(const float *refl, bool full = true) {
 void drawName(const char *name) {
   if (strlen(name) > 18) {
     tft.fillRect(12, 168, 216, 3, BLACK);
-    drawWrapped(12, 152, 216, name, 2, WHITE, 2, true);
+    drawWrapped(12, 152, 216, name, 2, WHITE, 2);
   } else {
     tft.fillRect(12, 152, 216, 9, BLACK);
-    drawWrapped(12, 161, 216, name, 2, WHITE, 1, true);
+    drawWrapped(12, 161, 216, name, 2, WHITE, 1);
     tft.fillRect(12, 177, 216, 10, BLACK);
   }
 }
@@ -516,7 +513,7 @@ void drawCharging(bool peek) {
 }
 
 // Same pattern as charging: a countdown, then the display goes off; holding the button
-// shows it ("Release to turn off the display").
+// shows it ("Release button to sleep").
 void drawLow(bool view = false) {
   clearScreen();
   drawHeader(T_LOW_TITLE, RED);
@@ -677,7 +674,7 @@ void loop() {
   // ---- transitions that apply from any state ----
   bool charging = state == S_CHARGING || state == S_PEEK;
   bool low = state == S_LOW || state == S_LOWSLEEP || state == S_LOWVIEW;
-  if (usbPresent && !charging && !asleep) {   // includes the "charge me" message
+  if (usbPresent && !charging && !asleep) {   // includes the DRAINED screen
     if (state == S_LIVE && liveGood) saveColor(shown.refl);
     enterCharging();
     return;
@@ -847,8 +844,6 @@ void loop() {
           drawLow(true);
           backlight(BL_DIM);
           setState(S_LOWVIEW);
-        } else {
-          enterLow();                                  // a very short tap: show it with the countdown
         }
         break;
       }

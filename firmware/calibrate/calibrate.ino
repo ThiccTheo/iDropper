@@ -347,7 +347,8 @@ float readVbat() {
 
 // With the power switch OFF, a USB cable feeds the screen and Jewel only a few mA until their supply is up. Replugged
 // quickly, the screen can take all of that and hold the supply near 2 V, where its setup fails and it stays blank.
-// Held in reset, it lets the supply rise (about 0.2 s). A battery is above this already, so there's no wait.
+// Held in reset, it lets the supply rise (about 0.2 s). A charged battery is above this already, so there's no wait.
+// After 1.5 s the setup goes ahead anyway: a drained battery can stay below this.
 void waitForSupply() {
   pinMode(PIN_RST, OUTPUT);
   digitalWrite(PIN_RST, LOW);

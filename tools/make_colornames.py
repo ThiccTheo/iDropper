@@ -4,7 +4,7 @@ Usage: python -I tools/make_colornames.py   (or pass: colornames.csv license.txt
 
 The CSV comes from https://github.com/meodai/color-names (src/colornames.csv).
 Each name's hex color is converted to CIELAB (D65) here, so the firmware only
-does a nearest-neighbour search. Names are folded to ASCII because the screen
+does a nearest-neighbor search. Names are folded to ASCII because the screen
 font has no accents.
 """
 import csv

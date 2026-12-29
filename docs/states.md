@@ -56,8 +56,7 @@ stateDiagram-v2
 ```
 
 However MEASURING ends, the last good color of that press is saved. Presses that wake the screen do nothing else. From
-DRAINED_ASLEEP, a quick tap shows DRAINED again, and charging is recognized above 3.70 V, or by a rise of 0.10 V after
-60 s of rest.
+DRAINED_ASLEEP, charging is recognized above 3.70 V, or by a rise of 0.10 V after 60 s of rest.
 
 ## Screens
 
@@ -81,7 +80,7 @@ DRAINED_ASLEEP, a quick tap shows DRAINED again, and charging is recognized abov
 | **Drained battery** | | | | |
 | 13 | Drained | dim, off; live 10 s countdown | hold → 14 | USB → Charging; 10 s → 15 |
 | 14 | Drained: view | dim, off | release → display off (15) | release; USB → Charging |
-| 15 | Drained: asleep | off, off; light sleep | hold → 14 (quick tap → 13) | voltage rising → restart |
+| 15 | Drained: asleep | off, off; light sleep | hold → 14 | voltage rising → restart |
 | – | Power switch OFF / battery drained | – | – | power switch ON → Startup |
 
 **Brightness follows the battery.** While it needs power (charging or drained), the screen is dim and the Jewel is off.
@@ -111,8 +110,9 @@ from switching the two back and forth.
   battery is checked every 2 s.
 - Static screens pause 5 ms per loop instead of spinning; live updates redraw only what
   changed, and draw it straight over the old, so nothing flickers.
-- Countdowns are live: the charging and drained-battery footers ("Display off in N s") tick down every second, and a
-  press on the drained-battery screen restarts it.
+- Countdowns are live: the charging and drained-battery footers ("Display off in N s") tick down every second.
+- On the charging and drained-battery screens, the display stays on for as long as the button is held. Letting go turns
+  it off, so a quick tap only shows it for a moment.
 
 ## Compromises (no hardware changes)
 

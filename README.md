@@ -9,31 +9,38 @@
 
 <img src="images/hero.jpg" width="640" alt="iDropper on a desk, showing its startup screen">
 
-iDropper measures how a surface reflects light in 11 bands across the visible spectrum, corrects the result
-against a ColorChecker reference chart, and shows the color's name, hex, RGB and CIELAB values. A dome on the end
-glows to match. Everything runs on the device, with no phone, computer or network.
+A photo of a color changes with the lighting and the camera, so iDropper brings its own light. It measures how a
+surface reflects 11 bands of the visible spectrum, corrects the result with its own ColorChecker calibration, and shows
+the color's name, hex, RGB and CIELAB values. A dome on the end glows to match. Measuring needs no phone, computer or
+network.
 
-The project covers the whole device: electronics, a 3D-printed case, firmware and color calibration.
+The project covers the whole device: electronics, a 3D-printed case, firmware and color calibration. Inside are an
+AS7343 spectral sensor, a Seeed XIAO ESP32-S3 microcontroller, a 2-inch screen and a 600 mAh battery. On a ColorChecker,
+its average error is [ΔE 2.5](#accuracy), close to the smallest difference people notice.
+
+<img src="images/demo.gif" width="360" alt="Demo: with the tip on a blue-gray chair, the screen and dome change from red to blue, and the screen names the color">
+
+*Hold the button to read live. The screen and the dome follow whatever the tip touches.*
 
 <table>
   <tr>
-    <td><img src="images/demo.gif" height="300" alt="Demo: with the tip on a blue-gray chair, the screen and dome change from red to blue, and the screen names the color"></td>
     <td><img src="images/scan.jpg" height="300" alt="A measured red on the screen, with its name, hex code and spectrum, and the dome glowing red"></td>
     <td><img src="images/in-hand.jpg" height="300" alt="iDropper held in one hand like a remote"></td>
   </tr>
   <tr>
-    <td>Hold the button to read live</td>
-    <td>Release it to keep the color</td>
+    <td>Release the button to keep the color</td>
     <td>Sized like a TV remote</td>
   </tr>
 </table>
+
+*The camera exaggerates the colors on the screen. The hex codes are the measured values.*
 
 ## Highlights
 
 - **Spectral, not RGB.** An AS7343 sensor reads 11 visible bands from 405 to 745 nm, instead of only red, green
   and blue.
-- **Calibrated per unit.** A separate calibration sketch measures the 24 patches of a ColorChecker Classic and
-  fits a correction for that unit's sensor, LED and optics.
+- **Calibrated and scored.** A separate sketch measures the 24 patches of a ColorChecker Classic and fits a correction
+  for that unit's sensor, LED and optics. On patches left out of the fit, the average error is ΔE 2.5.
 - **Unaffected by steady room light.** Each reading is taken with the LED on, then off, and subtracted.
 - **32,004 named colors**, searched on the device for every reading, about three times a second.
 - **Built to be held.** A 151 × 43 × 30 mm printed case, a 2-inch screen, one button and a 600 mAh battery that
@@ -66,8 +73,8 @@ flowchart LR
 ### Calibration
 
 The sensor's bands are 22 to 100 nm wide, so they blur sharp edges in a spectrum and shift saturated colors in a
-repeatable way. Bright surfaces also spill light into every band, and units differ in LED brightness and filter
-response. The [calibration sketch](firmware/calibrate) corrects for all of it:
+repeatable way. The more light reaches the sensor, the larger the share that spills into every band. Units also differ
+in LED brightness and filter response. The [calibration sketch](firmware/calibrate) corrects for all of it:
 
 1. **Gray patches set the scale.** The six grays reflect a known share of every wavelength, which gives each band its
    gain. They also show how much light spills into it. The LED emits almost no violet, so the 405 nm band sees little
@@ -75,21 +82,14 @@ response. The [calibration sketch](firmware/calibrate) corrects for all of it:
 2. **All 24 patches set the matrix.** A least-squares fit finds the 3 × 3 matrix that brings the measured colors
    closest to the published ones. It is weighted to minimize visible difference in CIELAB, not raw XYZ error.
 3. **Leave-one-out scores it.** Each patch is predicted by a calibration fitted to the other 23, which estimates
-   the error on colors the calibration hasn't seen.
+   the error on similar colors the calibration hasn't seen.
 
 The sketch does the math on the ESP32 and prints a finished `calibration.h`, which is compiled into the main
 firmware.
 
-<table>
-  <tr>
-    <td><img src="images/calibration.gif" height="270" alt="Calibrating: the tip is held on the cyan patch until the title turns green, the dome lights up cyan, and the results appear"></td>
-    <td><img src="images/calibrated.jpg" height="270" alt="iDropper on a ColorChecker Classic, showing CALIBRATED, an average dE of 2.5 and one error bar per patch"></td>
-  </tr>
-  <tr>
-    <td>Hold on a patch, let go when it turns green</td>
-    <td>After all 24, the results on the device</td>
-  </tr>
-</table>
+<img src="images/calibration.gif" width="480" alt="Calibrating: the tip is held on the cyan patch until the title turns green, the dome lights up cyan, and the results appear">
+
+*Hold on a patch and let go when the title turns green. After all 24, the results appear.*
 
 ### Accuracy
 
@@ -99,6 +99,14 @@ firmware.
 | Worst patch (Cyan) | 5.7 |
 
 As a rule of thumb, a ΔE of about 2 is just noticeable when two colors are side by side.
+
+The first version of the calibration math scored 4.8 on the same readings. Most of the extra error came from
+light spilling into every band, and correcting for it brought the score down to 2.5. That correction was
+developed on these same patches, so expect slightly larger errors on other surfaces.
+
+<img src="images/calibrated.jpg" width="480" alt="iDropper on a ColorChecker Classic, showing CALIBRATED, an average dE of 2.5 and one error bar per patch">
+
+*The same score on the device, with one bar per patch.*
 
 ![The 24 ColorChecker patches, each split into its true color and iDropper's reading, with the ΔE below](docs/accuracy.svg)
 
@@ -112,7 +120,7 @@ seen that patch.*
 | To | Do this |
 |---|---|
 | Measure a color | Set the tip flat on the surface and hold the button |
-| Keep it | Release the button. The last color is kept, even with the power off |
+| Keep it | Release the button. The color stays saved with the power off |
 | Wake the screen | Press once. It dims after 2 minutes and sleeps after 10 |
 | Charge | Connect USB-C with the power switch **on** |
 
@@ -127,7 +135,7 @@ The [build guide](docs/build.md) covers printing, wiring, testing and calibratio
 
 ![Cutaway of the case with the electronics inside](docs/cutaway.png)
 
-*From the dome (left) to the tip (right): screen (navy) over the battery (gray), XIAO (blue), button over the
+*From the dome (left) to the tip (right): screen (navy) over the battery (gray), XIAO microcontroller (blue), button over the
 stripboard (tan), power switch (red) and sensor (green).*
 
 > [!IMPORTANT]
@@ -139,8 +147,10 @@ stripboard (tan), power switch (red) and sensor (green).*
 - **Not a lab instrument.** Eleven broad bands can't resolve fine spectral detail, so two materials that differ
   only in detail can read the same.
 - **Daylight only.** Colors are computed for D65. A surface can look different under other lighting.
-- **Flat, matte surfaces read best.** The chart is matte, so glossy, textured or translucent materials are less
-  certain.
+- **Flat, matte surfaces read best.** The chart is matte, so glossy, textured, translucent or fluorescent materials are
+  less certain.
+- **The ends of the spectrum are rough.** The LED emits very little at 405 nm, at 745 nm and in the near-infrared, so
+  those three bars are unreliable. They barely affect the color, but strongly violet surfaces may read slightly dark.
 - **No recalibration on the device.** It takes the chart, a computer and two uploads.
 - **No measuring while connected to a computer.** It shows the charging screen instead. A wall charger charges it
   without that screen.
@@ -151,11 +161,11 @@ stripboard (tan), power switch (red) and sensor (green).*
 ```text
 firmware/
   idropper/     main firmware
-  calibrate/    ColorChecker calibration, which writes calibration.h
+  calibrate/    ColorChecker calibration, which prints calibration.h
   selftest/     self-test for the screen, lights, sensor, button and battery
 hardware/       OpenSCAD source and printable STLs
-docs/           build guide, bill of materials, wiring sheet, screen sheets, state notes and accuracy chart
-tools/          Python scripts that generate the color-name table, the sheets and the accuracy chart
+docs/           guides, parts list, wiring and screen sheets, accuracy chart
+tools/          Python scripts for the color names, sheets and chart
 images/         photos
 ```
 
@@ -172,6 +182,8 @@ iDropper builds on:
   [ST7735 and ST7789](https://github.com/adafruit/Adafruit-ST7735-Library),
   [GFX](https://github.com/adafruit/Adafruit-GFX-Library) and
   [NeoPixel](https://github.com/adafruit/Adafruit_NeoPixel) libraries.
+- Dan Bruton's [wavelength-to-RGB approximation](https://www.physics.sfasu.edu/astro/color/spectra.html), for the colors
+  of the spectrum bars.
 - Espressif's [Arduino core for the ESP32](https://github.com/espressif/arduino-esp32).
 - ColorChecker reference values published by X-Rite, and average patch spectra from
   [BabelColor](https://babelcolor.com/colorchecker.htm).

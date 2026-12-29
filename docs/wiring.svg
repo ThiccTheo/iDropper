@@ -6,7 +6,7 @@
 <polyline points="1390.0,57.0 1390.0,67.0" fill="none" stroke="#555" stroke-width="1.5" stroke-linejoin="round"/>
 <polyline points="1470.0,57.0 1470.0,67.0" fill="none" stroke="#555" stroke-width="1.5" stroke-linejoin="round"/>
 <text x="1382.0" y="66.0" font-size="11" text-anchor="end" font-weight="normal" fill="#555">10 mm: every part is drawn to this scale</text>
-<text x="30.0" y="66.0" font-size="13" text-anchor="start" font-weight="normal" fill="#555">Each card shows a part's pins, the wire color on each, and where it goes. Red = VBAT, black = GND. Nose = the sensor tip end; stripboard holes are numbered 1–8 from it.</text>
+<text x="30.0" y="66.0" font-size="13" text-anchor="start" font-weight="normal" fill="#555">Each card shows a part's pins, wire colors and where they go. Red = VBAT (on the sensor, 3V3), black = GND. Nose = the sensor tip end; stripboard holes are numbered 1–8 from it.</text>
 <rect x="30.0" y="85.0" width="710.0" height="730.0" rx="8" fill="#ffffff" fill-opacity="1.0" stroke="#c9c9c2" stroke-width="1.2"/>
 <text x="44.0" y="111.0" font-size="15" text-anchor="start" font-weight="bold" fill="#222">XIAO ESP32-S3</text>
 <text x="44.0" y="129.0" font-size="11" text-anchor="start" font-weight="normal" fill="#666">D1–D6 carry the screen in its header's order, so the wires don't cross. D0 drives the Jewel; the rest use the other edge.</text>
@@ -247,8 +247,8 @@
 <rect x="350.4" y="579.8" width="69.1" height="55.4" rx="7.2" fill="none" fill-opacity="1.0" stroke="#9aa3ad" stroke-width="1" stroke-dasharray="3 3"/>
 <polyline points="350.7,539.8 436.3,539.8 436.3,659.0 516.1,659.0" fill="none" stroke="#d32f2f" stroke-width="3.5" stroke-linejoin="round"/>
 <text x="522.1" y="663.0" font-size="12" text-anchor="start" font-weight="bold" fill="#b71c1c">BAT+ pad → VBAT strip 8</text>
-<text x="522.1" y="679.0" font-size="10" text-anchor="start" font-weight="normal" fill="#555">BAT− unused (battery − goes to GND strip 3)</text>
-<text x="45.0" y="800.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555">D7–D10 edge, top to bottom, follows source height: button (hangs from the lid) → stripboard → sensor (along the floor).</text>
+<text x="522.1" y="679.0" font-size="10" text-anchor="start" font-weight="normal" fill="#555">BAT− unused (see the BATTERY card)</text>
+<text x="45.0" y="800.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555">D7–D10 run top to bottom in the order their parts sit: button (lid), stripboard, sensor (floor).</text>
 <rect x="760.0" y="85.0" width="710.0" height="730.0" rx="8" fill="#ffffff" fill-opacity="1.0" stroke="#c9c9c2" stroke-width="1.2"/>
 <text x="774.0" y="111.0" font-size="15" text-anchor="start" font-weight="bold" fill="#222">STRIPBOARD: 3 × 8 usable holes on the 5 × 10 board, parts side</text>
 <text x="774.0" y="129.0" font-size="11" text-anchor="start" font-weight="normal" fill="#666">Shown 2.25× the parts' scale. Border holes (shaded) stay empty at the pocket's clips. Hole 1 = nose end. No copper cuts.</text>
@@ -324,7 +324,7 @@
 <rect x="925.1" y="252.9" width="406.9" height="137.2" rx="0" fill="none" fill-opacity="1.0" stroke="#2e7d32" stroke-width="2" stroke-dasharray="6 4"/>
 <polyline points="1014.3,275.7 1014.3,186.3" fill="none" stroke="#d32f2f" stroke-width="3" stroke-linejoin="round"/>
 <circle cx="1014.3" cy="275.7" r="4.0" fill="#d32f2f" stroke="#d32f2f" stroke-width="1"/>
-<text x="1014.3" y="181.3" font-size="10" text-anchor="middle" font-weight="bold" fill="#b71c1c">rocker B</text>
+<text x="1014.3" y="181.3" font-size="10" text-anchor="middle" font-weight="bold" fill="#b71c1c">switch B</text>
 <polyline points="1151.5,275.7 1151.5,172.3" fill="none" stroke="#d32f2f" stroke-width="3" stroke-linejoin="round"/>
 <circle cx="1151.5" cy="275.7" r="4.0" fill="#d32f2f" stroke="#d32f2f" stroke-width="1"/>
 <text x="1151.5" y="167.3" font-size="10" text-anchor="middle" font-weight="bold" fill="#b71c1c">Jewel POWER</text>
@@ -375,14 +375,15 @@
 <rect x="1144.5" y="332.3" width="14.0" height="24.0" rx="4" fill="#ffd21f" fill-opacity="1.0" stroke="#555" stroke-width="1.2"/>
 <text x="1161.5" y="348.3" font-size="10" text-anchor="start" font-weight="bold" fill="#333">C2</text>
 <text x="780.0" y="535.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555">R2 100k VBAT→tap · R3 100k tap→GND · C2 100 nF tap→GND. VBAT holes 1, 4 and 6 are spare.</text>
-<text x="780.0" y="553.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555">11 wires: 4 red, 6 black, 1 yellow. Hole 1 sits ~5 mm under the rocker's terminal tips: lay those wires flat.</text>
+<text x="780.0" y="553.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555">11 wires: 4 red, 6 black, 1 yellow. Hole 1 sits ~5 mm under the power switch's terminal tips: lay those wires flat.</text>
 <polyline points="775.0,580.0 1455.0,580.0" fill="none" stroke="#ddd" stroke-width="1" stroke-linejoin="round"/>
 <text x="780.0" y="608.0" font-size="14" text-anchor="start" font-weight="bold" fill="#222">ASSEMBLY ORDER</text>
-<text x="780.0" y="634.0" font-size="12" text-anchor="start" font-weight="normal" fill="#333">1. Bench: solder long wires onto the sensor, screen, Jewel and button (their own ends).</text>
-<text x="780.0" y="658.0" font-size="12" text-anchor="start" font-weight="normal" fill="#333">2. Stripboard: solder R2, R3, C2 and the wires, trim the copper side flush, check for bridges.</text>
-<text x="780.0" y="682.0" font-size="12" text-anchor="start" font-weight="normal" fill="#333">3. Parts into the case. Sensor wires along the floor, Jewel wires over the battery, screen wires straight down.</text>
-<text x="780.0" y="706.0" font-size="12" text-anchor="start" font-weight="normal" fill="#333">4. Land each red/black wire on its stripboard partner, then the XIAO, one color at a time.</text>
-<text x="780.0" y="730.0" font-size="12" text-anchor="start" font-weight="normal" fill="#333">5. Battery last, one lead at a time. Power switch ON, then run the self-test (firmware/selftest) before closing the case.</text>
+<text x="780.0" y="634.0" font-size="12" text-anchor="start" font-weight="normal" fill="#333">1. Stripboard: solder R2, R3, C2 and all 11 wires. Its solder side faces the floor of the case, so finish it first.</text>
+<text x="780.0" y="658.0" font-size="12" text-anchor="start" font-weight="normal" fill="#333">2. Lid: fit the button, the power switch and the screen.</text>
+<text x="780.0" y="682.0" font-size="12" text-anchor="start" font-weight="normal" fill="#333">3. Wires: solder the sensor, screen, Jewel, button and switch, then the XIAO, one color at a time.</text>
+<text x="780.0" y="706.0" font-size="12" text-anchor="start" font-weight="normal" fill="#333">4. Bottom: seat the parts. Sensor wires run along the floor, Jewel wires over the battery.</text>
+<text x="780.0" y="730.0" font-size="12" text-anchor="start" font-weight="normal" fill="#333">5. No battery yet: check that VBAT and GND aren't shorted, run the self-test with the switch OFF, then unplug USB.</text>
+<text x="780.0" y="754.0" font-size="12" text-anchor="start" font-weight="normal" fill="#333">6. Battery last, one lead at a time. Then turn the switch ON and check the battery voltage.</text>
 <g transform="translate(0,230)">
 <rect x="30.0" y="605.0" width="710.0" height="410.0" rx="8" fill="#ffffff" fill-opacity="1.0" stroke="#c9c9c2" stroke-width="1.2"/>
 <text x="44.0" y="631.0" font-size="15" text-anchor="start" font-weight="bold" fill="#222">SCREEN (GMT020-02-8P)</text>
@@ -584,8 +585,8 @@
 <polyline points="291.8,1214.6 291.8,1345.0 331.8,1345.0" fill="none" stroke="#1b1b1b" stroke-width="3.5" stroke-linejoin="round"/>
 <text x="337.8" y="1349.0" font-size="12" text-anchor="start" font-weight="bold" fill="#222">GND strip 2</text>
 <rect x="515.0" y="1035.0" width="470.0" height="360.0" rx="8" fill="#ffffff" fill-opacity="1.0" stroke="#c9c9c2" stroke-width="1.2"/>
-<text x="529.0" y="1061.0" font-size="15" text-anchor="start" font-weight="bold" fill="#222">POWER SWITCH (rocker, SPST)</text>
-<text x="529.0" y="1079.0" font-size="11" text-anchor="start" font-weight="normal" fill="#666">The "I" (on) end faces the nose; the tabs point into the case.</text>
+<text x="529.0" y="1061.0" font-size="15" text-anchor="start" font-weight="bold" fill="#222">POWER SWITCH (SPST)</text>
+<text x="529.0" y="1079.0" font-size="11" text-anchor="start" font-weight="normal" fill="#666">The "I" (on) end faces the nose. A and B can swap: the part marks them 1 and 2.</text>
 <text x="694.0" y="1114.0" font-size="13" text-anchor="middle" font-weight="bold" fill="#555">I</text>
 <text x="806.0" y="1114.0" font-size="13" text-anchor="middle" font-weight="bold" fill="#555">O</text>
 <path d="M 681.2 1154.4 L 681.2 1128.0 Q 750.0 1140.8 818.8 1120.0 L 818.8 1154.4 Z" fill="#d32f2f" stroke="#8e0000" stroke-width="1.2"/>
@@ -603,7 +604,7 @@
 <text x="824.0" y="1349.0" font-size="12" text-anchor="start" font-weight="bold" fill="#b71c1c">VBAT strip 2</text>
 <rect x="1000.0" y="1035.0" width="470.0" height="360.0" rx="8" fill="#ffffff" fill-opacity="1.0" stroke="#c9c9c2" stroke-width="1.2"/>
 <text x="1014.0" y="1061.0" font-size="15" text-anchor="start" font-weight="bold" fill="#222">BATTERY (503040, 600 mAh)</text>
-<text x="1014.0" y="1079.0" font-size="11" text-anchor="start" font-weight="normal" fill="#666">Its own leads, trimmed to length. Solder last, one at a time; tape the other.</text>
+<text x="1014.0" y="1079.0" font-size="11" text-anchor="start" font-weight="normal" fill="#666">Cut and solder the leads last, one at a time, with the other one taped.</text>
 <rect x="1110.0" y="1096.0" width="336.0" height="240.0" rx="4" fill="#dfe3e8" fill-opacity="1.0" stroke="#8a939d" stroke-width="1.5"/>
 <rect x="1110.0" y="1096.0" width="48.0" height="240.0" rx="3" fill="#e8c547" fill-opacity="1.0" stroke="#b38f1e" stroke-width="1"/>
 <text x="1302.0" y="1200.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#6b737c">503040</text>
@@ -611,8 +612,8 @@
 <polyline points="1110.0,1204.0 1030.0,1204.0 1030.0,1372.0" fill="none" stroke="#d32f2f" stroke-width="3.5" stroke-linejoin="round"/>
 <text x="1038.0" y="1376.0" font-size="12" text-anchor="start" font-weight="bold" fill="#b71c1c">red → power switch A (always live)</text>
 <polyline points="1110.0,1228.0 1052.0,1228.0 1052.0,1345.0" fill="none" stroke="#1b1b1b" stroke-width="3.5" stroke-linejoin="round"/>
-<text x="1060.0" y="1349.0" font-size="12" text-anchor="start" font-weight="bold" fill="#222">black → GND strip 3</text>
-<text x="30.0" y="1430.0" font-size="16" text-anchor="start" font-weight="bold" fill="#222">WIRE LIST (cut long, ~30% slack; trim on install)</text>
+<text x="1060.0" y="1349.0" font-size="12" text-anchor="start" font-weight="bold" fill="#222">black → wire from GND strip 3</text>
+<text x="30.0" y="1430.0" font-size="16" text-anchor="start" font-weight="bold" fill="#222">WIRE LIST (mm = the run inside the closed case; cut longer, as noted below)</text>
 <text x="30.0" y="1460.0" font-size="12" text-anchor="start" font-weight="bold" fill="#222">From</text>
 <text x="125.0" y="1460.0" font-size="12" text-anchor="start" font-weight="bold" fill="#222">Pin</text>
 <text x="265.0" y="1460.0" font-size="12" text-anchor="start" font-weight="bold" fill="#222">To</text>
@@ -725,21 +726,21 @@
 <rect x="1185.0" y="1556.0" width="34.0" height="12.0" rx="0" fill="#1b1b1b" fill-opacity="1.0" stroke="#1b1b1b" stroke-width="1"/>
 <text x="1227.0" y="1566.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555">black</text>
 <text x="1322.0" y="1566.0" font-size="12" text-anchor="end" font-weight="normal" fill="#222">20</text>
-<text x="770.0" y="1587.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Rocker</text>
+<text x="770.0" y="1587.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Power switch</text>
 <text x="865.0" y="1587.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">A</text>
 <text x="1005.0" y="1587.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">battery + (own lead)</text>
 <rect x="1185.0" y="1577.0" width="34.0" height="12.0" rx="0" fill="#d32f2f" fill-opacity="1.0" stroke="#d32f2f" stroke-width="1"/>
 <text x="1227.0" y="1587.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555">red</text>
 <text x="1322.0" y="1587.0" font-size="12" text-anchor="end" font-weight="normal" fill="#222">60</text>
-<text x="770.0" y="1608.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Rocker</text>
+<text x="770.0" y="1608.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Power switch</text>
 <text x="865.0" y="1608.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">B</text>
 <text x="1005.0" y="1608.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">VBAT strip 2</text>
 <rect x="1185.0" y="1598.0" width="34.0" height="12.0" rx="0" fill="#d32f2f" fill-opacity="1.0" stroke="#d32f2f" stroke-width="1"/>
 <text x="1227.0" y="1608.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555">red</text>
 <text x="1322.0" y="1608.0" font-size="12" text-anchor="end" font-weight="normal" fill="#222">20</text>
-<text x="770.0" y="1629.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Battery</text>
-<text x="865.0" y="1629.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">− (own lead)</text>
-<text x="1005.0" y="1629.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">GND strip 3</text>
+<text x="770.0" y="1629.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Stripboard</text>
+<text x="865.0" y="1629.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">GND strip 3</text>
+<text x="1005.0" y="1629.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">battery − lead</text>
 <rect x="1185.0" y="1619.0" width="34.0" height="12.0" rx="0" fill="#1b1b1b" fill-opacity="1.0" stroke="#1b1b1b" stroke-width="1"/>
 <text x="1227.0" y="1629.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555">black</text>
 <text x="1322.0" y="1629.0" font-size="12" text-anchor="end" font-weight="normal" fill="#222">40</text>
@@ -761,11 +762,12 @@
 <rect x="1185.0" y="1682.0" width="34.0" height="12.0" rx="0" fill="#e0b000" fill-opacity="1.0" stroke="#e0b000" stroke-width="1"/>
 <text x="1227.0" y="1692.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555">yellow</text>
 <text x="1322.0" y="1692.0" font-size="12" text-anchor="end" font-weight="normal" fill="#222">35</text>
-<text x="30.0" y="1754.0" font-size="12" text-anchor="start" font-weight="normal" fill="#333">• All six black wires land on the stripboard's GND strip; ground ground to ground.</text>
-<text x="30.0" y="1776.0" font-size="12" text-anchor="start" font-weight="normal" fill="#333">• Every color is unique along each XIAO edge. Pink, yellow and white appear once per edge (DC/button, BL/sense, SPI data/sensor SCL).</text>
-<text x="30.0" y="1798.0" font-size="12" text-anchor="start" font-weight="normal" fill="#333">• The screen's SCL/SDA pins are SPI (clock, data), not I2C.</text>
-<text x="30.0" y="1820.0" font-size="12" text-anchor="start" font-weight="normal" fill="#333">• Sensor VIN goes to the XIAO's 3V3 pin so its I2C lines stay at 3.3 V. Never connect the XIAO's 5V pin.</text>
-<text x="30.0" y="1842.0" font-size="12" text-anchor="start" font-weight="normal" fill="#333">• Battery + to rocker A is live even with the rocker off, so the battery leads go last. The rocker must be ON to charge.</text>
-<text x="30.0" y="1864.0" font-size="12" text-anchor="start" font-weight="normal" fill="#333">• Route: screen wires drop straight down to the XIAO's right edge; the Jewel wire comes over the battery and goes in low, under the screen fan, to D0.</text>
+<text x="30.0" y="1754.0" font-size="12" text-anchor="start" font-weight="normal" fill="#333">• Cut the wires to the lid (screen, button, power switch) about 120 mm long, so the halves can lie side by side. Add about 30 mm to the others.</text>
+<text x="30.0" y="1776.0" font-size="12" text-anchor="start" font-weight="normal" fill="#333">• All six black wires land on the stripboard's GND strip, so every ground meets there.</text>
+<text x="30.0" y="1798.0" font-size="12" text-anchor="start" font-weight="normal" fill="#333">• Every color is unique along each XIAO edge. Pink, yellow and white appear once per edge (DC/button, BL/sense, SPI data/sensor SCL).</text>
+<text x="30.0" y="1820.0" font-size="12" text-anchor="start" font-weight="normal" fill="#333">• The screen's SCL/SDA pins are SPI (clock, data), not I2C.</text>
+<text x="30.0" y="1842.0" font-size="12" text-anchor="start" font-weight="normal" fill="#333">• Sensor VIN goes to the XIAO's 3V3 pin so its I2C lines stay at 3.3 V. Leave the XIAO's 5V pin unconnected.</text>
+<text x="30.0" y="1864.0" font-size="12" text-anchor="start" font-weight="normal" fill="#333">• Battery + to switch A is live even with the switch OFF, so the battery leads go last. The switch must be ON to charge.</text>
+<text x="30.0" y="1886.0" font-size="12" text-anchor="start" font-weight="normal" fill="#333">• Route: screen wires drop straight down to the XIAO's right edge; the Jewel wire comes over the battery and goes in low, under the screen fan, to D0.</text>
 </g>
 </svg>

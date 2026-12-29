@@ -7,6 +7,8 @@ same color math as color_math.h (without a unit's calibration), so the example c
 its name are real.
 
 Usage: python -I tools/make_screens.py   (or pass a folder to write the sheets to)
+
+The PNG beside each SVG is a browser screenshot of it at full size. Take new ones after a change.
 """
 import csv
 import math
@@ -464,7 +466,7 @@ groups = [
     ("14. Drained: view", low(view=True), DIM, "Dim. While you hold the button.",
      ["Release → 15.", "Plug into a computer → 9."], OFF),
     ("15. Drained: asleep", off(), 1.0, "Screen off. It still draws a little, so switch it off if you can't charge soon.",
-     ["Hold the button → 14 (a quick tap → 13).", "Charging → restarts."], OFF),
+     ["Hold the button → 14.", "Charging → restarts."], OFF),
   ]),
 ]
 

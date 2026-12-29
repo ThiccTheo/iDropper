@@ -32,7 +32,7 @@ stateDiagram-v2
 
     READY --> MEASURING: held
     MEASURING --> READY: released
-    READY --> RESULT: pressed, all 24 done or a redo cancelled
+    READY --> RESULT: pressed, all 24 done or a redo canceled
     RESULT --> READY: pressed, redo the framed patch
 
     MEASURING --> NO_SENSOR: sensor lost
@@ -112,6 +112,8 @@ sensor coming back or the results opening, it does nothing more until the button
 **Redoing a patch** has no screens of its own. It takes the patch out of the set, so the count drops to 23/24, and the
 same screens follow.
 
+**dE** is how the screens write ΔE, the color difference.
+
 **Colors** mean the same as in the main firmware: yellow is in progress, green is done, and red is a problem.
 
 **The Jewel** lights up in a patch's own color once its reading counts, and in the framed patch's color on the results.
@@ -140,8 +142,9 @@ It dims with the screen. Everywhere else it is off, so if it stays off when you 
 - The newest reading always counts, not the best one: picking lucky readings would make the score meaningless.
 - Until a redone patch is measured, the finished set stays in flash. A press, a reset or a lost sensor all lead back to
   it.
-- White sets the sensor's gain, the highest one that fits, which is saved together with its reading. Redoing it from the
-  results keeps that gain, so the other 23 readings stay valid.
+- White sets the sensor's gain, the highest one that fits, which is saved together with its reading. Outside light can
+  lower it for a moment, and it goes back up once the light is blocked. Redoing White from the results keeps the gain, so
+  the other 23 readings stay valid.
 - If the sensor stops responding, the session waits and continues on the same patch.
 - Near-infrared is only displayed. If the LED gives too little of it to measure, the calibration does without it.
 - Moving between patches redraws only what changed, straight over the old, so nothing flickers.

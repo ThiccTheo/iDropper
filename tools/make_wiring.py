@@ -1,5 +1,6 @@
 """Parts-only wiring drawing for iDropper. One card per part showing each pin, its wire
-color and where the wire goes. Writes docs/wiring.svg; open it in a browser or render it to PNG.
+color and where the wire goes. Writes docs/wiring.svg; the PNG beside it is a browser
+screenshot of it at full size. Take a new one after a change.
 
 Usage: python -I tools/make_wiring.py   (or pass: out.svg)"""
 import os
@@ -46,7 +47,7 @@ text(30, 42, "iDropper: wiring", 26, weight="bold")
 text(1470, 42, "Designed by Theo Lee", 13, anchor="end", color="#777")
 line([(1390, 62), (1470, 62)], "#555", 2); line([(1390, 57), (1390, 67)], "#555", 1.5); line([(1470, 57), (1470, 67)], "#555", 1.5)
 text(1382, 66, "10 mm: every part is drawn to this scale", 11, anchor="end", color="#555")
-text(30, 66, "Each card shows a part's pins, the wire color on each, and where it goes. Red = VBAT, black = GND. "
+text(30, 66, "Each card shows a part's pins, wire colors and where they go. Red = VBAT (on the sensor, 3V3), black = GND. "
      "Nose = the sensor tip end; stripboard holes are numbered 1–8 from it.", 13, color="#555")
 
 # ======================= XIAO =======================
@@ -135,8 +136,8 @@ for (px, py, lab) in ((8.4, 14.3, "MTMS"), (11.8, 14.3, "MTCK"), (8.4, 16.3, "EN
 rect(X(4.57), Y(15.6), X(13.21), Y(22.53), "none", "#9aa3ad", 1, dash="3 3", rx=0.9*K)       # USB-C, other side
 wire([(X(4.6), Y(10.6)), (X(15.3), Y(10.6)), (X(15.3), ky0 + XH + 36), (kx0 + XW + 60, ky0 + XH + 36)], "red", 3.5)
 text(kx0 + XW + 66, ky0 + XH + 40, "BAT+ pad → VBAT strip 8", 12, weight="bold", color="#b71c1c")
-text(kx0 + XW + 66, ky0 + XH + 56, "BAT− unused (battery − goes to GND strip 3)", 10, color="#555")
-text(45, 800, "D7–D10 edge, top to bottom, follows source height: button (hangs from the lid) → stripboard → sensor (along the floor).", 11, color="#555")
+text(kx0 + XW + 66, ky0 + XH + 56, "BAT− unused (see the BATTERY card)", 10, color="#555")
+text(45, 800, "D7–D10 run top to bottom in the order their parts sit: button (lid), stripboard, sensor (floor).", 11, color="#555")
 
 # ======================= STRIPBOARD =======================
 card(760, 85, 1470, 815, "STRIPBOARD: 3 × 8 usable holes on the 5 × 10 board, parts side",
@@ -160,7 +161,7 @@ for i in range(1, 9):
     text(sx + (i + 0.5)*pp + 10, ry["VBAT"] - 0.5*pp - 6, str(i), 11, anchor="middle", color="#2e7d32", weight="bold")
 rect(sx + 0.55*pp, ry["VBAT"] - 0.5*pp, sx + 9.45*pp, ry["GND"] + 0.5*pp, stroke="#2e7d32", sw=2, dash="6 4")
 Hh = lambda row, i: (sx + (i + 0.5)*pp, ry[row])
-vb = {2: "rocker B", 5: "Jewel POWER", 7: "screen VCC", 8: "XIAO BAT+"}
+vb = {2: "switch B", 5: "Jewel POWER", 7: "screen VCC", 8: "XIAO BAT+"}
 gn = {1: "sensor GND", 2: "button", 3: "battery −", 6: "Jewel GND", 7: "screen GND", 8: "XIAO GND"}
 ytop = top - 0.5*pp - 0.6*kk
 for i, lab in vb.items():
@@ -194,17 +195,18 @@ ipart("VBAT", "tap", 3, "R2", "#8fc1e3", BANDS_100K)
 ipart("tap", "GND", 4, "R3", "#8fc1e3", BANDS_100K)
 ipart("tap", "GND", 5, "C2", "#ffd21f")
 text(780, 535, "R2 100k VBAT→tap · R3 100k tap→GND · C2 100 nF tap→GND. VBAT holes 1, 4 and 6 are spare.", 11, color="#555")
-text(780, 553, "11 wires: 4 red, 6 black, 1 yellow. Hole 1 sits ~5 mm under the rocker's terminal tips: lay those wires flat.", 11, color="#555")
+text(780, 553, "11 wires: 4 red, 6 black, 1 yellow. Hole 1 sits ~5 mm under the power switch's terminal tips: lay those wires flat.", 11, color="#555")
 
 # assembly order in the stripboard card's spare space
 line([(775, 580), (1455, 580)], "#ddd", 1)
 text(780, 608, "ASSEMBLY ORDER", 14, weight="bold")
 for j, t in enumerate([
-    "1. Bench: solder long wires onto the sensor, screen, Jewel and button (their own ends).",
-    "2. Stripboard: solder R2, R3, C2 and the wires, trim the copper side flush, check for bridges.",
-    "3. Parts into the case. Sensor wires along the floor, Jewel wires over the battery, screen wires straight down.",
-    "4. Land each red/black wire on its stripboard partner, then the XIAO, one color at a time.",
-    "5. Battery last, one lead at a time. Power switch ON, then run the self-test (firmware/selftest) before closing the case.",
+    "1. Stripboard: solder R2, R3, C2 and all 11 wires. Its solder side faces the floor of the case, so finish it first.",
+    "2. Lid: fit the button, the power switch and the screen.",
+    "3. Wires: solder the sensor, screen, Jewel, button and switch, then the XIAO, one color at a time.",
+    "4. Bottom: seat the parts. Sensor wires run along the floor, Jewel wires over the battery.",
+    "5. No battery yet: check that VBAT and GND aren't shorted, run the self-test with the switch OFF, then unplug USB.",
+    "6. Battery last, one lead at a time. Then turn the switch ON and check the battery voltage.",
 ]):
     text(780, 634 + j*24, t, 12, color="#333")
 
@@ -341,7 +343,7 @@ for dx, col, lab, anc in ((-3.35, "pink", "XIAO D7", "end"), (3.35, "black", "GN
     text(x + (-46 if anc == "end" else 46), 1349, lab, 12, anchor=anc, weight="bold")
 
 # Power switch: ZF SRB22A2FBRNN, side view (datasheet): bezel 19.0 x 3.3, body 17.2 x 13.69, tabs 7.09 long, ~7 mm apart.
-card(515, 1035, 985, 1395, "POWER SWITCH (rocker, SPST)", "The \"I\" (on) end faces the nose; the tabs point into the case.")
+card(515, 1035, 985, 1395, "POWER SWITCH (SPST)", "The \"I\" (on) end faces the nose. A and B can swap: the part marks them 1 and 2.")
 scx, stop = 750, 1128
 text(scx - 7.0*K, stop - 14, "I", 13, anchor="middle", color="#555", weight="bold")
 text(scx + 7.0*K, stop - 14, "O", 13, anchor="middle", color="#555", weight="bold")
@@ -360,13 +362,13 @@ for dx, lab, dest, anc in ((-3.5, "A", "battery + (own lead)", "end"), (3.5, "B"
     text(x + (-46 if anc == "end" else 46), 1349, dest, 12, anchor=anc, weight="bold", color="#b71c1c")
 
 # Battery: 503040, 5 x 30 x 42 mm (spec sheet), protection board under the tape at the lead end.
-card(1000, 1035, 1470, 1395, "BATTERY (503040, 600 mAh)", "Its own leads, trimmed to length. Solder last, one at a time; tape the other.")
+card(1000, 1035, 1470, 1395, "BATTERY (503040, 600 mAh)", "Cut and solder the leads last, one at a time, with the other one taped.")
 bx_, by_ = 1110, 1096
 rect(bx_, by_, bx_ + 42*K, by_ + 30*K, "#dfe3e8", "#8a939d", 1.5, rx=4)
 rect(bx_, by_, bx_ + 6*K, by_ + 30*K, "#e8c547", "#b38f1e", 1, rx=3)          # tape over the protection board
 text(bx_ + 24*K, by_ + 13*K, "503040", 14, anchor="middle", color="#6b737c", weight="bold")
 text(bx_ + 24*K, by_ + 17*K, "3.7V 600mAh", 12, anchor="middle", color="#6b737c")
-for yy, col, dest, xl in ((13.5, "red", "red → power switch A (always live)", 1030), (16.5, "black", "black → GND strip 3", 1052)):
+for yy, col, dest, xl in ((13.5, "red", "red → power switch A (always live)", 1030), (16.5, "black", "black → wire from GND strip 3", 1052)):
     y = by_ + yy*K
     ylab = 1372 if col == "red" else 1345
     wire([(bx_, y), (xl, y), (xl, ylab)], col, 3.5)
@@ -374,7 +376,7 @@ for yy, col, dest, xl in ((13.5, "red", "red → power switch A (always live)", 
 
 # ======================= WIRE LIST =======================
 ty = 1430
-text(30, ty, "WIRE LIST (cut long, ~30% slack; trim on install)", 16, weight="bold")
+text(30, ty, "WIRE LIST (mm = the run inside the closed case; cut longer, as noted below)", 16, weight="bold")
 rows = [
     ("Sensor", "VIN", "XIAO 3V3", "red", 70), ("Sensor", "GND", "GND strip 1", "black", 55),
     ("Sensor", "SDA", "XIAO D9", "blue", 70), ("Sensor", "SCL", "XIAO D10", "white", 70),
@@ -384,8 +386,8 @@ rows = [
     ("Screen", "CS", "XIAO D2", "purple", 40), ("Screen", "BL", "XIAO D1", "yellow", 45),
     ("Jewel", "POWER (cap +)", "VBAT strip 5", "red", 100), ("Jewel", "GND (spare pad)", "GND strip 6", "black", 100),
     ("Jewel", "DATA IN via R1", "XIAO D0", "orange", 90), ("Button", "leg 1", "XIAO D7", "pink", 30),
-    ("Button", "leg 2", "GND strip 2", "black", 20), ("Rocker", "A", "battery + (own lead)", "red", 60),
-    ("Rocker", "B", "VBAT strip 2", "red", 20), ("Battery", "− (own lead)", "GND strip 3", "black", 40),
+    ("Button", "leg 2", "GND strip 2", "black", 20), ("Power switch", "A", "battery + (own lead)", "red", 60),
+    ("Power switch", "B", "VBAT strip 2", "red", 20), ("Stripboard", "GND strip 3", "battery − lead", "black", 40),
     ("XIAO", "BAT+ pad (back)", "VBAT strip 8", "red", 25), ("XIAO", "GND pin", "GND strip 8", "black", 25),
     ("Stripboard", "tap 8", "XIAO D8", "yellow", 35),
 ]
@@ -407,11 +409,12 @@ for idx, (frm, pin, to, col, mm) in enumerate(rows):
     text(cols[4] + off + 22, y, str(mm), 12, anchor="end")
 ny = ty + 52 + half*21 + 20
 for i, n in enumerate([
-    "• All six black wires land on the stripboard's GND strip; ground ground to ground.",
+    "• Cut the wires to the lid (screen, button, power switch) about 120 mm long, so the halves can lie side by side. Add about 30 mm to the others.",
+    "• All six black wires land on the stripboard's GND strip, so every ground meets there.",
     "• Every color is unique along each XIAO edge. Pink, yellow and white appear once per edge (DC/button, BL/sense, SPI data/sensor SCL).",
     "• The screen's SCL/SDA pins are SPI (clock, data), not I2C.",
-    "• Sensor VIN goes to the XIAO's 3V3 pin so its I2C lines stay at 3.3 V. Never connect the XIAO's 5V pin.",
-    "• Battery + to rocker A is live even with the rocker off, so the battery leads go last. The rocker must be ON to charge.",
+    "• Sensor VIN goes to the XIAO's 3V3 pin so its I2C lines stay at 3.3 V. Leave the XIAO's 5V pin unconnected.",
+    "• Battery + to switch A is live even with the switch OFF, so the battery leads go last. The switch must be ON to charge.",
     "• Route: screen wires drop straight down to the XIAO's right edge; the Jewel wire comes over the battery and goes in low, under the screen fan, to D0.",
 ]):
     text(30, ny + i*22, n, 12, color="#333")

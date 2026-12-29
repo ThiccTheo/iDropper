@@ -46,6 +46,7 @@ const uint8_t  JEWEL_ON = 60, JEWEL_DIMMED = 12;              // NeoPixel bright
 const float    V_EMPTY = 3.50f;     // 0%. Below this the Jewel is out of spec: DRAINED
 const float    V_FULL  = 4.15f;     // charging screen: "charged" (or the power switch is OFF; see docs/states.md)
 const float    V_NOT_FULL = 4.10f;  // ... until it drops below this: the brighter CHARGED screen pulls the voltage down a little
+const float    V_SCREEN = 3.30f;    // screen supply needed before its setup
 const float    V_RECOVER = 3.70f;   // LOW_SLEEP restarts above this (or on a clear rise after it settles)
 const uint32_t LOW_CONFIRM_MS = 5000, LOW_MESSAGE_MS = 10000, CHARGE_MESSAGE_MS = 10000;
 const uint16_t SENSOR_LED_MA = 12;
@@ -243,6 +244,15 @@ void jewelShow(uint8_t r, uint8_t g, uint8_t b, uint8_t brightness) {   // r, g,
   jewel.show();
 }
 void jewelOff() { jewel.clear(); jewel.show(); }
+
+// With the power switch OFF, a USB cable feeds the screen and Jewel only a few mA until their supply is up. Replugged
+// quickly, the screen can take all of that and hold the supply near 2 V, where its setup fails and it stays blank.
+// Held in reset, it lets the supply rise (about 0.2 s). A battery is above this already, so there's no wait.
+void waitForSupply() {
+  pinMode(PIN_RST, OUTPUT);
+  digitalWrite(PIN_RST, LOW);
+  for (uint32_t t0 = millis(); readVbatRaw() < V_SCREEN && millis() - t0 < 1500; ) delay(10);
+}
 
 // The Jewel shows a color's shade, always visibly: hue and saturation are kept, the
 // brightest channel is scaled to full, and lightness only sets how strongly it glows
@@ -628,12 +638,13 @@ void setup() {
   backlight(0);
   for (int i = 0; i < NVIS; i++) BAND_NM[i] = BANDS[i].nm;
 
+  jewel.begin();
+  jewelOff();
+  waitForSupply();
   SPI.begin(PIN_SCK, -1, PIN_MOSI, -1);   // no MISO, so SPI never takes a pin
   tft.init(240, 320);
   tft.setSPISpeed(20000000);
   tft.setRotation(SCREEN_ROTATION);
-  jewel.begin();
-  jewelOff();
   drawSplash();
   backlight(BL_FULL);
 

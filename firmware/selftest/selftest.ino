@@ -44,6 +44,7 @@ const uint8_t JEWEL_BRIGHTNESS = 20;  // of 255. Keep low on USB with the power 
 const uint16_t SENSOR_LED_MA   = 12;
 const as7343_gain_t SENSOR_GAIN = AS7343_GAIN_16X;
 const uint16_t FULL_SCALE      = 18000;
+const float    V_SCREEN        = 3.30f;   // screen supply needed before its setup
 
 Adafruit_ST7789 tft(PIN_CS, PIN_DC, PIN_RST);
 Adafruit_AS7343 sensor;
@@ -130,6 +131,15 @@ float batteryVolts() {
   return mv / 16.0f * 2.0f / 1000.0f;   // x2 undoes the divider
 }
 
+// With the power switch OFF, a USB cable feeds the screen and Jewel only a few mA until their supply is up. Replugged
+// quickly, the screen can take all of that and hold the supply near 2 V, where its setup fails and it stays blank.
+// Held in reset, it lets the supply rise (about 0.2 s). A battery is above this already, so there's no wait.
+void waitForSupply() {
+  pinMode(PIN_RST, OUTPUT);
+  digitalWrite(PIN_RST, LOW);
+  for (uint32_t t0 = millis(); batteryVolts() < V_SCREEN && millis() - t0 < 1500; ) delay(10);
+}
+
 void setup() {
   Serial.begin(115200);
   Serial.setTxTimeoutMs(0);   // never wait for a Serial Monitor that was closed
@@ -139,6 +149,11 @@ void setup() {
   pinMode(PIN_BTN, INPUT_PULLUP);
   buttonTicker.attach_ms(5, pollButton);
   pinMode(PIN_BL, OUTPUT);
+  digitalWrite(PIN_BL, LOW);
+  jewel.begin();
+  jewel.clear();
+  jewel.show();
+  waitForSupply();
   digitalWrite(PIN_BL, HIGH);
 
   // 1. Screen: four full-screen colors.
@@ -161,7 +176,6 @@ void setup() {
 
   // 3. Jewel: red, green, blue, white, off.
   banner("Jewel test");
-  jewel.begin();
   jewel.setBrightness(JEWEL_BRIGHTNESS);
   const uint32_t cols[] = {jewel.Color(255, 0, 0), jewel.Color(0, 255, 0), jewel.Color(0, 0, 255), jewel.Color(255, 255, 255)};
   for (uint32_t c : cols) { jewel.fill(c); jewel.show(); delay(600); }

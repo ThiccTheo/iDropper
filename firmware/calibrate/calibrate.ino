@@ -35,6 +35,7 @@ const int PIN_RST   = D4;
 const int PIN_MOSI  = D5;   // screen "SDA"
 const int PIN_SCK   = D6;   // screen "SCL"
 const int PIN_BTN   = D7;   // to GND, internal pull-up
+const int PIN_VBAT  = D8;   // 100k/100k divider
 const int PIN_SDA   = D9;   // sensor
 const int PIN_SCL   = D10;  // sensor
 
@@ -48,6 +49,7 @@ const float    BAD_PATCH     = 15;                      // over this dE, a patch
 const uint32_t HOLD_MS       = 500;                     // a press this long is a hold, and measures
 const uint32_t IDLE_MS       = 2UL * 60 * 1000;         // no input -> dim
 const uint32_t MESSAGE_MS    = 10000;                   // no computer: message shown, then the display goes off
+const float    V_SCREEN      = 3.30f;                   // screen supply needed before its setup
 const uint8_t  BL_FULL = 255, BL_DIM = 45;              // backlight PWM, of 255
 const uint8_t  JEWEL_ON = 60, JEWEL_DIMMED = 12;        // NeoPixel brightness, of 255
 const size_t   PRINT_SIZE    = 4096;                    // room for one printout, about 3.7 KB
@@ -336,6 +338,21 @@ bool takeReading() {
 }
 
 void backlight(uint8_t v) { ledcWrite(PIN_BL, v); }
+
+float readVbat() {
+  uint32_t mv = 0;
+  for (int i = 0; i < 16; i++) mv += analogReadMilliVolts(PIN_VBAT);
+  return mv / 16.0f * 2.0f / 1000.0f;   // x2 undoes the divider
+}
+
+// With the power switch OFF, a USB cable feeds the screen and Jewel only a few mA until their supply is up. Replugged
+// quickly, the screen can take all of that and hold the supply near 2 V, where its setup fails and it stays blank.
+// Held in reset, it lets the supply rise (about 0.2 s). A battery is above this already, so there's no wait.
+void waitForSupply() {
+  pinMode(PIN_RST, OUTPUT);
+  digitalWrite(PIN_RST, LOW);
+  for (uint32_t t0 = millis(); readVbat() < V_SCREEN && millis() - t0 < 1500; ) delay(10);
+}
 
 void screenOn() {
   if (!screenAwake) { tft.enableSleep(false); delay(120); screenAwake = true; }
@@ -813,13 +830,14 @@ void setup() {
   if (!saved) startOver();
   bool progress = session.done != 0;
 
+  jewel.begin();
+  jewel.clear();
+  jewel.show();
+  waitForSupply();
   SPI.begin(PIN_SCK, -1, PIN_MOSI, -1);   // no MISO, so SPI never takes a pin
   tft.init(240, 320);
   tft.setSPISpeed(20000000);
   tft.setRotation(SCREEN_ROTATION);
-  jewel.begin();
-  jewel.clear();
-  jewel.show();
   drawSplash(progress);
   backlight(BL_FULL);
 

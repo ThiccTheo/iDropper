@@ -141,8 +141,8 @@ It dims with the screen. Everywhere else it is off, so if it stays off when you 
   the others from their turn. A wrong reading also throws off patches of a similar color, and one of those can look worse
   than the mistake itself. The name says "Next" while a patch that was already redone is still worse. After all 24, it
   starts from the worst again.
-- When a redo turns CALIBRATED into FAILED, the suspect is the worst patch overall, even if it was just redone: that redo
-  is the likely mistake.
+- A redo that raises that patch's own dE by more than 1 was probably a bad reading, so the patch keeps its turn and can
+  come up again right away.
 - The newest reading always counts, not the best one: picking lucky readings would make the score meaningless.
 - Until a redone patch is measured, the finished set stays in flash. A press, a reset or a lost sensor all lead back to
   it.

@@ -690,7 +690,7 @@ void redoWhite() {
 
 // The finish: works out the calibration from the 24 readings and prints it.
 void enterResults() {
-  bool wasGood = redoing && !resultBad();  // before this redo
+  float before = redoing ? score.each[current] : 0;
   // The checks on the grays leave nothing that can't be fitted, short of a damaged session.
   if (!fit::fitAll(session.counts, BAND_NM, -1, result) || !fit::score(session.counts, BAND_NM, score)) { redoWhite(); return; }
   Preferences saved;                       // the main firmware's saved color used the previous calibration: drop it
@@ -698,8 +698,9 @@ void enterResults() {
 
   // The next press redoes the worst patch that hasn't been redone yet. One may stay the worst however well it is
   // measured, and a wrong reading also throws off the patches near its color, which can then look worse than it.
-  // When a redo turned CALIBRATED into FAILED, that redo is the likely mistake, so it isn't ruled out.
-  if ((wasGood && resultBad()) || ruledOut == ALL_DONE) ruledOut = 0;
+  // A redo that made its own patch clearly worse was probably a bad reading, so that patch keeps its turn.
+  if (redoing && score.each[current] > before + 1) ruledOut &= ~(1UL << current);
+  if (ruledOut == ALL_DONE) ruledOut = 0;
   target = -1;
   for (int p = 0; p < fit::PATCHES; p++)
     if (!(ruledOut >> p & 1) && (target < 0 || score.each[p] > score.each[target])) target = p;
